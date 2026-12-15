@@ -1,0 +1,7 @@
+# elsewhere for Gemini
+
+Gemini Apps uses a remote MCP connected app, not the ChatGPT/Claude plugin ZIP format. Connect the same HTTPS endpoint and user-delegated OAuth server. The read-only plan_trip tool turns a planning request into a short discovery conversation: dates or days, group, travel, stays, budget, comfort/pace, food and interests. It returns up to three missing questions at a time, then the shared research and saving workflow. get_planning_guide remains available for the detailed guide. This is not a hosted model or a guarantee that every host follows guidance. After an owner update, refresh the custom app’s schema or reconnect it and start a new chat. Registered apps require a new console version/tool sync before publication.
+
+listing.json is a copy-ready console worksheet, NOT a Google import manifest. Register and test through Google Connected Console using its current fields and requirements; choose user-delegated Authorization Code with DCR where supported. Do not use machine-to-machine auth for travellers. Custom-app/developer-mode access and publication depend on account, country and rollout eligibility.
+
+Public registration requires MCP-domain verification, OAuth/account linking, seeded reviewer access, tool sync, confirmation settings, tester selection and Google review. Use the provider guide in the publishing kit. Never claim the ZIP has been installed in Gemini.

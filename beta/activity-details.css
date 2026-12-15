@@ -1,0 +1,20 @@
+/* Only the new notification detail surface; retain the shared page typography. */
+html[data-journey-beta][data-pocket-beta] #app .activity-page .activity-detail{max-width:800px;margin:0;padding:24px;border-radius:20px;background:var(--p-surface);color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-detail-back{display:inline-flex;margin:0 0 24px;color:var(--p-accent);text-decoration:none}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail header :is(h2,p,small){text-align:left;max-width:none}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail header h2{margin:4px 0 8px;color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail header p{margin:0 0 8px}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail header :is(small,p:not(.activity-detail-kind)),html[data-journey-beta][data-pocket-beta] #app .activity-detail-helper{color:var(--p-muted)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-detail-kind{color:var(--p-accent)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-detail-summary{margin:24px 0;color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-change-list{display:grid;gap:12px}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-change{padding:0;margin:0;border:1px solid var(--p-line);border-radius:12px;background:var(--p-secondary);overflow:hidden}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-change>summary{margin:0;padding:16px;gap:16px;align-items:center;color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-change>summary small{display:block;margin-top:4px;color:var(--p-muted)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-change-toggle{color:var(--p-accent)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-change-fields{gap:16px;margin:0;padding:0 16px 16px}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail :is(.activity-change-fields dt,.activity-before){color:var(--p-muted)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-change-fields dd{margin:0;gap:8px;color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-change-fields dd strong{min-width:0;max-width:100%;font-weight:500}
+html[data-journey-beta][data-pocket-beta] #app .activity-detail .activity-detail-open{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;margin:24px 0 0;border:0;border-radius:12px;background:var(--p-secondary);color:var(--p-ink);text-decoration:none}
+@media(max-width:760px){html[data-journey-beta][data-pocket-beta] #app .activity-page .activity-detail{padding:16px}}

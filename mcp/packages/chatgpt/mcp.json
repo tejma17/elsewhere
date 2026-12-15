@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "elsewhere": {
+      "type": "streamable-http",
+      "url": "https://edlafwbjecwmmskyycgh.supabase.co/functions/v1/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationServerBase": "https://edlafwbjecwmmskyycgh.supabase.co/auth/v1",
+            "resource": "https://edlafwbjecwmmskyycgh.supabase.co/functions/v1/mcp",
+            "baseScopes": [
+              "openid",
+              "profile"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

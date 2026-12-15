@@ -1,0 +1,270 @@
+.transport-connector {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 8px 0 34px;
+  padding: 13px 12px 13px 16px;
+  border-left: 2px dashed var(--line);
+  background: color-mix(in srgb, var(--surface-2) 30%, transparent);
+  font-size: 12px;
+}
+.transport-glyph {
+  display: grid;
+  place-items: center;
+  height: 27px;
+  width: 27px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.transport-glyph .icon {
+  width: 19px;
+  height: 19px;
+}
+.transport-main {
+  flex: 1;
+  min-width: 0;
+}
+.transport-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+}
+.transport-heading strong {
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.transport-heading > span {
+  font-size: 11px;
+}
+.transport-route {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.transport-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.transport-times b {
+  font-weight: 600;
+}
+.transport-times small {
+  display: inline;
+  margin-left: 5px;
+  font-size: 10px;
+  opacity: 0.85;
+}
+.transport-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.transport-connector > .icon-btn {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+}
+.transport-continuation {
+  opacity: 0.85;
+}
+.transport-legacy {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+.entry-documents {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.linked-document {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 240px;
+  min-height: 29px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+.linked-document > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.linked-document .icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.linked-document:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.linked-document:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.inline-attachments {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 15px;
+  min-width: 0;
+}
+.attachment-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.attachment-tools > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: auto;
+}
+.attachment-tools .icon {
+  width: 14px;
+  height: 14px;
+}
+.attachment-upload {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 0;
+}
+.attachment-upload:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+.attachment-tools select {
+  width: auto;
+  max-width: 190px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 25px 5px 8px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+.attachment-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.attachment-chips:has(li) {
+  margin-top: 9px;
+}
+.attachment-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 11px;
+}
+.attachment-chips li > span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.attachment-chips .icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+.attachment-chips button {
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  display: flex;
+  padding: 3px;
+  cursor: pointer;
+}
+.attachment-upload-fields {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.attachment-upload-fields .field,
+.attachment-upload-fields .check-field {
+  font-size: 12px;
+}
+.attachment-upload-fields input:not([type="checkbox"]) {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.attachment-upload-fields small,
+.attachment-status {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.attachment-status {
+  margin: 8px 0 0;
+}
+.transport-editor .form-grid {
+  gap: 14px;
+}
+.transport-editor details {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.transport-editor details .form-grid {
+  margin-top: 12px;
+}
+.day-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .transport-connector {
+    margin-left: 19px;
+    margin-right: 0;
+    padding-left: 9px;
+    gap: 7px;
+  }
+  .transport-times {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .attachment-tools > span {
+    flex-basis: 100%;
+  }
+  .attachment-tools select {
+    flex: 1;
+    max-width: none;
+  }
+  .linked-document {
+    max-width: 190px;
+  }
+}

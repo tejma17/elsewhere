@@ -1,0 +1,440 @@
+/* Plain-language help and a spotlight tour of the real application controls. */
+.how-page {
+  padding-block: 36px 30px;
+  flex: 1;
+}
+.how-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 5px 0 28px;
+}
+.how-header h1 {
+  font-size: clamp(28px, 3.5vw, 38px);
+  letter-spacing: -0.04em;
+}
+.how-header p {
+  margin-top: 12px;
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.how-header > .btn {
+  flex-shrink: 0;
+}
+.how-topics {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 28px;
+}
+.how-topics a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+.how-topics a:hover {
+  border-color: var(--teal);
+  color: var(--ink);
+}
+.how-topics .icon {
+  width: 16px;
+  height: 16px;
+}
+.how-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.how-chapter {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 25px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 16px;
+  scroll-margin-top: 22px;
+}
+.how-topic-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 11px;
+  color: var(--teal);
+  background: var(--teal-light);
+}
+.how-topic-icon > .icon {
+  width: 21px;
+  height: 21px;
+}
+.how-chapter-copy {
+  min-width: 0;
+  flex: 1;
+}
+.how-chapter-copy h2 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+.how-chapter-copy > p {
+  margin-top: 9px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.how-card-actions {
+  margin: 9px 0 12px;
+}
+.how-card-actions .text-button {
+  font-size: 13px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.how-card-actions .icon {
+  width: 15px;
+  height: 15px;
+}
+.how-instructions summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  list-style: none;
+}
+.how-instructions summary::-webkit-details-marker {
+  display: none;
+}
+.how-instructions summary .icon {
+  width: 16px;
+  height: 16px;
+}
+.how-instructions[open] summary .icon {
+  transform: rotate(180deg);
+}
+.how-instructions ol {
+  margin: 16px 0 2px;
+  padding-left: 20px;
+}
+.how-instructions li {
+  padding-left: 3px;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+.how-instructions li:last-child {
+  margin-bottom: 0;
+}
+.how-instructions strong {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.how-instructions li p {
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.8;
+}
+.how-note {
+  margin-top: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* The dialog is transparent: the highlighted element is the actual UI below it.
+   Only the compact popup receives focus; the tour never clicks editing actions. */
+.site-tour-open {
+  overflow: hidden;
+}
+#site-tour.site-tour {
+  --tour-bg: #222829;
+  --tour-ink: #f2f0e9;
+  --tour-muted: #c2cbc7;
+  --tour-line: #46534d;
+  --tour-accent: #b2d8c4;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tour-ink);
+  box-shadow: none;
+  overflow: hidden;
+  animation: none;
+}
+:root[data-theme="light"] #site-tour.site-tour {
+  --tour-bg: #fffef9;
+  --tour-ink: #35433d;
+  --tour-muted: #5c6a61;
+  --tour-line: #cdd7ce;
+  --tour-accent: #426d58;
+}
+#site-tour::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.tour-spotlight {
+  position: fixed;
+  border: 2px solid var(--tour-accent);
+  border-radius: 10px;
+  box-shadow: 0 0 0 200vmax #050e16b8;
+  pointer-events: none;
+  z-index: 1;
+}
+.tour-spotlight[hidden] {
+  display: none;
+}
+.tour-popover {
+  position: fixed;
+  width: min(350px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 17px 19px 16px;
+  border-radius: 13px;
+  border: 1px solid var(--tour-line);
+  color: var(--tour-ink);
+  background: var(--tour-bg);
+  box-shadow: 0 10px 40px #00000038;
+  z-index: 2;
+}
+.tour-pointer {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: var(--tour-bg);
+  border: 1px solid var(--tour-line);
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 2;
+}
+.tour-pointer[hidden] {
+  display: none;
+}
+.tour-popover {
+  z-index: 3;
+}
+.tour-popup-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.tour-step-label {
+  color: var(--tour-muted);
+  font-size: 11px;
+}
+.tour-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  border: 0;
+  padding: 5px 0 5px 8px;
+  min-height: 32px;
+  background: none;
+  color: var(--tour-muted);
+  font-size: 11px;
+}
+.tour-skip > .icon {
+  width: 13px;
+  height: 13px;
+}
+.tour-popover h2 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  outline: none;
+}
+.tour-popover > p {
+  margin-top: 9px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--tour-muted);
+}
+.tour-popup-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+.tour-popup-actions > div {
+  display: flex;
+  gap: 7px;
+}
+.tour-guide-link {
+  border: 0;
+  background: transparent;
+  color: var(--tour-muted);
+  font-size: 11px;
+  padding: 8px 0;
+  min-height: 42px;
+}
+.tour-popover .btn {
+  min-height: 40px;
+  padding: 9px 13px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+.tour-popover .btn:not(.secondary) {
+  color: var(--tour-bg);
+  background: var(--tour-accent);
+  border-color: var(--tour-accent);
+}
+.tour-popover .btn.secondary {
+  background: transparent;
+  border-color: var(--tour-line);
+  color: var(--tour-ink);
+}
+.tour-popover .btn .icon {
+  width: 15px;
+  height: 15px;
+}
+.tour-popover button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.tour-skip:hover,
+.tour-guide-link:hover {
+  color: var(--tour-accent);
+}
+.tour-loading {
+  box-shadow: 0 0 0 200vmax #050e16b8;
+}
+.tour-loading-line {
+  width: 100%;
+  height: 3px;
+  background: var(--tour-accent);
+  opacity: 0.6;
+  margin-top: 18px;
+  border-radius: 5px;
+}
+@media (max-width: 750px) {
+  .how-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .how-chapters {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .how-page {
+    padding-block: 25px;
+  }
+  .how-header p {
+    font-size: 14px;
+  }
+  .how-chapter {
+    padding: 21px 18px;
+    gap: 12px;
+  }
+  .how-chapter-copy h2 {
+    font-size: 18px;
+  }
+  .how-topic-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 9px;
+  }
+  .how-topic-icon > .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .how-topics {
+    gap: 7px;
+  }
+  .how-topics a {
+    font-size: 11px;
+  }
+}
+
+.tour-invite-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 21px;
+}
+.tour-demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 10px 18px;
+  background: var(--teal-light);
+  color: var(--teal);
+  font-size: 12px;
+  text-align: center;
+}
+.tour-demo-banner strong {
+  font-weight: 700;
+}
+.site-tour-open .page-arrive,
+.site-tour-open .card-arrive {
+  animation: none !important;
+}
+
+/* Fictional document previews for the tour; no Drive files or URLs exist. */
+.tour-document-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  color: #24473d;
+  background: #e3ebe5;
+}
+.tour-document-sample > .icon {
+  width: 29px;
+  height: 29px;
+  margin-bottom: 5px;
+}
+.tour-document-sample > strong {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.tour-document-sample > span {
+  font-size: 12px;
+}
+.tour-document-sample > i {
+  width: 80%;
+  border-top: 1px dashed #97a99d;
+  margin-block: 4px;
+}
+.tour-document-sample > small {
+  font-size: 10px;
+  color: #526c5c;
+}

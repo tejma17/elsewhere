@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Find and copy a YouTube transcript</title>
+  <desc id="desc">Illustration of an expanded video description with Show transcript, and the transcript panel with selectable timestamped text.</desc>
+  <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d4ddd3"/></pattern></defs>
+  <rect width="640" height="400" rx="20" fill="#f4f2e9"/><rect width="640" height="400" rx="20" fill="url(#dots)"/>
+  <g font-family="system-ui,sans-serif" fill="#29473b">
+    <text x="30" y="38" font-size="13" font-weight="700" letter-spacing="1.8">THE WORDS BEHIND THE VIDEO</text>
+    <rect x="30" y="63" width="277" height="276" rx="16" fill="#fffdf8" stroke="#bdcbbd" stroke-width="2"/>
+    <rect x="46" y="79" width="245" height="101" rx="9" fill="#578b88"/>
+    <path d="M46 162l49-28 44 12 46-34 54 40 52-15v43H46" fill="#315e59"/>
+    <circle cx="257" cy="102" r="11" fill="#f4d87d"/>
+    <circle cx="169" cy="130" r="21" fill="#f4f2e9"/><path d="M163 119l17 11-17 11z" fill="#d06e50"/>
+    <text x="47" y="204" font-size="13" font-weight="700">A few days by the coast</text>
+    <text x="47" y="226" font-size="11">Description · expanded</text>
+    <path d="M48 240h211M48 249h176M48 258h193" stroke="#d6dfd3" stroke-width="4" stroke-linecap="round"/>
+    <rect x="46" y="279" width="204" height="40" rx="10" fill="#29473b"/>
+    <text x="148" y="304" text-anchor="middle" fill="#fffdf8" font-size="13" font-weight="600">Show transcript</text>
+    <path d="M311 182h27m-10-8 10 8-10 8" fill="none" stroke="#d06e50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="351" y="63" width="259" height="276" rx="16" fill="#fffdf8" stroke="#bdcbbd" stroke-width="2"/>
+    <text x="369" y="94" font-size="14" font-weight="700">Transcript</text>
+    <path d="M370 108h218" stroke="#d6dfd3"/>
+    <g font-size="11"><text x="369" y="139" fill="#4d7e9d">00:42</text><text x="416" y="139">We start at the museum.</text>
+      <rect x="365" y="151" width="227" height="44" rx="3" fill="#b9ddf4"/>
+      <text x="369" y="168" fill="#4d7e9d">01:25</text><text x="416" y="168">Then we visit the beach.</text>
+      <text x="369" y="186" fill="#4d7e9d">02:30</text><text x="416" y="186">Keep the evening free.</text>
+      <text x="369" y="216" fill="#4d7e9d">03:10</text><text x="416" y="216">Day two is for the market.</text></g>
+    <rect x="432" y="242" width="98" height="35" rx="9" fill="#29473b"/>
+    <text x="481" y="265" text-anchor="middle" fill="#fffdf8" font-size="13" font-weight="600">Copy</text>
+    <text x="369" y="307" font-size="11">Select the useful transcript text.</text>
+    <text x="31" y="373" font-size="12">Timestamps can stay. They mark the video position, not a visit time.</text>
+  </g>
+</svg>

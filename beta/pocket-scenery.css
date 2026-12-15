@@ -1,0 +1,38 @@
+/* The saved trip theme supplies the color, while the scene supplies the shapes. */
+html[data-journey-beta][data-pocket-beta] :is(.pocket-theme-ground,.pocket-day-scene){--page:var(--p-page)}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) :is(.pocket-theme-ground,.pocket-day-scene){
+ --scene-back:color-mix(in srgb,var(--p-theme-shade,var(--p-secondary)) 68%,var(--p-page));
+ --scene-mid:var(--p-theme-shade,var(--p-secondary));
+ --scene-front:var(--p-secondary);
+ --scene-tree:color-mix(in srgb,var(--p-theme-shade,var(--p-secondary)) 36%,var(--p-accent));
+ --scene-snow:var(--p-page);
+}
+html[data-journey-beta][data-pocket-beta][data-theme=dark] [data-pocket-scene=winter]{--scene-back:#4b6b8b;--scene-mid:#688da9;--scene-front:#3d5c76;--scene-tree:#a6cbdc;--scene-snow:#b1d1e4}
+html[data-journey-beta][data-pocket-beta][data-theme=dark] [data-pocket-scene=alpine]{--scene-back:#45655f;--scene-mid:#5e8a76;--scene-front:#3f6256;--scene-tree:#a0c9b0;--scene-snow:#bcd8ce}
+html[data-journey-beta][data-pocket-beta][data-theme=dark] [data-pocket-scene=tropical]{--scene-back:#436f7a;--scene-mid:#5b9ca8;--scene-front:#355f6b;--scene-tree:#95c5b3;--scene-snow:#b2d7d5}
+html[data-journey-beta][data-pocket-beta][data-theme=dark] [data-pocket-scene=heritage]{--scene-back:#786b85;--scene-mid:#a08391;--scene-front:#5c526c;--scene-tree:#a9bcac;--scene-snow:#b6a1be}
+html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground{display:block;position:relative;z-index:0;isolation:isolate;flex:none;width:100%;max-width:none;height:140px;min-height:140px;margin:12px 0 0;padding:0;overflow:hidden;background:transparent;pointer-events:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground:before,
+html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground:after{content:none;display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground>svg{display:block;position:absolute;inset:0;width:100%;height:140px;max-width:none;margin:0;padding:0;transform:none;overflow:visible}
+html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground>.pocket-ground-scene{z-index:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground>.pocket-ground-bank{z-index:1}
+html[data-journey-beta][data-pocket-beta] #app .pocket-ground-brand{position:absolute;z-index:2;bottom:10px;left:max(17px,calc((100% - 1240px)/2));margin:0;padding:0;font:600 15px/1.4 Sora,system-ui,sans-serif;letter-spacing:-.7px;color:var(--p-ink);opacity:.85}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-theme-ground,.pocket-day-scene) .far{fill:var(--scene-back)}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-theme-ground,.pocket-day-scene) .mid{fill:var(--scene-mid)}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-theme-ground,.pocket-day-scene) .near{fill:var(--scene-front)}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-theme-ground,.pocket-day-scene) .trees{fill:var(--scene-tree)}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-theme-ground,.pocket-day-scene) .snow{fill:var(--scene-snow)}
+html[data-journey-beta][data-pocket-beta][data-theme=dark] #app .pocket-theme-ground[data-pocket-scene=winter]>svg>path:last-child{fill:var(--scene-snow)}
+html[data-journey-beta][data-pocket-beta][data-theme=dark] #app .pocket-theme-ground[data-pocket-scene=winter] .pocket-ground-brand{color:var(--p-page)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-day-scene{display:block;position:static;inset:auto;width:100%;height:100%;max-width:60px;margin:0;transform:none;opacity:1;overflow:visible;pointer-events:none}
+/* No competing Journey atmosphere behind the approved Pocket page. */
+html[data-journey-beta][data-pocket-beta] #app .beta-theme-atmosphere{display:none}
+@media(min-width:761px){
+ html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground{height:200px;min-height:200px;margin-top:16px}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground>svg{height:200px}
+ /* Outrank the shared >svg rule: stretching a 390px drawing across a monitor
+    with `slice` otherwise crops the trees and peaks into disconnected lines. */
+ html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground>svg.pocket-ground-scene{inset:0 auto 0 50%;width:min(100%,560px);max-width:560px;height:200px;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+}
+@media print{html[data-journey-beta][data-pocket-beta] #app :is(.pocket-theme-ground,.pocket-day-scene){display:none}}

@@ -1,0 +1,149 @@
+/* Scoped to the approved trip UI; app-wide navigation and Home are unchanged. */
+html[data-journey-beta][data-pocket-beta] #app .pocket-itinerary{container:itinerary-tools / inline-size}
+html[data-journey-beta][data-pocket-beta] #app .pocket-itinerary .pocket-toolbar-aligned{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned>.beta-mobile-direct-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:auto;min-width:0;max-width:100%}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-toolbar-label{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-direct-actions>.beta-mobile-add-menu{position:relative;flex:none;width:44px;min-width:44px;margin:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-direct-actions>.button{display:flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;min-height:44px;padding:8px;border:0;border-radius:12px;background:var(--p-secondary);color:var(--p-ink);font:500 14px/20px var(--sans);flex:0 0 auto}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-add-menu>summary{display:flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;min-height:44px;padding:8px;border:0;border-radius:12px;background:var(--p-secondary);color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-add-menu>summary>.icon{width:20px;height:20px;flex:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-add-menu>summary>.icon:last-child:not(:first-child){display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-add-menu>.beta-mobile-menu-body{width:240px;max-width:calc(100vw - 32px);inset:calc(100% + 8px) -104px auto auto}
+html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-direct-actions>button>.icon{width:20px;height:20px;flex:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-itinerary .journal-day-list>.pocket-planning-notes{width:100%;min-width:0;margin:24px 0 0;grid-column:1 / -1}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .itinerary-place-weather{font:500 14px/20px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .weather-reading small{font:400 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-itinerary .itinerary-day-weather{font:500 14px/20px var(--sans);min-height:48px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-itinerary .itinerary-day-weather>.itinerary-weather-icon{width:18px;height:18px}
+html[data-journey-beta][data-pocket-beta] #modal [data-pocket-sections]{display:grid;gap:24px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-detail-section{min-width:0;margin:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-detail-section-title{margin:0 0 12px;color:var(--p-ink);font:600 14px/20px var(--sans);text-align:left}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-detail-section>:is(p,dl,.place-detail-info,.pocket-stay-bookings){margin:0}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-detail-section>p+p{margin-top:12px}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-detail-address{margin:0 0 12px!important;color:var(--p-muted);font:400 14px/20px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-detail-weather:has(>[data-place-weather][hidden]){display:none}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-detail-weather .place-weather-disclosure>summary strong{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground[data-pocket-panorama]>.pocket-ground-bank{z-index:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground[data-pocket-panorama]>.pocket-ground-scene{z-index:1}
+@media(min-width:761px){
+ html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-add-menu>.beta-mobile-menu-body{inset:calc(100% + 8px) auto auto 0}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-itinerary .pocket-toolbar-aligned>.beta-mobile-direct-actions{grid-column:2;grid-row:1;justify-self:end}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-theme-ground[data-pocket-panorama]>svg.pocket-ground-scene{width:min(100%,560px);max-width:560px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+ @container itinerary-tools (min-width:640px){
+  html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-toolbar-label{display:inline;white-space:nowrap}
+  html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-direct-actions>:is(.button,.beta-mobile-add-menu){width:auto;min-width:44px}
+  html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-direct-actions>.button,
+  html[data-journey-beta][data-pocket-beta] #app .pocket-toolbar-aligned .beta-mobile-add-menu>summary{width:auto;padding:8px 12px}
+ }
+}
+
+
+html[data-journey-beta][data-pocket-beta] #app>.canvas-area.beta-trip-frame{max-width:none}
+
+html[data-journey-beta][data-pocket-beta] #modal .pocket-detail-weather>[data-place-weather]{margin:0;padding:0;border:0;background:transparent}
+
+/* Keep the place name and dismissal reachable while its details scroll. */
+@media screen{
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-detail-modal[open]:has(.beta-place-details){display:flex;flex-direction:column;overflow:hidden}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-detail-modal:has(.beta-place-details)>.modal-header{flex:none;background:var(--p-surface)}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-detail-modal:has(.beta-place-details)>.modal-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain}
+}
+
+/* Sea-mist canvas shared by account pages and the end of Home's photograph.
+   Trip-owned palettes continue to resolve on their own wrapper. */
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]){
+ --p-page:#edf6f6;--p-secondary:#dcebed;--p-ink:#203e40;--p-muted:#4c6870;
+ --p-home-photo-shade:#10394724;--p-home-nav-shade:#1039473d;
+ --p-home-greeting:#d2f5e8;
+}
+/* The library card, Home summary and open trip share the saved theme. */
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app :is(.pocket-card-theme,.beta-trip-frame[data-trip-theme]){
+ --p-trip-gradient:linear-gradient(108deg,var(--p-theme-glow,var(--p-surface)),var(--p-secondary) 46%,var(--p-theme-shade,var(--p-secondary)));
+ --p-card-border:color-mix(in srgb,var(--p-accent) 19%,transparent);
+}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app>.canvas-area:has(>.beta-trips){
+ --p-page:#e9edef;
+ background:var(--p-page);
+}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trips .trip-card.pocket-card-theme,
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-home .ongoing-trip-card.pocket-card-theme{
+ background:var(--p-trip-gradient)!important;
+ border:1px solid color-mix(in srgb,var(--p-accent) 62%,var(--p-secondary));
+ box-shadow:0 2px 4px #202e351a,0 8px 20px #202e3512;
+}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trips .pocket-card-theme .trip-cover,
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trips .pocket-card-theme .trip-card-body{background:transparent}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trips .pocket-card-theme .trip-cover:after{content:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trips .pocket-card-theme .trip-cover>img{
+ mask-image:linear-gradient(#000 65%,transparent);-webkit-mask-image:linear-gradient(#000 65%,transparent);
+}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trip-main>.beta-live-hero{
+ background:var(--p-trip-gradient)!important;
+ --p-cover-ink:var(--p-ink);--p-cover-shadow:none;
+}
+/* Blend the banner and cover into the itinerary's own background. */
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trip-main>.beta-live-hero::after{
+ content:"";position:absolute;inset:44% 0 0;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent,var(--p-page));
+}
+@media(min-width:761px){
+ /* Keep the title on a calm left bank and reveal the photograph on the right. */
+ html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trip-main>.beta-live-hero::after{inset:88% 0 0}
+ html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trip-main>.beta-live-hero .holiday-scene{
+  mask-image:linear-gradient(90deg,transparent 26%,#0004 38%,#000c 50%,#000 60%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 26%,#0004 38%,#000c 50%,#000 60%);
+ }
+}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-home .ongoing-trip-card .beta-home-trip-banner{background:transparent!important}
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-banner .trip-intro-copy :is(h2,h2 a,.holiday-region,.pocket-card-date,.pocket-card-days,.beta-spending-link,.beta-spending-link strong){color:var(--p-ink);text-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-banner .trip-intro-copy .holiday-region{color:var(--p-muted)}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .pocket-next-heading{color:var(--p-accent);text-shadow:none}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .canvas-footer{color:var(--p-muted);text-shadow:none}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome{--p-home-fade-tail:80px}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome:before{
+ background:linear-gradient(180deg,var(--p-home-nav-shade),var(--p-home-photo-shade)),var(--p-home-photo) center 52%/cover no-repeat;
+}
+html[data-journey-beta][data-pocket-beta] #app .checklist-meta .checklist-private{display:inline-flex;align-items:center;gap:4px;color:var(--p-accent);font-weight:500}
+html[data-journey-beta][data-pocket-beta] #app .checklist-meta .checklist-private svg{width:12px;height:12px}
+@media(min-width:761px){
+ /* Same photo-to-canvas rhythm as phone, with a wide welcome and reading space. */
+ html[data-journey-beta][data-pocket-beta][data-beta-home] body:before{
+  position:absolute;inset:0 0 auto;height:clamp(310px,36vh,390px);
+  background:linear-gradient(180deg,var(--p-home-nav-shade),var(--p-home-photo-shade)),var(--p-home-photo) center 42%/cover no-repeat;
+  mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent);
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area{background:transparent}
+ html[data-journey-beta][data-pocket-beta] #app .beta-home:has(.ongoing-trip-card)>.beta-home-welcome{margin:18px 0 76px;padding:8px 0 0;min-height:112px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-home .ongoing-trip-card .beta-home-trip-banner .holiday-scene{
+  mask-image:linear-gradient(90deg,transparent 32%,#0008 52%,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent 32%,#0008 52%,#000 70%);
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .pocket-next-heading{color:var(--p-accent);text-shadow:none}
+ html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome{min-height:calc(100svh - 220px)}
+ html[data-journey-beta][data-pocket-beta][data-beta-home]:has(.beta-home:not(:has(.ongoing-trip-card))) body:before{height:100svh;mask-image:linear-gradient(#000 60%,transparent);-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home{padding-inline:20px}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome{padding-top:24px;padding-bottom:24px;margin-bottom:40px;--p-home-fade-tail:72px}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome .pocket-home-greeting{font-size:20px;line-height:28px;margin-bottom:8px}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome h1{font-size:clamp(30px,8.2vw,36px);line-height:1.15;margin-bottom:24px}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-plan-box>div{gap:12px}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-plan-box :is([data-action=new-trip],[data-action=join]){min-height:42px;border-radius:12px;background:color-mix(in srgb,var(--p-home-photo-shade) 35%,transparent)}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .pocket-next-heading{margin-bottom:16px;font-size:13px}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .ongoing-trip{margin-top:0}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .ongoing-trip-card .trip-intro-copy{padding:16px 18px 18px}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome{min-height:clamp(340px,62svh,540px);padding-block:40px}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome h1{font-size:clamp(36px,10vw,44px)}
+}
+
+html[data-journey-beta][data-pocket-beta] #modal .field:has([name=checklist_visibility]){grid-column:1/-1}
+
+/* Outlined actions remain legible where the photo fades into pale sand. */
+html[data-journey-beta][data-pocket-beta]{--p-home-action-ink:#12343e;--p-home-action-outline:#12343e80}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-plan-box :is([data-action=new-trip],[data-action=join]){color:var(--p-home-action-ink);border-color:var(--p-home-action-outline);background:transparent;text-shadow:none;font-weight:600}
+
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome:before{
+  background:linear-gradient(180deg,transparent 38%,color-mix(in srgb,var(--p-page) 70%,transparent) 100%),linear-gradient(180deg,var(--p-home-nav-shade),var(--p-home-photo-shade)),var(--p-home-photo) center 52%/cover no-repeat;
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-plan-box :is([data-action=new-trip],[data-action=join]){font-size:13px;border-color:var(--p-home-action-ink)}
+}

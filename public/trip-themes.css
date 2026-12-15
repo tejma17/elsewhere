@@ -1,0 +1,300 @@
+/* Trip-only colours and component illustrations. Content keeps its existing
+   dimensions; the surface below the photographic cover is full viewport width. */
+:root[data-theme="light"] :is(.workspace, dialog)[data-travel-theme="tropical"] {
+  --paper: #f3f5ef; --white: #fffef9; --ink: #203e37; --muted: #5e776e;
+  --line: #d6e1d8; --teal: #286f61; --teal-light: #e4eee5;
+  --surface-2: #e9efe7; --surface-3: #dce7db; --on-accent: #fff;
+  --coral: #a8664d;
+}
+:root[data-theme="light"] :is(.workspace, dialog)[data-travel-theme="winter"] {
+  --paper: #e3edf8; --white: #f6faff; --ink: #243e58; --muted: #526c83;
+  --line: #bed1e3; --teal: #386c91; --teal-light: #dbe8f5;
+  --surface-2: #dce9f5; --surface-3: #caddec; --on-accent: #fff;
+  --coral: #936757;
+  --trip-paper-texture: radial-gradient(ellipse at 95% 8%, #9cc3e84a, transparent 55%), radial-gradient(ellipse at 8% 55%, #ffffff80, transparent 62%);
+}
+:root[data-theme="light"] :is(.workspace, dialog)[data-travel-theme="heritage"] {
+  --paper: #f2dfd1; --white: #fff6ed; --ink: #4c352d; --muted: #795e4e;
+  --line: #dbbda7; --teal: #925844; --teal-light: #efd9c9;
+  --surface-2: #f0dfcf; --surface-3: #e5cdb9; --on-accent: #fff;
+  --coral: #9e6550;
+  --trip-paper-texture: radial-gradient(ellipse at 98% 4%, #d0927a33, transparent 58%), radial-gradient(ellipse at 5% 65%, #fff2df80, transparent 65%);
+}
+:root[data-theme="light"] :is(.workspace, dialog)[data-travel-theme="alpine"] {
+  --paper: #e2e9e3; --white: #f6f8f3; --ink: #2d423e; --muted: #5b7169;
+  --line: #bfcec4; --teal: #466d67; --teal-light: #dce8e1;
+  --surface-2: #dce6df; --surface-3: #cddbd2; --on-accent: #fff;
+  --coral: #946c5c;
+  --trip-paper-texture: radial-gradient(ellipse at 97% 0%, #88a9b53b, transparent 57%), radial-gradient(ellipse at 4% 62%, #b5a28429, transparent 62%);
+}
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="tropical"] {
+  --paper: #0e232d; --white: #1a333f; --ink: #edf5f2; --muted: #b0c8cb;
+  --line: #385762; --teal: #95dcd2; --teal-light: #244751;
+  --surface-2: #223e49; --surface-3: #2b505a; --on-accent: #103832; --coral: #e8b69b;
+  --trip-paper-texture: radial-gradient(ellipse 800px 570px at 92% 260px, #2263784a, transparent 75%), radial-gradient(ellipse 640px 640px at 8% 850px, #18514d45, transparent 75%);
+}
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="winter"] {
+  --paper: #16283b; --white: #22384f; --ink: #e2eef8; --muted: #abc6dd;
+  --line: #3b5975; --teal: #a6cde8; --teal-light: #304b65;
+  --surface-2: #29445c; --surface-3: #3b566e; --on-accent: #233c4e; --coral: #d6b2a1;
+  --trip-paper-texture: radial-gradient(ellipse at 96% 0%, #467db53d, transparent 58%), radial-gradient(ellipse at 5% 60%, #9cc2e60f, transparent 62%);
+}
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="heritage"] {
+  --paper: #31231e; --white: #47332b; --ink: #f4e5d8; --muted: #d2b5a0;
+  --line: #694d3e; --teal: #dfb095; --teal-light: #573c2e;
+  --surface-2: #50392e; --surface-3: #634734; --on-accent: #402b20; --coral: #e0b494;
+  --trip-paper-texture: radial-gradient(ellipse at 98% 0%, #b25e3d33, transparent 58%), radial-gradient(ellipse at 4% 60%, #dfb58b0d, transparent 65%);
+}
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="alpine"] {
+  --paper: #202e2d; --white: #2b3e3a; --ink: #e3eeea; --muted: #b3c9c0;
+  --line: #465e54; --teal: #b4d0c5; --teal-light: #354e44;
+  --surface-2: #354b43; --surface-3: #455e51; --on-accent: #243b32; --coral: #d2af99;
+  --trip-paper-texture: radial-gradient(ellipse at 97% 0%, #779caa29, transparent 58%), radial-gradient(ellipse at 4% 65%, #ac967526, transparent 65%);
+}
+/* The remaining palettes stay on the workspace, never the app shell, top bar,
+   Home, trip library or global documents. The classic id stays compatible with
+   saved trips and represents the neutral mixed-destination notebook. */
+:root[data-theme="light"] :is(.workspace, dialog)[data-travel-theme="woodland"] {
+  --paper:#edf3ed; --white:#fbfdf8; --ink:#263f32; --muted:#5a7060;
+  --line:#ccd9ca; --teal:#366b4d; --teal-light:#dfeadf; --on-accent:#fff;
+  --surface-2:#e2ebe0; --surface-3:#d3e1d1; --coral:#996242;
+  --trip-paper-texture:radial-gradient(ellipse at 0% 16%,#a7c0a52e,transparent 55%),radial-gradient(ellipse at 100% 65%,#c1d1ae35,transparent 60%);
+}
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="woodland"] {
+  --paper:#172920; --white:#22392a; --ink:#ecf3e7; --muted:#b4c9b4;
+  --line:#405945; --teal:#b9d4a2; --teal-light:#304b32; --on-accent:#24351c;
+  --surface-2:#2b4431; --surface-3:#38553b; --coral:#dfb392;
+  --trip-paper-texture:radial-gradient(ellipse at 0% 16%,#6f985526,transparent 55%),radial-gradient(ellipse at 100% 65%,#7da35b14,transparent 60%);
+}
+:root[data-theme="light"] :is(.workspace, dialog)[data-travel-theme="urban"] {
+  --paper:#f1f0f6; --white:#fdfcff; --ink:#363449; --muted:#68667d;
+  --line:#d9d5e5; --teal:#67508b; --teal-light:#e9e3f2; --on-accent:#fff;
+  --surface-2:#e9e6f0; --surface-3:#dcd7e8; --coral:#aa6552;
+  --trip-paper-texture:radial-gradient(ellipse at 100% 15%,#b5a6ce2b,transparent 60%),radial-gradient(ellipse at 0% 70%,#c8cfdf26,transparent 60%);
+}
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="urban"] {
+  --paper:#222334; --white:#2e3045; --ink:#efedf8; --muted:#bcb9d3;
+  --line:#4d4b68; --teal:#c9baf0; --teal-light:#423b59; --on-accent:#302742;
+  --surface-2:#37384e; --surface-3:#46435f; --coral:#edb29c;
+  --trip-paper-texture:radial-gradient(ellipse at 100% 15%,#a18bde1c,transparent 60%),radial-gradient(ellipse at 0% 70%,#869ec014,transparent 60%);
+}
+:root[data-theme="light"] :is(.workspace, dialog)[data-travel-theme="countryside"] {
+  --paper:#f5f3e6; --white:#fffef5; --ink:#42472e; --muted:#707451;
+  --line:#dfdfc7; --teal:#61703d; --teal-light:#e9edd8; --on-accent:#fff;
+  --surface-2:#eeefdc; --surface-3:#e0e5c8; --coral:#9c6847;
+  --trip-paper-texture:radial-gradient(ellipse at 100% 4%,#e0c66e22,transparent 60%),radial-gradient(ellipse at 0% 70%,#acbe8526,transparent 60%);
+}
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="countryside"] {
+  --paper:#292d20; --white:#363d29; --ink:#f0f1df; --muted:#c1c8a8;
+  --line:#515d3e; --teal:#d0dba5; --teal-light:#464f31; --on-accent:#30391c;
+  --surface-2:#3e472d; --surface-3:#4e5838; --coral:#e3bd91;
+  --trip-paper-texture:radial-gradient(ellipse at 100% 4%,#c9b35817,transparent 60%),radial-gradient(ellipse at 0% 70%,#91af5f1a,transparent 60%);
+}
+:root[data-theme="light"] :is(.workspace, dialog)[data-travel-theme="desert"] {
+  --paper:#f5eada; --white:#fff9ee; --ink:#4c3c2c; --muted:#7c6850;
+  --line:#e1ccb0; --teal:#8b643b; --teal-light:#efe0c6; --on-accent:#fff;
+  --surface-2:#f0e1ca; --surface-3:#e9d5b6; --coral:#ac6348;
+  --trip-paper-texture:radial-gradient(ellipse at 100% 7%,#e0b26830,transparent 60%),radial-gradient(ellipse at 0% 70%,#f6d8b42b,transparent 60%);
+}
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="desert"] {
+  --paper:#32291f; --white:#453729; --ink:#f7ebd7; --muted:#d1bea0;
+  --line:#66513a; --teal:#e5c48c; --teal-light:#594329; --on-accent:#3f2d16;
+  --surface-2:#503e2c; --surface-3:#624c32; --coral:#e8b296;
+  --trip-paper-texture:radial-gradient(ellipse at 100% 7%,#c38c4323,transparent 60%),radial-gradient(ellipse at 0% 70%,#d9995e14,transparent 60%);
+}
+/* Mixed uses the existing notebook surfaces. Only the small route details
+   and washed-out edge drawings are new; it remains the quiet fallback. */
+:is(.workspace, dialog)[data-travel-theme="classic"] { --trip-paper-texture:radial-gradient(ellipse at 100% 12%,color-mix(in srgb,var(--teal-light) 55%,transparent),transparent 58%); }
+
+/* Do not put a background on the main element: the cover extends behind the
+   navigation. This full-width sibling of the cover contains centred content. */
+:is(.workspace, dialog)[data-trip-illustrated] {
+  --action: var(--teal); --on-action: var(--on-accent);
+  --plan-text: var(--ink); --plan-note: var(--muted); --plan-divider: var(--line);
+}
+.workspace[data-trip-illustrated] .itinerary-view {
+  --plan-text: var(--ink); --plan-note: var(--muted); --plan-divider: var(--line);
+}
+.workspace[data-trip-illustrated] > .trip-theme-surface {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 60vh;
+  background-color: var(--paper);
+  background-image: var(--trip-paper-texture, radial-gradient(ellipse at 0% 28%, color-mix(in srgb, var(--teal-light) 75%, transparent), transparent 65%), radial-gradient(ellipse at 100% 80%, color-mix(in srgb, var(--surface-3) 55%, transparent), transparent 55%));
+  background-repeat: no-repeat;
+}
+.workspace[data-trip-illustrated] .workspace-content {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.trip-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  color: #4c9480;
+}
+.trip-atmosphere > svg { position: absolute; }
+.trip-atmosphere--woodland,.trip-atmosphere--alpine { color:var(--teal); }
+.trip-atmosphere:not(:has(.trip-atmosphere__palm)) { color:var(--teal); }
+.trip-atmosphere__scene--left { width:280px; height:auto; left:-132px; top:160px; opacity:.16; }
+.trip-atmosphere__scene--right { width:min(740px,68vw); height:auto; right:-280px; top:100px; opacity:.15; }
+.trip-atmosphere__wash { fill:currentColor; fill-opacity:.1; }
+.trip-atmosphere--woodland .trip-atmosphere__scene--right { right:-305px; transform:rotate(-9deg); opacity:.17; }
+.trip-atmosphere--urban .trip-atmosphere__scene--right { top:180px; right:-275px; opacity:.14; }
+.trip-atmosphere--heritage .trip-atmosphere__scene--right { right:-290px; top:85px; opacity:.12; }
+.trip-atmosphere--classic .trip-atmosphere__scene { opacity:.13; }
+.trip-atmosphere__palm { width: 270px; height: 360px; left: -120px; top: 130px; opacity: .27; transform: rotate(-8deg); }
+.trip-atmosphere__leaves { fill: currentColor; fill-opacity: .15; }
+.trip-atmosphere__veins { opacity: .55; }
+.trip-atmosphere__water { width: min(1020px, 90vw); height: auto; right: -270px; top: 110px; opacity: .24; }
+.trip-atmosphere__water-wash { fill: currentColor; fill-opacity: .07; stroke: none; }
+:root[data-theme="dark"] .workspace[data-travel-theme="tropical"] .trip-atmosphere { color: #70bbb4; }
+:root[data-theme="dark"] .workspace[data-travel-theme="tropical"] .trip-atmosphere__palm { opacity: .27; }
+:root[data-theme="dark"] .workspace[data-travel-theme="tropical"] .trip-atmosphere__water { opacity: .26; }
+:root[data-theme="dark"] :is(.workspace, dialog)[data-travel-theme="tropical"] { --action: #267b7a; --on-action: #f2fffa; }
+:root[data-theme="dark"] .workspace[data-travel-theme="tropical"] .day { box-shadow: 0 7px 24px #040f181c; }
+:root[data-theme="dark"] .workspace[data-travel-theme="tropical"] .day-details { background: linear-gradient(105deg, #24434d, #1b343f 80%); }
+:root[data-theme="dark"] .workspace[data-travel-theme="tropical"] .map-panel { box-shadow: 0 0 0 3px #243f4b66, 0 9px 28px #040f1829; }
+:root[data-theme="dark"] .workspace[data-travel-theme="tropical"] .map-panel-header { background: linear-gradient(110deg, #22444d, #1b343f); }
+/* Filter only basemap tiles: place pins and route colours stay unchanged. */
+:root[data-theme="dark"] .workspace[data-trip-illustrated] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.32) brightness(1.25) contrast(.72); }
+:root[data-theme="dark"] .workspace[data-trip-illustrated] .leaflet-control-attribution { background: var(--white); color: var(--muted); }
+:root[data-theme="dark"] .workspace[data-trip-illustrated] .leaflet-control-attribution a { color: var(--teal); }
+:root[data-theme="dark"] .workspace[data-trip-illustrated] .leaflet-bar a { background: var(--white); color: var(--ink); border-color: var(--line); }
+.trip-illustration {
+  display: block;
+  flex: none;
+  color: var(--teal);
+  pointer-events: none;
+  user-select: none;
+}
+.trip-illustration .theme-leaf-fill { fill: currentColor; fill-opacity: .13; }
+.trip-illustration--banner {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 26px;
+}
+.workspace[data-trip-illustrated] .journal-opening h2 { display: flex; align-items: center; gap: 12px; }
+.trip-illustration--heading { width: 30px; height: 32px; opacity: .75; }
+.workspace[data-trip-illustrated] .trip-cover-inner { padding-bottom: 36px; }
+.workspace[data-trip-illustrated] .map-panel {
+  overflow: visible;
+  border-color: color-mix(in srgb, var(--teal) 32%, var(--line));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal-light) 65%, transparent);
+}
+.workspace[data-trip-illustrated] #map-host { overflow: hidden; }
+.trip-illustration--map {
+  position: absolute;
+  width: 62px;
+  height: 47px;
+  top: -32px;
+  right: 20px;
+  z-index: 2;
+  transform: none;
+}
+.workspace[data-trip-illustrated] .map-panel-header {
+  border-radius: inherit;
+  background: linear-gradient(120deg, var(--white), var(--teal-light));
+}
+.workspace[data-trip-illustrated] .day { border-color: var(--line); }
+.workspace[data-trip-illustrated] .day-details {
+  background: linear-gradient(100deg, var(--teal-light), color-mix(in srgb, var(--white) 88%, var(--teal-light)) 78%);
+}
+.workspace[data-trip-illustrated] .day-number { position: relative; isolation: isolate; }
+.trip-illustration--day {
+  position: absolute;
+  width: 19px;
+  height: 26px;
+  top: -8px;
+  right: -9px;
+  opacity: .5;
+  transform: rotate(18deg);
+}
+.workspace[data-trip-illustrated] .workspace-tabs > button.active {
+  background: color-mix(in srgb, var(--teal-light) 70%, transparent);
+  border-radius: 8px 8px 0 0;
+}
+.workspace[data-trip-illustrated] .workspace-content .btn:not(.secondary):not(.ghost):not(.danger) {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--action);
+  color: var(--on-action);
+}
+.workspace[data-travel-theme="tropical"] .workspace-content .btn:not(.secondary):not(.ghost):not(.danger)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px 1px 1px auto;
+  width: 46px;
+  border-radius: inherit;
+  background: url('/assets/trip-themes/leaf-pattern.svg') no-repeat right center / auto 48px;
+  opacity: .24;
+  pointer-events: none;
+}
+.workspace[data-travel-theme="tropical"] .day-add {
+  position: relative;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--teal-light) 40%, transparent));
+}
+.workspace[data-travel-theme="tropical"] .day-add::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  bottom: 1px;
+  width: 65px;
+  height: 14px;
+  background: url('/assets/trip-themes/wave-line.svg') no-repeat center / cover;
+  opacity: .36;
+  pointer-events: none;
+}
+.workspace[data-travel-theme="tropical"] .map-caption {
+  background: url('/assets/trip-themes/wave-line.svg') no-repeat right 14px bottom 8px / 65px 15px;
+}
+/* Frost belongs to a button's top edge, rather than a layer over its label. */
+.workspace[data-travel-theme="winter"] .workspace-content .btn:not(.ghost):not(.danger) {
+  box-shadow: inset 0 2px 0 color-mix(in srgb, #fff 70%, transparent);
+  border-top-color: #d9e9f7;
+}
+.workspace[data-travel-theme="winter"] .trip-illustration--map { top: -21px; height: 32px; width: 36px; }
+.workspace[data-travel-theme="alpine"] .trip-illustration--map { top: -27px; height: 36px; width: 68px; transform: none; }
+.workspace[data-travel-theme="heritage"] .trip-illustration--map { top: -22px; height: 34px; width: 34px; transform: none; }
+.workspace:is([data-travel-theme="urban"],[data-travel-theme="woodland"],[data-travel-theme="countryside"],[data-travel-theme="desert"],[data-travel-theme="classic"]) .trip-illustration--map { width:47px; height:42px; top:-30px; }
+.workspace:not([data-travel-theme="tropical"]) .trip-illustration--day { width:23px; height:22px; right:-12px; top:-5px; transform:rotate(8deg); opacity:.4; }
+.workspace[data-travel-theme="urban"] .trip-illustration--day { transform:none; }
+.workspace[data-travel-theme="urban"] .day-add { background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--teal-light) 40%,transparent)); }
+.workspace[data-travel-theme="woodland"] .map-panel-header { background:linear-gradient(120deg,var(--white),var(--surface-3)); }
+.workspace:is([data-travel-theme="desert"],[data-travel-theme="countryside"]) .workspace-tabs > button.active { border-radius:16px 16px 0 0; }
+.workspace[data-travel-theme="heritage"] .day-details { border-inline-start:2px solid color-mix(in srgb,var(--teal) 35%,transparent); }
+@media (max-width: 1000px) {
+  .workspace[data-trip-illustrated] .map-panel { position: relative; top: auto; }
+}
+@media (max-width: 600px) {
+  .trip-atmosphere__scene--left { width:190px; left:-145px; top:160px; opacity:.12; }
+  .trip-atmosphere__scene--right { width:420px; right:-315px; top:150px; opacity:.11; }
+  .trip-atmosphere--urban .trip-atmosphere__scene--right { right:-315px; top:190px; }
+  .trip-atmosphere--woodland .trip-atmosphere__scene--right { right:-315px; opacity:.12; }
+  .trip-atmosphere--heritage .trip-atmosphere__scene--right { right:-315px; opacity:.1; }
+  .trip-atmosphere__palm { width: 190px; height: 255px; left: -125px; top: 100px; opacity: .2; }
+  .trip-atmosphere__water { width: 560px; right: -305px; top: 100px; opacity: .18; }
+  .trip-illustration--banner { height: 18px; }
+  .trip-illustration--heading { width: 26px; height: 29px; }
+  .trip-illustration--map { width: 45px; height: 35px; top: -24px; }
+  .workspace[data-trip-illustrated] .trip-cover-inner { padding-bottom: 30px; }
+  .workspace[data-travel-theme="tropical"] .day-add::after { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .workspace[data-travel-theme="tropical"] .trip-illustration--heading { animation: trip-leaf-sway 8s ease-in-out infinite; transform-origin: 25% 90%; }
+  .workspace[data-travel-theme="tropical"] .trip-illustration--map { animation: trip-map-bob 9s ease-in-out infinite; transform-origin: 25% 90%; }
+  @keyframes trip-leaf-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes trip-map-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-2px) rotate(2deg); } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace[data-trip-illustrated] .trip-atmosphere { animation:trip-atmosphere-arrive .65s ease-out both; }
+  @keyframes trip-atmosphere-arrive { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+}

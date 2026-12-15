@@ -1,0 +1,103 @@
+html[data-journey-beta][data-pocket-beta] #app .home-current-agenda{
+ margin:16px 0 0;padding:16px 20px 8px;border:1px solid var(--p-card-border,var(--p-line));
+ border-radius:16px;background:var(--p-surface);color:var(--p-ink);text-align:left;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-agenda-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-agenda-heading p{margin:0 0 3px;color:var(--p-muted);font:500 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .home-agenda-heading h3{margin:0;color:var(--p-ink);font:600 17px/22px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app :is(.home-agenda-docs,.home-agenda-open){
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+ color:var(--p-accent);font:600 12px/16px var(--sans);text-decoration:none;white-space:nowrap;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-agenda-docs{
+ flex:none;padding:0 12px;border:1px solid var(--p-card-border,var(--p-line));border-radius:10px;
+ background:color-mix(in srgb,var(--p-accent) 7%,var(--p-surface));cursor:pointer;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-agenda-open{display:flex;width:fit-content;margin-left:auto}
+html[data-journey-beta][data-pocket-beta] #app :is(.home-agenda-docs,.home-agenda-open) svg{width:16px;height:16px}
+html[data-journey-beta][data-pocket-beta] #app .home-agenda-list{list-style:none;margin:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .home-agenda-stop{
+ --home-stop-title-font:600 14px/19px var(--sans);
+ --home-stop-tile-size:32px;
+ --home-stop-details-gap:3px;
+ --home-stop-note-line:16px;
+ display:grid;grid-template-columns:minmax(0,1fr) 62px 32px;
+ grid-template-rows:auto calc(var(--home-stop-details-gap) + var(--home-stop-note-line)) auto;
+ align-content:center;column-gap:8px;padding:5px 0;min-height:68px;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-link{
+ position:relative;display:grid;grid-area:1 / 1 / span 2;grid-template-columns:var(--home-stop-tile-size) minmax(0,1fr);
+ grid-template-rows:auto auto;grid-template-rows:subgrid;
+ column-gap:8px;color:var(--p-ink);text-decoration:none;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-icon{
+ display:grid;grid-area:1 / 1 / span 2;align-self:center;place-items:center;box-sizing:border-box;
+ width:var(--home-stop-tile-size);aspect-ratio:1;border-radius:10px;
+ color:color-mix(in srgb,var(--home-kind-color) 50%,var(--p-ink));border:1px solid color-mix(in srgb,currentColor 34%,transparent);
+ background:color-mix(in srgb,var(--home-kind-color) 24%,var(--p-surface));
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-link:not(:has(.home-stop-note)) .home-stop-icon{
+ position:absolute;grid-row:1 / 2;grid-column:1 / 2;inset-block-start:50%;inset-inline-start:0;transform:translateY(-50%);
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-icon svg{width:19px;height:19px}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-name{
+ grid-area:1 / 2;align-self:start;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;
+ font:var(--home-stop-title-font);font-weight:700;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-note{
+ grid-area:2 / 2;align-self:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+ margin-block-start:var(--home-stop-details-gap);color:var(--p-muted);font:400 12px/var(--home-stop-note-line) var(--sans);
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-time{
+ grid-area:1 / 2;align-self:start;justify-self:end;white-space:nowrap;color:var(--p-ink);
+ font:var(--home-stop-title-font);font-variant-numeric:tabular-nums;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-untimed{color:var(--p-muted);font-weight:500}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-weather{
+ /* Any extra forecast label extends below the track shared with the notes. */
+ display:grid;grid-area:2 / 2 / span 2;place-items:start end;min-height:28px;margin-block-start:var(--home-stop-details-gap);
+ color:var(--p-muted);font:400 12px/16px var(--sans);text-align:right;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-weather .itinerary-place-weather{
+ display:inline-flex;align-items:flex-start;justify-content:flex-end;min-width:44px;min-height:28px;
+ padding:0;background:transparent;border:0;color:var(--p-ink);
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-weather .weather-reading{
+ display:inline-flex;align-items:center;gap:0 3px;color:inherit;font:500 12px/16px var(--sans);white-space:nowrap;
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-weather .weather-reading:has(>.weather-possible-label){grid-template-columns:auto auto;justify-items:end}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-weather .itinerary-weather-icon{width:15px;height:15px}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-weather .weather-possible-label{font-size:9px;line-height:12px;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-weather :is(.pocket-place-time,.home-weather-unavailable,.itinerary-place-weather[hidden]){display:none}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-weather:has([data-weather-loaded=true][hidden]) .home-weather-unavailable{display:inline}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-map{
+ display:grid;grid-area:1 / 3 / span 3;place-items:center;align-self:center;justify-self:start;
+ width:40px;min-height:44px;color:var(--p-accent);
+}
+html[data-journey-beta][data-pocket-beta] #app .home-stop-map svg{width:18px;height:18px}
+html[data-journey-beta][data-pocket-beta] #app .home-agenda-empty{margin:12px 0 2px;color:var(--p-muted);font:400 14px/20px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .home-current-agenda :is(a,button):focus-visible{outline:2px solid var(--p-accent);outline-offset:2px}
+html[data-journey-beta][data-pocket-beta] #app .home-current-agenda a:hover{color:var(--p-accent)}
+html[data-journey-beta][data-pocket-beta] #modal .home-trip-doc-list{list-style:none;margin:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #modal .home-trip-doc-list li+li{border-top:1px solid var(--trip-border,var(--line))}
+html[data-journey-beta][data-pocket-beta] #modal .home-trip-doc-list button{
+ display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:50px;
+ padding:8px 4px;background:transparent;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+html[data-journey-beta][data-pocket-beta] #modal .home-trip-doc-list button:disabled{opacity:.65;cursor:default}
+html[data-journey-beta][data-pocket-beta] #modal .home-trip-doc-list :is(strong,small){display:block;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .home-trip-doc-list strong{font:600 14px/20px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .home-trip-doc-list small{font:400 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .home-trip-doc-list svg{width:16px;height:16px}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #app .home-current-agenda{padding:12px 10px 5px;margin-bottom:64px}
+ html[data-journey-beta][data-pocket-beta] #app .home-agenda-heading h3{font-size:16px}
+ html[data-journey-beta][data-pocket-beta] #app .home-agenda-stop{
+  --home-stop-title-font:600 13px/18px var(--sans);
+  grid-template-columns:minmax(0,1fr) 60px 32px;column-gap:4px;
+ }
+ html[data-journey-beta][data-pocket-beta] #app .home-stop-link{column-gap:7px}
+}

@@ -1,0 +1,35 @@
+{
+  "name": "elsewhere",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A collaborative travel planner with itineraries, documents, expenses and connected AI tools.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-local.mjs",
+    "build": "npm run setup && npm run build:integrations && npm run build:mcp && npm run build:web",
+    "build:web": "node scripts/package-pocket-live.mjs",
+    "build:beta": "node scripts/package-journey-beta.mjs",
+    "build:integrations": "node scripts/package-sharepenny.mjs && node scripts/package-mcp-icons.mjs",
+    "build:mcp": "node mcp/package-upload-app.mjs && node mcp/package-read-app.mjs",
+    "dev": "python3 scripts/preview.py",
+    "test": "node scripts/run-tests.mjs unit",
+    "test:database": "node scripts/run-tests.mjs database",
+    "check": "node scripts/check-workspace.mjs",
+    "verify": "npm run build && npm run check && npm test",
+    "audit:dependencies": "npm audit"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.17",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@supabase/middleware": "1.0.0",
+    "@supabase/server": "1.9.2",
+    "acorn": "8.19.0",
+    "esbuild": "0.28.2",
+    "zod": "4.6.7"
+  }
+}

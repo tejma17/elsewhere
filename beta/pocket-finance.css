@@ -1,0 +1,373 @@
+/* Live finance in the approved Pocket presentation. No Journey stylesheet dependency. */
+html[data-journey-beta][data-pocket-beta]{--finance-food:var(--accent);--finance-transport:#4c97b6;--finance-stays:#8f85c5;--finance-activities:#579d88;--finance-shopping:#bf7ca6;--finance-other:#8199a5;--finance-nature:#579d88;--finance-health:#b24f66;--finance-sports:#357e66;--finance-work:#4d73a5;--finance-education:#9b7138;--finance-gifts:#a05890;--finance-bills:#627c86;--finance-refund:var(--danger)}
+html[data-journey-beta][data-pocket-beta] .beta-trip-main{--finance-food:var(--accent)}
+html[data-journey-beta][data-pocket-beta][data-theme=dark]{--finance-transport:#9ccde0;--finance-stays:#c3bbed;--finance-activities:#a4d8c5;--finance-shopping:#e2b8d4;--finance-other:#beced5;--finance-nature:#a4d8c5;--finance-health:#efb2be;--finance-sports:#a4d8c5;--finance-work:#b7cfed;--finance-education:#e7cda2;--finance-gifts:#e4bdd9;--finance-bills:#c4d8df}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-overview{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:20px 0 14px;color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-overview .pocket-finance-total{display:block;min-width:0;flex:1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-total>.expense-total-mark,html[data-journey-beta][data-pocket-beta] #app .pocket-finance-total>small{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-total :is(.eyebrow,small){color:var(--muted);font:400 12px/1.4 var(--sans);text-transform:none;letter-spacing:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-total strong{display:block;margin:6px 0 0;color:var(--ink);font:600 23px/1.3 var(--p-number);letter-spacing:-.7px;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-total strong small{display:block;margin-top:3px;font:400 11px/1.4 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-net{display:grid;flex:0 1 42%;gap:7px;padding-top:1px;text-align:right;min-width:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-net>span{font:400 11px/1.4 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-net strong{font:600 17px/1.35 var(--p-number);letter-spacing:-.5px;overflow-wrap:anywhere;color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-net[data-tone=positive] :is(strong,.live-money){color:var(--success)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-net[data-tone=negative] :is(strong,.live-money){color:var(--danger)}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-finance-total strong,.pocket-finance-net strong,.pocket-expense-amount,.pocket-finance-history-amount,.live-money){font-family:var(--p-number);font-variant-numeric:lining-nums tabular-nums}
+/* The select retains the original tabs and source action handlers. */
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:48px;width:100%;margin:0 0 8px;padding:0;border:0;background:none;box-shadow:none;flex-direction:row;flex-wrap:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-toolbar .finance-tabs[hidden]{display:none!important}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-toolbar .beta-finance-view{margin-right:auto;flex:1;width:auto;max-width:190px;min-width:105px;height:48px;min-height:48px;padding:8px 28px 8px 0;border:0;border-radius:0;background-color:transparent;color:var(--ink);font:600 15px/1.3 var(--sans);letter-spacing:-.2px;box-shadow:none;cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-toolbar .beta-finance-view option{background:var(--paper);color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-toolbar :is(.pocket-finance-settings,.pocket-finance-add){display:inline-flex;position:relative;isolation:isolate;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;min-width:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-toolbar .pocket-finance-add{background:radial-gradient(circle,var(--accent) 0 16px,transparent 17px);color:var(--on-accent)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-toolbar .pocket-finance-settings:hover{background:var(--soft);color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-toolbar :is(.pocket-finance-settings,.pocket-finance-add) svg{width:20px;height:20px}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-finance-toolbar,.pocket-finance-overview) .icon{fill:none;stroke:currentColor;stroke-width:1.6}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-heading{margin:0;padding:0;min-height:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-heading>div:empty{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-heading :is(h2,.beta-finance-group,p:not([role=status],[role=alert],.form-error):not(:has([role=status],[role=alert],.form-error))){display:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-ledger-source-redundant{display:none!important}
+/* Quiet dates, title and paid context; notes/history/edit stay in the row menu. */
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout{display:block;width:100%;min-width:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout>:is(div,aside){width:100%;min-width:0;max-width:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout .pocket-expense-list{padding:0;background:none;border:0;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-date{margin:0 0 6px;padding:0;border:0;background:none}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-expense-date-title,.beta-history-date){margin:0;padding:9px 0 3px;color:var(--muted);font:500 11px/1.5 var(--sans);letter-spacing:.35px;text-transform:uppercase}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row{display:grid;position:relative;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;min-height:56px;margin:0;padding:8px 0;gap:0 9px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--ink);overflow:visible}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-date>.pocket-expense-row:last-child{border-bottom:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row[data-pocket-expense-trigger]{cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row>.pocket-expense-symbol{grid-column:1;grid-row:1/3;display:grid;place-items:center;width:28px;height:28px;align-self:center;margin:0;padding:6px;border:0;border-radius:9px;background:color-mix(in srgb,var(--pocket-expense-category) 12%,var(--paper));color:color-mix(in srgb,var(--pocket-expense-category) 72%,var(--ink))}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row .pocket-expense-symbol svg{width:16px;height:16px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row>.pocket-expense-copy{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:4px;align-self:center;min-width:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-copy>.pocket-expense-title{display:block;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14px/1.35 var(--sans);letter-spacing:-.2px;color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-context{display:flex;align-items:center;gap:3px;min-width:0;color:var(--muted);font:400 11px/1.3 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-context>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-context>svg{width:12px;height:12px;flex:0 0 12px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-context[data-tone=paid]{color:var(--success)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-context[data-tone=owed]{color:var(--danger)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-source-meta{position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;white-space:nowrap!important}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row>.pocket-expense-amount{grid-column:3;grid-row:1;align-self:end;max-width:130px;margin:0;padding:0;white-space:nowrap;text-align:right;color:var(--ink);font:500 14px/1.3 var(--p-number);letter-spacing:-.3px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options{position:relative;grid-column:3;grid-row:2;justify-self:end;align-self:start;min-width:0;margin:0;padding:0;border:0;background:none;border-radius:0;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options>summary{display:grid;place-items:center;width:28px;height:24px;min-height:24px;margin:0 -5px -4px 0;padding:0;border:0;border-radius:9px;background:none;color:var(--muted);list-style:none;cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options>summary::-webkit-details-marker{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options>summary svg{width:16px;height:16px;pointer-events:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options[open]{z-index:8}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options-body{position:absolute;right:0;top:26px;width:min(260px,calc(100vw - 46px));max-height:min(300px,55dvh);overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 8px 25px color-mix(in srgb,var(--ink) 13%,transparent);color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options:not([open])>.pocket-expense-options-body{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options .beta-ledger-actions{display:flex;flex-direction:column;gap:0;margin:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options .beta-ledger-actions :is(button,.btn,.icon-btn){display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;height:auto;min-height:42px;padding:9px;border:0;border-radius:9px;background:none;color:var(--ink);font:400 12px/1.4 var(--sans);text-align:left;white-space:normal}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options .beta-ledger-actions svg{width:16px;height:16px;flex:0 0 16px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options .beta-ledger-details{margin:0;padding:0 9px;border:0;background:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options .beta-ledger-details>summary{min-height:40px;padding:11px 0;font:400 12px/1.4 var(--sans);color:var(--ink);cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-options .beta-ledger-details>p{margin:4px 0;font:400 12px/1.6 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-action-label{min-width:0;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row>.pill{grid-column:2/-1;grid-row:3;justify-self:start;margin-top:4px;font:400 10px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout .beta-ledger-row--payment{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+html[data-journey-beta][data-pocket-beta] #app .beta-ledger-row--payment>.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-ledger-row--payment .beta-ledger-title{grid-column:1;grid-row:1;font:500 12px/1.5 var(--sans);color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .beta-ledger-row--payment .beta-ledger-amount{grid-column:2;grid-row:1;font:500 14px/1.5 var(--p-number);white-space:nowrap;color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .beta-ledger-row--payment :is(.beta-ledger-meta,.beta-ledger-details){grid-column:1/-1;grid-row:auto;margin:0;font:400 11px/1.5 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-ledger-row--payment>.beta-ledger-actions{align-self:center}
+html[data-journey-beta][data-pocket-beta] #app .beta-ledger-row--payment .beta-ledger-actions :is(button,.btn){min-height:36px;padding:6px 8px;font-size:11px}
+/* Source-owned balances, direct debts and transfer permissions are unchanged. */
+html[data-journey-beta][data-pocket-beta] #app .pocket-settlements-layout>aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-settlements-layout>aside>.panel{width:100%;min-width:0;max-width:none;box-sizing:border-box;padding:18px;border:0;border-radius:18px;background:var(--paper);box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout>aside h3{font:600 15px/1.4 var(--sans);margin:0 0 12px;color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .beta-owes-row{display:grid;grid-template-columns:minmax(75px,.85fr) minmax(0,1.5fr);gap:8px 14px;align-items:start;padding:10px 0;font:400 12px/1.45 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-owes-row>strong{font-weight:550;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-owes-row>div{min-width:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-owes-row p{display:flex;justify-content:space-between;gap:8px;margin:0 0 5px;font-size:11px}
+html[data-journey-beta][data-pocket-beta] #app .beta-owes-row p>span{min-width:0;color:var(--muted);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-owes-row b{white-space:nowrap;font:500 13px/1.45 var(--p-number);color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout .settlement{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 12px;padding:12px 0;margin:0;border:0;border-radius:0;background:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout .settlement+.settlement{border-top:1px solid var(--line)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout .settlement>strong{grid-column:1;grid-row:1;align-self:center;min-width:0;font:500 11px/1.5 var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout .settlement>p{grid-column:2;grid-row:1;margin:0;font:600 15px/1.5 var(--p-number);white-space:nowrap;color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-expense-layout .settlement :is(.btn,.button){grid-column:1/-1;grid-row:2;justify-self:start;width:auto;min-height:36px;font-size:11px;padding:5px 8px;background:var(--soft);color:var(--ink);border:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-sharepenny-link{display:flex;align-items:center;justify-content:flex-end;gap:5px;width:max-content;max-width:100%;margin:14px 0 0 auto;padding:6px 0;color:var(--accent);font:500 12px/1.4 var(--sans);text-decoration:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-sharepenny-link svg{width:15px;height:15px}
+/* Category ring: local Pocket composition; source category/refund values remain exact. */
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-category-panel{padding:15px 0 0;margin:0 0 20px;border:0;border-radius:0;background:none;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-category-panel>header,html[data-journey-beta][data-pocket-beta] #app .pocket-finance-category-panel .story-panel-heading{display:block;margin:0 0 24px;text-align:center}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-category-panel :is(h3,h4){margin:0;font:400 22px/1.3 var(--p-heading);color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-category-panel>header>span{font:400 11px/1.5 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-breakdown{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:22px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-visual{display:grid;justify-items:center;gap:10px;min-width:0;max-width:250px;width:100%;margin:auto}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-ring{position:relative;width:208px;max-width:100%;aspect-ratio:1;isolation:isolate;margin:auto}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-ring>svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-ring circle{fill:none;stroke-width:24}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-track{stroke:var(--soft)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-arc{stroke:var(--category-colour)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-centre{position:absolute;inset:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;pointer-events:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-centre>:is(span,small){font:400 11px/1.4 var(--sans);color:var(--muted);white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-centre>strong{font:600 25px/1.2 var(--p-number);color:var(--ink);letter-spacing:-.8px;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-centre>strong[data-long-value]{font-size:17px}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-adjustments{display:grid;gap:5px;width:100%;max-width:220px;margin:0;font:400 11px/1.45 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-adjustments>div{display:flex;justify-content:space-between;gap:8px}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-adjustments dt{color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-adjustments dd{margin:0;color:var(--ink);font-family:var(--p-number)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-adjustments>div:first-child dd{color:var(--danger)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-legend{list-style:none;margin:0;padding:0;min-width:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-legend li{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:49px;padding:9px 0;border:0;border-bottom:1px solid var(--line)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-legend li:last-child{border:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-symbol{display:block;width:9px;height:9px;min-width:9px;min-height:9px;padding:0;border:0;border-radius:50%;background:var(--category-colour)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-symbol svg{display:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-legend li>div{min-width:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-legend strong{display:block;font:400 13px/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-legend b{font:500 15px/1.3 var(--p-number);letter-spacing:-.3px;text-align:right;white-space:nowrap;color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-legend b.is-refund{color:var(--danger)}
+html[data-journey-beta][data-pocket-beta] #app .beta-category-legend small{display:block;font:400 10px/1.5 var(--sans);margin-top:2px;color:var(--muted);overflow-wrap:anywhere}
+/* Advanced charts retain the source's signed zero lines and exact text tables. */
+html[data-journey-beta][data-pocket-beta] #app .spending-stories>.story-intro{margin:4px 0 16px;padding:0;border:0;background:none;min-height:0}
+html[data-journey-beta][data-pocket-beta] #app .spending-stories>.story-intro>div:first-child{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-insights{clear:both;margin:10px 0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-insights>summary{min-height:44px;padding:12px 0;color:var(--muted);font:500 12px/1.5 var(--sans);cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-insights :is(.story-chart-grid,.beta-chart-grid){display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-insights>.story-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html[data-journey-beta][data-pocket-beta] #app .beta-finance-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 0;margin-bottom:14px}
+html[data-journey-beta][data-pocket-beta] #app .beta-finance-metrics :is(span:not(.live-money),small){display:block;font:400 11px/1.5 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-finance-metrics strong{display:block;margin:6px 0;font:500 21px/1.3 var(--p-number);color:var(--ink);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-card:not(.pocket-finance-category-panel){min-width:0;padding:16px;border:0;border-radius:18px;background:var(--paper);color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-card>header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-card>header h3{margin:0;font:550 14px/1.4 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-card>header>span{font-size:10px;color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-net-rows{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+html[data-journey-beta][data-pocket-beta] #app .beta-net-label{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:8px;font-size:12px}
+html[data-journey-beta][data-pocket-beta] #app .beta-net-label>span{flex:1;min-width:0;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-net-label>strong{font:500 15px/1.4 var(--p-number);white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-net-track{height:8px;display:block;position:relative;background:var(--soft);border-radius:4px}
+html[data-journey-beta][data-pocket-beta] #app .beta-net-track:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted);opacity:.5}
+html[data-journey-beta][data-pocket-beta] #app .beta-net-track>i{position:absolute;left:var(--net-start);width:var(--net-width);height:100%;background:var(--key);border-radius:4px}
+html[data-journey-beta][data-pocket-beta] #app .beta-net-track>i.is-refund{background:var(--danger)}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-empty{font-size:13px;color:var(--muted);padding:14px 0;margin:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;color:var(--muted);font-size:11px}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-legend>span{display:inline-flex;align-items:center;gap:7px}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-legend i{height:9px;width:9px;display:inline-block;border-radius:3px;background:var(--finance-transport)}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-legend i.is-refund{background:var(--danger)}
+html[data-journey-beta][data-pocket-beta] #app .beta-signed-daily{display:flex;gap:0;overflow-x:auto;overscroll-behavior-x:contain;padding:3px 0 10px;scrollbar-width:thin}
+html[data-journey-beta][data-pocket-beta] #app .beta-signed-day{flex:1 0 82px;max-width:130px;min-width:82px;text-align:center}
+html[data-journey-beta][data-pocket-beta] #app .beta-signed-day>strong{display:block;font:500 12px/1.4 var(--p-number);white-space:nowrap;padding:0 7px 10px}
+html[data-journey-beta][data-pocket-beta] #app .beta-signed-column{height:150px;position:relative}
+html[data-journey-beta][data-pocket-beta] #app .beta-daily-zero{position:absolute;top:var(--daily-zero);left:0;right:0;border-top:1px solid var(--muted);opacity:.7}
+html[data-journey-beta][data-pocket-beta] #app .beta-signed-column>i{position:absolute;display:block;left:27%;width:46%;height:var(--daily-height);top:var(--daily-top);background:var(--finance-transport);border-radius:5px 5px 0 0}
+html[data-journey-beta][data-pocket-beta] #app .beta-signed-column>i.is-refund{background:var(--danger);border-radius:0 0 5px 5px}
+html[data-journey-beta][data-pocket-beta] #app .beta-signed-day time{display:block;font-size:11px;color:var(--muted);padding-top:12px}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-summary{display:flex;gap:8px 16px;align-items:baseline;flex-wrap:wrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-summary>:is(span,small){font-size:11px;color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-summary>strong{font:500 23px/1.4 var(--p-number)}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;margin-top:18px}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-plot{display:block;width:100%;height:160px;overflow:visible}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-plot polyline{stroke:var(--finance-transport);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-plot circle{fill:var(--paper);stroke:var(--finance-transport);stroke-width:1.5;vector-effect:non-scaling-stroke}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-zero{stroke:var(--muted);stroke-dasharray:3 5;opacity:.65;vector-effect:non-scaling-stroke}
+html[data-journey-beta][data-pocket-beta] #app .beta-running-dates{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-top:8px}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-values{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+html[data-journey-beta][data-pocket-beta] #app .beta-chart-values>summary{font-size:12px;cursor:pointer;min-height:36px;color:var(--accent)}
+html[data-journey-beta][data-pocket-beta] #app .beta-table-scroll{max-width:100%;overflow-x:auto}
+html[data-journey-beta][data-pocket-beta] #app .beta-table-scroll table{width:100%;min-width:320px;border-collapse:collapse;margin-top:8px;font-size:12px}
+html[data-journey-beta][data-pocket-beta] #app .beta-table-scroll :is(th,td){padding:10px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-table-scroll th:first-child{text-align:left;font-weight:400}
+html[data-journey-beta][data-pocket-beta] #app .beta-table-scroll thead th{color:var(--muted);font-weight:500}
+html[data-journey-beta][data-pocket-beta] #app .beta-table-scroll td{font:500 13px/1.5 var(--p-number)}
+/* A single quiet timeline. Full changes are still available on demand. */
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history{margin:0;padding:0;background:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history :is(.history-event,.beta-history-event){position:relative;min-width:0;margin:0;padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history .pocket-finance-history-event{display:grid;grid-template-columns:31px minmax(0,1fr) auto;gap:4px 9px;min-height:62px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-event:before,html[data-journey-beta][data-pocket-beta] #app .beta-history-event:before{content:"";position:absolute;left:15px;top:50%;bottom:-50%;width:1px;background:var(--line)}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-finance-history-event,.beta-history-event):last-child:before{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-mark{position:relative;z-index:1;grid-column:1;grid-row:1/4;display:grid;place-items:center;width:31px;height:31px;align-self:center;border:1px solid var(--line);border-radius:50%;background:var(--p-page);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-mark svg{width:15px;height:15px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-event .history-event-heading{grid-column:2/-1;grid-row:2;display:block;margin:0;font:400 11px/1.4 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-event .history-event-heading>strong{font:inherit}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-event .history-event-heading .pill:not(.warm){display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-event .history-event-title{grid-column:2;grid-row:1;margin:0;font:500 14px/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-event>time{grid-column:2/-1;grid-row:3;margin:0;font:400 10px/1.4 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-amount{grid-column:3;grid-row:1;text-align:right;font:500 14px/1.4 var(--p-number);white-space:nowrap;color:var(--ink)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history-event>.pocket-finance-history-changes{grid-column:2/-1;grid-row:4}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history :is(.pocket-finance-history-changes,.beta-history-detail){margin:0;padding:0;border:0;background:none;color:var(--muted);font:400 11px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-finance-history :is(.pocket-finance-history-changes,.beta-history-detail)>summary{min-height:28px;padding:5px 0;font-size:11px;color:var(--muted);cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .beta-history-event{display:flex;gap:9px}
+html[data-journey-beta][data-pocket-beta] #app .beta-history-body{flex:1;min-width:0;padding:0 0 8px;border:0;border-radius:0;background:none;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-history-icon{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;margin-top:4px;border:1px solid var(--line);border-radius:50%;background:var(--p-page);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-history-icon svg{width:15px;height:15px}
+html[data-journey-beta][data-pocket-beta] #app .beta-history-body>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+html[data-journey-beta][data-pocket-beta] #app .beta-history-body h4{margin:4px 0 5px;font:500 14px/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app :is(.beta-history-action,.beta-history-actor,.beta-history-body time){font:400 11px/1.4 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-history-actor{margin:4px 0}
+html[data-journey-beta][data-pocket-beta] #app :is(.beta-history-changes,.pocket-finance-history-changes dl){margin:8px 0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app :is(.beta-history-changes,.pocket-finance-history-changes dl)>div{display:grid;grid-template-columns:minmax(65px,.7fr) minmax(0,1.3fr);gap:8px;padding:6px 0;font:400 11px/1.6 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app :is(.beta-history-changes,.pocket-finance-history-changes dl) dt{color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app :is(.beta-history-changes,.pocket-finance-history-changes dl) dd{min-width:0;margin:0;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-history-changes dd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px}
+html[data-journey-beta][data-pocket-beta] #app :is(.history-before,.beta-change-arrow){color:var(--muted)}
+/* Source promotion stays below the ledger, behind one quiet disclosure. */
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings{margin:18px 0 0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 0;list-style:none;cursor:pointer;font:500 12px/1.4 var(--sans);color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings>summary::-webkit-details-marker{display:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings>summary svg{width:15px;height:15px;pointer-events:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings[open]>summary svg{transform:rotate(180deg)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings>.sp-provider{margin:0;padding:0 0 12px;border:0;background:none;box-shadow:none;border-radius:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings .sp-provider-promo{gap:12px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings .sp-provider-promo strong{font:550 13px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings .sp-provider-promo p{font:400 12px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-provider-settings :is(.btn,.sp-provider-more){font-size:12px}
+/* Production financial forms at Pocket scale; fields, math and handlers stay original. */
+html[data-journey-beta][data-pocket-beta] #modal:has(input[name=amount]) :is(.form-grid,.sp-dialog-form){gap:14px}
+html[data-journey-beta][data-pocket-beta] #modal:has(input[name=amount]) label:has(>input[name=amount]){grid-column:1/-1;order:-1;text-align:left;color:var(--p-muted);font:400 11px/1.4 var(--sans);gap:8px;padding:4px 0 8px}
+html[data-journey-beta][data-pocket-beta] #modal input[name=amount]{min-height:54px;padding:6px 12px;border:1px solid var(--p-line);border-radius:12px;background:var(--p-secondary);text-align:left;color:var(--p-ink);font:500 28px/1.3 var(--p-number);font-variant-numeric:lining-nums tabular-nums}
+html[data-journey-beta][data-pocket-beta] #modal:has([name=simplify],[name=view_currency]) .modal-body{gap:14px}
+html[data-journey-beta][data-pocket-beta] #modal:has([name=simplify],[name=view_currency]) :is(label,.row.between){font-size:13px;line-height:1.5}
+html[data-journey-beta][data-pocket-beta] #modal:has([name=simplify],[name=view_currency]) .check-field:has([name=simplify]){display:flex;align-items:center;gap:12px;min-height:48px;flex-direction:row-reverse;justify-content:space-between}
+html[data-journey-beta][data-pocket-beta] #modal input[type=checkbox][name=simplify]{appearance:none;position:relative;display:inline-block;flex:0 0 40px;width:40px;height:24px;min-width:40px;min-height:24px;margin:0;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--soft);accent-color:var(--accent);cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #modal input[type=checkbox][name=simplify]:before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #modal input[type=checkbox][name=simplify]:checked{background:var(--accent);border-color:var(--accent)}
+html[data-journey-beta][data-pocket-beta] #modal input[type=checkbox][name=simplify]:checked:before{left:19px;background:var(--on-accent)}
+html[data-journey-beta][data-pocket-beta] #modal input[type=checkbox][name=simplify]:disabled{opacity:.55;cursor:default}
+html[data-journey-beta][data-pocket-beta] #modal:has([name=simplify],[name=view_currency]) :is(.field-hint,.modal-body>p){font-size:11px;color:var(--muted)}
+html[data-journey-beta][data-pocket-beta] #app :is(.pocket-expense-options summary,.pocket-finance-toolbar button,.pocket-finance-toolbar select,.pocket-expense-row,.pocket-provider-settings>summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #app .pocket-settlements-layout>aside{grid-template-columns:minmax(0,1fr);gap:14px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-finance-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-owes-row{grid-template-columns:minmax(75px,.8fr) minmax(0,1.4fr);gap:7px 10px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-owes-row p{flex-wrap:wrap;gap:2px 7px}
+}
+@media(max-width:370px){
+ html[data-journey-beta][data-pocket-beta] #app .pocket-finance-total strong{font-size:21px}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-finance-net strong{font-size:16px}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row>.pocket-expense-amount{font-size:13px;max-width:105px}
+}
+@media(hover:hover){html[data-journey-beta][data-pocket-beta] #app .pocket-expense-row:hover{background:color-mix(in srgb,var(--soft) 45%,transparent)}}
+
+/* Shared viewers see totals and expense rows in the trip palette. */
+.sp-trip-expense-view{min-width:0;display:grid;gap:16px;color:var(--p-ink)}
+.sp-trip-expense-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.sp-trip-expense-heading h2{margin:0;font:600 20px/28px var(--sans)}
+.sp-trip-expense-heading p{margin:4px 0 0;color:var(--p-muted);font:400 14px/20px var(--sans)}
+.sp-trip-expense-heading>.btn{min-height:44px;white-space:normal}
+.sp-trip-expense-view .sp-trip-expense-totals{
+ display:flex;flex-wrap:wrap;gap:12px 24px;margin:0;padding:16px;
+ border:1px solid var(--p-line);border-radius:12px;background:var(--p-secondary);color:var(--p-ink);
+}
+.sp-trip-expense-totals .eyebrow{color:var(--p-muted);font:500 12px/16px var(--sans)}
+.sp-trip-expense-totals strong{display:block;font:600 20px/28px var(--p-number,var(--sans))}
+.sp-trip-expense-view .sp-trip-expense-list{min-width:0;margin:0;padding:0 12px}
+.sp-trip-expense-view .sp-trip-expense-list .expense-row{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;
+ padding:12px 0;color:var(--p-ink);
+}
+.sp-trip-expense-list .expense-row+ .expense-row{border-top:1px solid var(--p-line)}
+.sp-trip-expense-list .expense-row>div{min-width:0;overflow-wrap:anywhere}
+.sp-trip-expense-list .expense-row p{margin:4px 0 0;color:var(--p-muted);font:400 12px/16px var(--sans)}
+.sp-trip-expense-list>p{margin:0;padding:12px 0}
+
+/* People matching keeps the roster scrollable and the save actions in view. */
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches){
+ --sp-match-gutter:24px;
+ overflow:hidden;
+}
+html[data-journey-beta][data-pocket-beta] #modal[open]:has(.sp-matches){display:flex;flex-direction:column}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches)>.modal-header{
+ flex:none;
+ padding:16px var(--sp-match-gutter);
+ border-bottom:1px solid var(--p-line);
+}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches)>.modal-body{
+ display:flex;flex-direction:column;flex:1;min-height:0;gap:0;margin:0;padding:0;overflow:hidden;
+}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) .dialog-content{
+ min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;
+ padding:16px var(--sp-match-gutter);scroll-padding-block:16px;
+}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) .sp-dialog-form{display:grid;gap:16px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) :is(.field-hint,.sp-warning){
+ margin:0;color:var(--p-muted);font:400 14px/20px var(--sans);overflow-wrap:anywhere;text-wrap:pretty;
+}
+html[data-journey-beta][data-pocket-beta] #modal .sp-matches{display:grid;gap:8px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .sp-match-row{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;
+ padding:12px;border:1px solid var(--p-line);border-radius:12px;background:var(--p-page);
+}
+html[data-journey-beta][data-pocket-beta] #modal .sp-match-row>div{min-width:0;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .sp-match-row strong{display:block;font:600 14px/20px var(--sans);color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .sp-match-row small{
+ display:block;margin-top:4px;color:var(--p-muted);font:400 12px/16px var(--sans);text-wrap:pretty;
+}
+html[data-journey-beta][data-pocket-beta] #modal .sp-match-choice{display:grid;gap:8px}
+html[data-journey-beta][data-pocket-beta] #modal .sp-match-choice>select{
+ width:100%;min-width:0;min-height:44px;border:1px solid var(--p-line);border-radius:8px;
+ padding:8px 12px;background-color:var(--p-surface);color:var(--p-ink);font:400 16px/24px var(--sans);
+}
+html[data-journey-beta][data-pocket-beta] #modal .sp-match-choice>span{
+ padding:8px 12px;border-radius:8px;background:var(--p-secondary);color:var(--p-ink);font:500 14px/20px var(--sans);
+}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) :is(.sp-match-confirm,.sp-dialog-form>.check-field):not([hidden]){
+ display:flex;align-items:flex-start;gap:8px;margin:0;padding:8px 0;
+ color:var(--p-ink);font:400 14px/20px var(--sans);
+}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) :is(.sp-match-confirm,.sp-dialog-form>.check-field)>input[type=checkbox]{
+ flex:none;width:16px;height:16px;min-height:0;padding:0;margin:2px 0 0;accent-color:var(--p-accent);
+}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) .sp-match-confirm[hidden]{display:none}
+html[data-journey-beta][data-pocket-beta] #modal :is(.sp-other-people,.sp-transfer-match,.sp-dialog-form:has(.sp-matches)>.sp-warning){
+ margin:0;padding:12px;border:1px solid var(--p-line);border-radius:12px;
+}
+html[data-journey-beta][data-pocket-beta] #modal :is(.sp-other-people,.sp-transfer-match)>summary{
+ margin:0;color:var(--p-ink);font:600 14px/20px var(--sans);cursor:pointer;
+}
+html[data-journey-beta][data-pocket-beta] #modal .sp-other-people>summary{padding-block:8px}
+html[data-journey-beta][data-pocket-beta] #modal :is(.sp-other-people,.sp-transfer-match)[open]>summary{margin-bottom:8px}
+html[data-journey-beta][data-pocket-beta] #modal .sp-transfer-match .btn{min-height:44px;padding:8px 12px;white-space:normal;text-align:left}
+html[data-journey-beta][data-pocket-beta] #modal .sp-transfer-match :is(p+p,button){margin-top:8px}
+html[data-journey-beta][data-pocket-beta] #modal .sp-other-people ul{margin:8px 0 0;padding:0;list-style:none}
+html[data-journey-beta][data-pocket-beta] #modal .sp-other-people li{
+ display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;
+ padding:8px 0;border-top:1px solid var(--p-line);color:var(--p-ink);font:500 14px/20px var(--sans);overflow-wrap:anywhere;
+}
+html[data-journey-beta][data-pocket-beta] #modal .sp-other-people small{color:var(--p-muted);font:400 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) .form-error:not([hidden]){
+ margin:0 var(--sp-match-gutter) 8px;max-height:20dvh;overflow:auto;
+}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) .modal-actions{
+ flex:none;gap:8px;margin:0;padding:12px var(--sp-match-gutter) max(12px,env(safe-area-inset-bottom));
+ border-top:1px solid var(--p-line);background:var(--p-surface);
+}
+html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) .modal-actions>.btn{
+ width:auto;min-width:0;min-height:44px;padding:8px 12px;font:600 14px/20px var(--sans);white-space:normal;
+}
+@media(max-width:600px){
+ html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches){--sp-match-gutter:16px}
+ html[data-journey-beta][data-pocket-beta] #modal .sp-match-row{grid-template-columns:minmax(0,1fr);gap:8px}
+ html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) .modal-actions>.spacer{display:none}
+ html[data-journey-beta][data-pocket-beta] #modal:has(.sp-matches) .modal-actions>button[type=submit]{flex:1}
+}
+
+/* Receipt summaries are reading surfaces, rather than disabled form controls. */
+html[data-journey-beta][data-pocket-beta] #app [data-pocket-expense-details]{display:none!important}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt{display:grid;gap:18px;min-width:0;color:var(--p-ink);font:400 13px/1.6 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt>header{display:flex;align-items:center;gap:12px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt>header>div{flex:1;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt>header p{margin:0 0 3px;color:var(--p-muted);font:400 11px/1.4 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt h3{margin:0;color:var(--p-ink);font:600 17px/1.5 var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-symbol{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:var(--p-secondary);color:var(--p-accent)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-symbol svg{width:21px;height:21px}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-total{justify-self:start;margin:0;padding:0;color:var(--p-ink);font:600 clamp(26px,7vw,34px)/1.3 var(--p-number);font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere;text-align:left}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-facts{display:grid;gap:10px;margin:0;padding:16px 0;border-block:1px solid var(--p-line)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-facts>div{display:grid;grid-template-columns:minmax(74px,.7fr) minmax(0,1.3fr);align-items:start;gap:10px}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-facts dt{margin:0;color:var(--p-muted);font:400 12px/1.6 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-facts dd{margin:0;color:var(--p-ink);font:500 12px/1.6 var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt h4{margin:0 0 8px;color:var(--p-ink);font:600 13px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-shares ul{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-shares li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--p-line);font:400 12px/1.6 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-shares li:last-child{border-bottom:0}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-shares li>span{min-width:0;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-shares li>strong{font:500 13px/1.5 var(--p-number);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #modal :is(.pocket-expense-receipt-notes,.pocket-expense-receipt-shares)>p{margin:0;color:var(--p-muted);font:400 12px/1.7 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-receipt-source{margin:0;color:var(--p-muted);font:400 11px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-expense-detail-modal .modal-actions{display:flex;flex-direction:row;gap:8px}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-detail-actions{display:flex;flex:1;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-detail-actions>.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border-color:var(--p-accent);background:var(--p-accent);color:var(--p-on-accent);font:500 12px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-expense-detail-actions>.btn svg{width:16px;height:16px}
+html[data-journey-beta][data-pocket-beta] #modal:is(.pocket-expense-detail-modal,:has(input[name=amount])) .modal-actions>.btn.secondary{background:var(--p-secondary);border-color:var(--p-line);color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #modal :is(#remove-expense,#sp-remove-expense,[data-sp-remove-person],#sp-settings-unlink){color:var(--p-danger);background:transparent;border-color:color-mix(in srgb,var(--p-danger) 25%,transparent)}
+html[data-journey-beta][data-pocket-beta] #modal:has(input[name=amount]) .modal-actions>button[type=submit]{background:var(--p-accent);border-color:var(--p-accent);color:var(--p-on-accent)}

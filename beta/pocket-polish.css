@@ -1,0 +1,218 @@
+/* Current Pocket refinements: scoped to the approved protected presentation. */
+html[data-journey-beta][data-pocket-beta]{
+ --p-home-photo:url('/beta-assets/home-islands-wide.webp');
+ --p-home-photo-ink:#fff;--p-home-photo-muted:#edf7fa;
+ --p-home-photo-shade:#102f4652;--p-home-nav-shade:#102f466b;
+ --p-home-active:#ffffff26;--p-home-outline:#ffffffa6;
+ --p-home-photo-shadow:0 1px 9px #102f46a6;
+ --p-home-greeting:#b8f0d4;
+}
+/* Aliases must be resolved on each card, rather than inherited from the site
+   root where CSS custom-property substitutions already used the site palette. */
+html[data-journey-beta][data-pocket-beta] :is(.pocket-card-theme,.beta-trip-frame[data-trip-theme],.beta-trip-main[data-travel-theme],[data-beta-trip-theme]){
+ --ink:var(--p-ink);--text:var(--p-ink);--muted:var(--p-muted);
+ --text-secondary:var(--p-muted);--paper:var(--p-surface);--surface:var(--p-surface);
+ --soft:var(--p-secondary);--surface-2:var(--p-secondary);--line:var(--p-line);
+ --accent:var(--p-accent);--theme-accent:var(--p-accent);--theme-tint:var(--p-secondary);
+ --blue:var(--p-accent);--blue-ink:var(--p-accent);--blue-soft:var(--p-secondary);
+ --on-blue:var(--p-on-accent);--on-accent:var(--p-on-accent);--accent-contrast:var(--p-on-accent);
+ --teal:var(--p-accent);--teal-light:var(--p-secondary);
+ color:var(--p-ink);
+}
+html[data-journey-beta][data-pocket-beta] #app .pocket-card-theme :is(.trip-card-link,.trip-card-total,.beta-spending-link){color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #app :is(button,input,select,textarea,summary,label),
+html[data-journey-beta][data-pocket-beta] #modal :is(button,input,select,textarea,summary,label){font-family:var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .modal-actions>button[type=submit]{background:var(--p-accent);border-color:var(--p-accent);color:var(--p-on-accent)}
+html[data-journey-beta][data-pocket-beta] #modal[data-beta-destructive] .modal-actions>button[type=submit]{background:var(--p-danger);border-color:var(--p-danger);color:var(--p-page)}
+/* Sharing's primary actions live inside the body, outside the submit footer. */
+html[data-journey-beta][data-pocket-beta] #modal:is(.trip-share-modal,.trip-member-share-modal) :is(#copy-itinerary-link,#enable-itinerary-link,#copy-member-trip-link){background:var(--p-accent);border-color:var(--p-accent);color:var(--p-on-accent)}
+html[data-journey-beta][data-pocket-beta] #app :is(.beta-main:not(.beta-trip-main):not(.beta-home),.canvas-area>.uploads-page)>.content-toolbar h2{font:400 32px/1.2 var(--p-heading);letter-spacing:-.7px;color:var(--p-ink)}
+/* Desktop keeps the approved full-screen Home photograph. */
+@media(min-width:761px){
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-page-header .brand>span{color:inherit}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-site-links>a[aria-current=page]{background:var(--p-home-active);color:var(--p-home-photo-ink)}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .canvas-footer{color:var(--p-home-photo-muted);text-shadow:var(--p-home-photo-shadow)}
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-banner .trip-intro-copy{width:55%;max-width:540px}
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-banner .holiday-scene{mask-image:linear-gradient(90deg,transparent 18%,#0002 42%,#000a 68%,#000 84%);-webkit-mask-image:linear-gradient(90deg,transparent 18%,#0002 42%,#000a 68%,#000 84%)}
+html[data-journey-beta][data-pocket-beta][data-beta-home] body:before{
+ background:linear-gradient(180deg,var(--p-home-photo-shade),transparent 72%),var(--p-home-photo) center 46%/cover no-repeat;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app :is(.pocket-native-top,.beta-page-header,.beta-home-welcome,.pocket-next-heading){color:var(--p-home-photo-ink);text-shadow:var(--p-home-photo-shadow)}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app :is(.beta-home-welcome h1,.pocket-home-greeting,.pocket-next-heading>a,.beta-home-plan-box [data-action],.pocket-native-brand,.beta-page-header .brand,.beta-site-links>a,.beta-label){color:var(--p-home-photo-ink)}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-plan-box :is([data-action=new-trip],[data-action=join]){border-color:var(--p-home-outline);text-shadow:var(--p-home-photo-shadow)}
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-banner>.beta-home-trip-status{box-shadow:none;outline:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-banner>.beta-home-trip-status .ongoing-trip-label{border:0;border-radius:0;outline:0;box-shadow:none;background:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-status .ongoing-trip-label:before,
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-status .ongoing-trip-label:after{content:none}
+/* Both ticket lists keep real file/Edit controls in one vertical stub. */
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main :is(.pocket-itinerary .day-route,.places-transports)>.pocket-ticket-has-side{grid-template-columns:minmax(0,1fr) 43px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main :is(.pocket-itinerary .day-route,.places-transports)>.pocket-ticket-has-side:not(.pocket-ticket-has-files):not(:has(.transport-details[open])){grid-template-columns:minmax(0,1fr)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main :is(.pocket-itinerary,.places-transports) .pocket-ticket:not(.pocket-ticket-has-files):not(:has(.transport-details[open]))>.beta-ticket-side{display:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main :is(.pocket-itinerary,.places-transports) .pocket-ticket>.beta-ticket-side{grid-column:2;grid-row:1/3;justify-self:end;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:8px;width:43px;min-width:0;min-height:0;margin:0;padding:0 0 0 7px;border-left:1px dashed var(--p-line)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main :is(.pocket-itinerary,.places-transports) .pocket-ticket .transport-details>summary{padding-right:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main :is(.pocket-itinerary,.places-transports) .pocket-ticket .beta-ticket-action{display:flex;flex-direction:column;flex:0 0 auto;gap:4px;width:35px;min-width:0;max-width:35px;min-height:0;margin:0;padding:0;border:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main :is(.pocket-itinerary,.places-transports) .pocket-ticket .beta-ticket-action .linked-document{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;gap:3px;width:35px;min-width:0;max-width:35px;min-height:52px;margin:0;padding:1px 0;border:0;background:transparent;font:550 9px/1.2 var(--sans);color:var(--p-accent);white-space:normal;text-align:center}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main :is(.pocket-itinerary,.places-transports) .pocket-ticket-file-label{display:flex;flex-direction:column;gap:1px}
+html[data-journey-beta][data-pocket-beta] #app .beta-ticket-side .pocket-ticket-edit{display:none;align-items:center;justify-content:center;gap:4px;min-height:40px;width:100%;margin-top:auto;padding:6px 2px;border:0;border-radius:0;background:transparent;color:var(--p-accent);font:500 10px/1.3 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .pocket-ticket:has(.transport-details[open]) .pocket-ticket-edit{display:flex}
+html[data-journey-beta][data-pocket-beta] #app .pocket-ticket-edit svg{width:14px;height:14px;flex:none}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #app .canvas-area:not(.beta-trip-frame)>.beta-main:not(.beta-home),
+ html[data-journey-beta][data-pocket-beta] #app .canvas-area>.uploads-page{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-main:not(.beta-trip-main):not(.beta-home),.canvas-area>.uploads-page)>.content-toolbar h2{font-size:28px}
+ /* The photo follows the complete welcome content, including Create/Join.
+    Its single fade begins below those controls, rather than at a fixed height. */
+ html[data-journey-beta][data-pocket-beta][data-beta-home] body:before{content:none;display:none}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area{background:var(--p-page)}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome{--p-home-fade-tail:32px;position:relative;isolation:isolate;margin:0 0 12px;padding:36px 0 12px;background:transparent;border:0;color:var(--p-home-photo-ink)}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome:before{
+  content:'';position:absolute;z-index:-1;top:calc(-54px - env(safe-area-inset-top,0px));bottom:calc(-1 * var(--p-home-fade-tail));left:50%;width:100vw;height:auto;
+  transform:translateX(-50%);pointer-events:none;
+  mask-image:linear-gradient(180deg,#000 0 calc(100% - var(--p-home-fade-tail)),transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0 calc(100% - var(--p-home-fade-tail)),transparent 100%);
+  background:linear-gradient(180deg,var(--p-home-nav-shade),var(--p-home-photo-shade)),var(--p-home-photo) center 46%/cover no-repeat;
+ }
+ /* Extend the fixed controls' scrim into the photograph so their lower edge
+    never forms a rectangular bar. The scrim also protects contrast on scroll. */
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area:has(.beta-home-welcome)>.pocket-native-top{isolation:isolate;background:transparent;color:var(--p-home-photo-ink);backdrop-filter:none}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area:has(.beta-home-welcome)>.pocket-native-top:before{content:'';position:absolute;inset:0 0 -36px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--p-home-photo-shade) 0 calc(100% - 36px),transparent 100%)}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area:has(.beta-home-welcome)>.pocket-native-top .pocket-native-brand,
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome :is(h1,h1>span,.pocket-home-greeting,[data-action=new-trip],[data-action=join]){color:var(--p-home-photo-ink);text-shadow:var(--p-home-photo-shadow)}
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome :is([data-action=new-trip],[data-action=join]){border-color:var(--p-home-outline)}
+}
+/* Give light cards a little more colour without changing destination screens. */
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app :is(.beta-home,.beta-trips) .pocket-card-theme{--p-card-fill:color-mix(in srgb,var(--p-secondary) 92%,var(--p-ink) 8%)}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app :is(.beta-home .ongoing-trip-card,.beta-home-trip-banner){background:var(--p-card-fill)!important}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trips :is(.trip-card,.trip-cover){background:var(--p-card-fill)}
+html[data-journey-beta][data-pocket-beta]:not([data-theme=dark]) #app .beta-trips .trip-cover:after{background:linear-gradient(0deg,var(--p-card-fill),transparent 28%)}
+
+/* Distinct, labelled-for-assistive-tech icons with the same target as Invite. */
+html[data-journey-beta][data-pocket-beta] #app :is(.beta-trip-main .beta-hero-share,.beta-plan-view-actions>[data-action=beta-share],.beta-mobile-direct-actions>[data-action=beta-share]){display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent}
+html[data-journey-beta][data-pocket-beta] #app :is(.beta-hero-share,.beta-plan-view-actions>[data-action=beta-share],.beta-mobile-direct-actions>[data-action=beta-share],.beta-hero-people [data-action=invite]) svg{width:20px;height:20px;flex:none}
+/* The desktop account text follows its header surface, rather than the old
+   photograph-only navigation palette. */
+html[data-journey-beta][data-pocket-beta] #app .beta-page-header .profile-trigger,
+html[data-journey-beta][data-pocket-beta] #app .beta-page-header .profile-trigger>.icon{color:inherit}
+html[data-journey-beta][data-pocket-beta] #app .beta-page-header .profile-trigger:is(:hover,[aria-expanded=true]){background:var(--p-secondary);color:var(--p-ink)}
+@media(min-width:761px){
+ /* Keep the two photograph actions readable over any uploaded cover. */
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .beta-live-hero :is(.beta-hero-share,.beta-hero-people [data-action=invite]){width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--p-surface) 94%,transparent);color:var(--p-accent);text-shadow:none}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-library-controls[data-beta-collection-kind=documents]{grid-template-columns:minmax(0,1fr) minmax(160px,210px) 40px}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-library-controls[data-beta-collection-kind=documents]>.collection-search{grid-column:1;grid-row:1}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-library-controls[data-beta-collection-kind=documents]>.collection-sort{grid-column:2;grid-row:1;display:block;min-width:0;margin:0}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-library-controls[data-beta-collection-kind=documents]>.collection-sort>span{display:none}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-library-controls[data-beta-collection-kind=documents]>.collection-sort>select{width:100%;min-width:0;max-width:100%;min-height:44px;font:400 12px/1.4 var(--sans);color:var(--p-ink);background:var(--p-surface);border:1px solid var(--p-line);border-radius:12px}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-library-controls[data-beta-collection-kind=documents]>.beta-collection-filters{grid-column:3;grid-row:1}
+ html[data-journey-beta][data-pocket-beta] #app .beta-collection-region>.beta-document-trip-filter{max-width:360px;margin:0 0 16px}
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-documents [data-action=upload]{background:var(--p-accent);color:var(--p-on-accent);border-color:transparent;font-family:var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-documents{background-image:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-documents:before,
+html[data-journey-beta][data-pocket-beta] #app .beta-documents:after{content:none}
+/* The title's stretched link must not cover the separate expense shortcut. */
+html[data-journey-beta][data-pocket-beta] #app .trip-card a.trip-card-total{position:relative;z-index:2}
+
+/* A personal greeting leads the welcome; empty Home has room to breathe. */
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome .pocket-home-greeting{margin:0 0 8px;font:600 22px/1.4 var(--sans);color:var(--p-home-greeting);text-shadow:var(--p-home-photo-shadow)}
+html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100svh - 190px);max-width:760px;margin:0 auto;padding-block:32px;text-align:center}
+html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome .pocket-home-greeting{font-size:30px}
+html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome h1{font-size:clamp(42px,5vw,64px);line-height:1.1;margin-bottom:24px}
+html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card)) .beta-home-plan-box{width:min(100%,380px)}
+html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card)) .beta-home-plan-box>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome .pocket-home-greeting{font-size:20px;margin-bottom:6px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome{min-height:clamp(300px,52svh,480px);max-width:none;padding-block:36px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome .pocket-home-greeting{font-size:26px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-home:not(:has(.ongoing-trip-card))>.beta-home-welcome h1{font-size:clamp(36px,9.5vw,44px);margin-bottom:22px}
+}
+
+/* Clear reading surfaces below the welcome photo, without a white canvas. */
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-welcome h1{margin-bottom:24px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trips .pocket-card-footer .dates{color:var(--p-ink)}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .pocket-next-heading{color:var(--p-accent);font-weight:600;text-shadow:none}
+ /* One fixed control pair, separate from the moving title and its backdrop. */
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame>.pocket-native-top{z-index:35;pointer-events:none}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame>.pocket-native-top>:is(a,button){pointer-events:auto}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame>.pocket-native-top>a{color:var(--p-photo-credit);filter:drop-shadow(var(--p-photo-shadow))}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame:has([data-beta-title-moving])>.pocket-native-top>a{color:var(--p-ink);filter:none}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame>.pocket-native-top>.pocket-trip-notifications{color:var(--p-accent);background:color-mix(in srgb,var(--p-surface) 90%,transparent);border-radius:12px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .beta-live-hero .trip-overline{color:var(--p-ink);text-shadow:0 1px 8px var(--p-page);font-weight:600}
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame :is(.beta-trip-back,.beta-trip-actionbar>a){background:transparent;border:0;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #modal .beta-place-details{display:grid;gap:18px}
+html[data-journey-beta][data-pocket-beta] #modal .beta-place-detail-notes{display:grid;gap:12px;padding:2px 0 4px}
+html[data-journey-beta][data-pocket-beta] #modal .beta-place-detail-notes>p{margin:0;font:400 13px/1.6 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-sheet-dragging{animation:none!important;transform:translate3d(0,var(--pocket-sheet-offset,0px),0)!important;transition:none!important;will-change:transform}
+
+/* Matching translucent cover controls; the sticky state uses its own surface. */
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame>.pocket-native-top>:is(a.pocket-icon:first-child,button.pocket-trip-notifications){width:44px;height:44px;min-height:44px;flex:0 0 44px;border:1px solid color-mix(in srgb,var(--p-photo-credit) 18%,transparent);border-radius:12px;background:color-mix(in srgb,var(--p-ink) 16%,transparent);color:var(--p-photo-credit);backdrop-filter:blur(8px);filter:none}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame:has([data-beta-title-moving])>.pocket-native-top>:is(a.pocket-icon:first-child,button.pocket-trip-notifications){background:color-mix(in srgb,var(--p-secondary) 70%,transparent);color:var(--p-accent);border-color:var(--p-line)}
+ html[data-journey-beta][data-pocket-beta] #app .beta-plan-toolbar .beta-mobile-add-menu>summary{border-radius:12px;background:var(--p-accent)}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-bottom-nav>a[aria-current=page]{color:var(--p-accent);font-weight:700}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-bottom-nav>a[aria-current=page]:before{background:var(--p-accent);border-radius:12px;box-shadow:0 2px 7px color-mix(in srgb,var(--p-accent) 20%,transparent)}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-bottom-nav>a[aria-current=page]>svg{color:var(--p-on-accent)}
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .pocket-next-heading{color:var(--p-accent);font-weight:600;text-shadow:none}
+@media(min-width:761px){
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .pocket-next-heading{width:fit-content;padding:5px 9px;background:color-mix(in srgb,var(--p-page) 92%,transparent);border-radius:8px}
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .ongoing-trip-card,
+html[data-journey-beta][data-pocket-beta] #app .beta-trips .trip-card{border:1px solid color-mix(in srgb,var(--p-accent) 40%,var(--p-page));box-sizing:border-box}
+html[data-journey-beta][data-pocket-beta] #app .beta-trips:not(:has(#trips-results>.trip-card:not([hidden]))) .pocket-trip-sort{display:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trips:not(:has(#trips-results>.trip-card:not([hidden]))) .pocket-trip-library-tools{grid-template-columns:minmax(0,1fr)}
+/* Account destinations share the same page-level back target. */
+html[data-journey-beta][data-pocket-beta] #app .pocket-account-back{display:flex;align-items:center;gap:8px;width:max-content;min-height:44px;margin:0 0 8px;padding:0;color:var(--p-accent);font:500 12px/1.4 var(--sans);text-decoration:none}
+html[data-journey-beta][data-pocket-beta] #app .pocket-account-back svg{width:20px;height:20px}
+/* Profile uses the same full-page surface as the other account destinations,
+   retaining its original form, focus trap and browser Back lifecycle. */
+html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen[open]{position:fixed;inset:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow:hidden;margin:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:var(--p-page);color:var(--p-ink);box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen::backdrop{backdrop-filter:none;background:var(--p-page)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen>.modal-header{display:flex;flex:none;align-items:center;gap:8px;width:min(100%,720px);margin:0 auto;padding:12px 18px;background:var(--p-page);border:0}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen>.modal-header>div{flex:1}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen>.modal-body{flex:1;min-height:0;max-height:none;overflow-y:auto;width:min(100%,720px);margin:0 auto;padding:12px 18px 24px;background:var(--p-page)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen :is(.modal-header>[data-action=close-modal],.modal-actions>[data-action=close-modal]){display:none}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .pocket-profile-back{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:12px;background:var(--p-secondary);color:var(--p-accent);padding:10px}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .pocket-profile-back svg{width:20px;height:20px}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame:has(.browser-plan-notice){padding-top:calc(54px + env(safe-area-inset-top,0px))}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-frame:has(.browser-plan-notice)>.pocket-native-top>:is(a.pocket-icon:first-child,button.pocket-trip-notifications){color:var(--p-accent);background:color-mix(in srgb,var(--p-secondary) 70%,transparent);border-color:var(--p-line)}
+}
+/* Account information is selectable text, never a disabled-looking input. */
+html[data-journey-beta][data-pocket-beta] #modal .profile-account-info{display:grid;gap:18px;margin:8px 0 22px}
+html[data-journey-beta][data-pocket-beta] #modal .profile-account-info>div{min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .profile-account-info dt{margin-bottom:5px;color:var(--p-muted);font:500 12px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .profile-account-info dd{margin:0;color:var(--p-ink);font:500 15px/1.6 var(--sans);overflow-wrap:anywhere;cursor:default}
+html[data-journey-beta][data-pocket-beta] .activity-category-filter{display:flex;align-items:center;gap:10px;min-width:0;color:var(--p-muted);font:500 12px var(--sans)}
+html[data-journey-beta][data-pocket-beta] .activity-category-filter select{width:auto;min-width:150px;max-width:100%;min-height:42px;margin:0;padding:10px 30px 10px 12px;border:1px solid var(--p-line);border-radius:12px;background-color:var(--p-secondary);color:var(--p-ink);font:500 13px var(--sans)}
+html[data-journey-beta][data-pocket-beta] .activity-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* A touched search shows a caret; keyboard users retain focus on its outer field. */
+html[data-journey-beta][data-pocket-beta] #app :is(.collection-search,.pocket-places-search,.place-search-field) input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important;border-color:transparent;background:transparent}
+html[data-journey-beta][data-pocket-beta] #app :is(.collection-search,.pocket-places-search,.place-search-field):focus-within{outline:0;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app :is(.collection-search,.pocket-places-search,.place-search-field):has(input:focus-visible){outline:2px solid var(--p-accent);outline-offset:3px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-reset-section{margin:0;padding:15px 0;border:0;border-top:1px solid var(--p-line);background:transparent}
+html[data-journey-beta][data-pocket-beta] #app .pocket-reset-section .reset-option{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:0;border:0;background:transparent}
+html[data-journey-beta][data-pocket-beta] #app .pocket-reset-section .reset-option>div{min-width:0;flex:1}
+html[data-journey-beta][data-pocket-beta] #app .pocket-reset-section h3{font:550 14px/1.5 var(--sans);color:var(--p-ink);margin:0 0 4px}
+html[data-journey-beta][data-pocket-beta] #app .pocket-reset-section p{font:400 12px/1.5 var(--sans);color:var(--p-muted);margin:0}
+html[data-journey-beta][data-pocket-beta] #app .pocket-reset-section button{flex:none;min-height:40px;padding:8px;color:var(--p-danger);background:transparent;border:0;font:500 12px var(--sans)}
+@media(max-width:760px){
+ /* A landscape crop ends before the title; the bottom fade joins solid theme paper. */
+ html[data-journey-beta][data-pocket-beta] #app .beta-live-hero{padding-top:calc(192px + env(safe-area-inset-top,0px))}
+ html[data-journey-beta][data-pocket-beta] #app .beta-live-hero .holiday-scene{height:calc(206px + env(safe-area-inset-top,0px));mask-image:linear-gradient(180deg,#000 0 65%,transparent 100%)!important;-webkit-mask-image:linear-gradient(180deg,#000 0 65%,transparent 100%)!important}
+ html[data-journey-beta][data-pocket-beta] #app .beta-live-hero .banner-credit{top:auto!important;bottom:auto;right:14px;inset-block-start:calc(145px + env(safe-area-inset-top,0px))!important;max-width:55%;font-size:8px;line-height:1.4;text-shadow:0 1px 4px #10212c;background:transparent;padding:0}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-chrome .beta-trip-actionbar{height:calc(60px + env(safe-area-inset-top,0px));padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;gap:12px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-actionbar>.pocket-icon{width:38px;height:38px;flex-basis:38px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-actionbar>.pocket-icon svg{width:19px;height:19px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-actionbar>strong{font-size:18px;line-height:1.3}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-chrome{--pocket-bar-height:calc(60px + env(safe-area-inset-top,0px))}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-tabs{scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
+}
+@media(max-width:760px){html[data-journey-beta][data-pocket-beta] #app .beta-trip-chrome{top:calc(60px + env(safe-area-inset-top,0px))}}
+@media(hover:none){html[data-journey-beta][data-pocket-beta] #app :is(.collection-search,.pocket-places-search,.place-search-field):has(input:focus-visible){outline:0;box-shadow:none}}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #app .beta-live-hero .banner-credit{left:auto!important;right:14px;width:auto;max-width:calc(100% - 28px)}
+ html[data-journey-beta][data-pocket-beta] #app .beta-live-hero .banner-credit>summary{font-size:8px;text-align:right}
+}

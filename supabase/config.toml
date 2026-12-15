@@ -1,0 +1,56 @@
+project_id = "elsewhere"
+
+# The handler verifies every request against /auth/v1/user. Disabling the
+# legacy gateway JWT check supports projects using modern signing keys.
+[functions.drive]
+verify_jwt = false
+
+# OAuth discovery is public; the MCP middleware verifies every data/tool call.
+[functions.mcp]
+verify_jwt = false
+
+# Only short-lived, single-file capabilities are accepted by this handler.
+[functions.mcp-upload]
+verify_jwt = false
+
+# Only expiring, single-document reader capabilities are accepted here.
+[functions.document-read]
+verify_jwt = false
+
+# The cron worker checks its dedicated secret before any database access.
+[functions.checklist-reminders]
+verify_jwt = false
+
+# Connection broker validates Elsewhere and SharePenny sessions explicitly.
+[functions.sharepenny]
+verify_jwt = false
+
+# Discovery and OAuth endpoints are public; every MCP data call validates its
+# own audience-bound delegated token before using the person's Firebase token.
+[functions.sharepenny-mcp]
+verify_jwt = false
+
+# Google/Firebase account tokens and the private queue-worker secret are
+# verified by the handler. No public database access is granted.
+[functions.sharepenny-notifications]
+verify_jwt = false
+
+# Public bounded counters; the dashboard checks the verified Google owner.
+[functions.sharepenny-metrics]
+verify_jwt = false
+
+# Scheduled activity delivery checks the owner secret inside the handler.
+[functions.activity-notifications]
+verify_jwt = false
+
+# The gateway verifies JWTs; the handler also verifies the session and checks ew_usage_owner.
+[functions.journey-beta]
+verify_jwt = true
+
+# Owner-beta browser sessions and a dedicated private cron secret are verified inside.
+[functions.sharepenny-recurring]
+verify_jwt = false
+
+# Public OAuth callbacks; all account actions verify the private-beta Google owner.
+[functions.sharepenny-spending]
+verify_jwt = false

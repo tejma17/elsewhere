@@ -1,0 +1,22 @@
+/* Like the approved local title-motion.css: the anchor reserves its original
+   space and one visible title moves continuously into the mobile action bar. */
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main[data-pocket-title-active] #trip-name{color:transparent;text-shadow:none;opacity:1}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-moving-title{position:fixed;z-index:34;top:0;left:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--p-ink);transform-origin:0 0;pointer-events:none;will-change:transform;font:400 29px/1.07 var(--p-heading);letter-spacing:-.7px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main[data-pocket-title-active] .beta-trip-chrome .beta-trip-actionbar{position:fixed;inset:0 0 auto;width:100%;max-width:none;margin:0;visibility:visible;opacity:1;background:color-mix(in srgb,var(--p-page) calc(var(--pocket-header-progress,0)*96%),transparent);backdrop-filter:blur(calc(var(--pocket-header-progress,0)*14px))}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main[data-pocket-title-active] .beta-trip-actionbar:before{content:none}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main[data-pocket-title-active] .beta-trip-actionbar[aria-hidden=true]>a{opacity:0;pointer-events:none}
+ /* The native header owns Back and Notifications for the entire glide. */
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main[data-pocket-title-active] .beta-trip-actionbar>:is(a,.pocket-trip-notifications){visibility:hidden;pointer-events:none}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main[data-pocket-title-active] .beta-trip-actionbar>strong{visibility:hidden;opacity:0}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main[data-pocket-title-active] .beta-title-flight{display:none}
+}
+@media(prefers-reduced-motion:reduce){html[data-journey-beta][data-pocket-beta] #app .pocket-moving-title{will-change:auto}}
+@media print{html[data-journey-beta][data-pocket-beta] #app .pocket-moving-title{display:none}html[data-journey-beta][data-pocket-beta] #app .beta-trip-main[data-pocket-title-active] #trip-name{color:var(--p-ink)}}
+
+/* A named photograph snapshot must contain its title. The normal scrolling
+   title remains unchanged outside the single card/header navigation glide. */
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta][data-beta-trip-glide] #app .beta-trip-main[data-pocket-title-active] #trip-name{color:var(--p-ink);text-shadow:none}
+ html[data-journey-beta][data-pocket-beta][data-beta-trip-glide] #app .pocket-moving-title{visibility:hidden}
+}

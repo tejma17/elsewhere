@@ -1,0 +1,40 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+/public/config.js
+*.pem
+*.key
+*-service-account*.json
+service-account*.json
+credentials*.json
+
+# Dependencies and generated builds
+node_modules/
+/dist/
+/public/pocket-assets/
+/public/index.html
+/public/connections.html
+/public/sw.js
+/firebase.json
+/supabase/functions/journey-beta/release.mjs
+/mcp/*.generated.mjs
+/mcp/packages/*/elsewhere-mcp-plugin.zip
+
+# Machine state and local evidence
+.firebase/
+supabase/.temp/
+supabase/.branches/
+tmp/
+output/
+coverage/
+test-results/
+playwright-report/
+tests/output/
+*.log
+*-debug.log
+.DS_Store
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/

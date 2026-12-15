@@ -1,0 +1,32 @@
+/* Critical first paint: keep viewport geometry self-contained before the main
+   stylesheet adds its global box sizing and body typography. */
+:root { --boot-paper: #121e24; --boot-ink: #edf4f1; --boot-muted: #adbfbe; --boot-accent: #a4ddc9; }
+:root[data-theme="light"] { --boot-paper: #f5f4ef; --boot-ink: #233b3a; --boot-muted: #596e6d; --boot-accent: #286c59; }
+html:has(.initial-loading), body:has(.initial-loading) { background: var(--boot-paper); }
+:is(#app, #reader-app) > .initial-loading { box-sizing: border-box; position: fixed; inset: 0; isolation: isolate; display: grid; place-content: center; place-items: center; width: 100%; height: 100vh; height: 100dvh; min-height: 0; margin: 0; padding: 28px; background: var(--boot-paper); color: var(--boot-ink); font-family: "elsewhere Sora", "Avenir Next", system-ui, sans-serif; text-align: center; }
+:is(#app, #reader-app) > .initial-loading::before { content: ""; position: absolute; inset: 0; z-index: -1; background: none; opacity: 0; pointer-events: none; }
+:is(#app, #reader-app) .initial-loading-content { display: grid; justify-items: center; gap: 23px; }
+:is(#app, #reader-app) .initial-loading .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 17px; color: var(--boot-ink); font-family: inherit; font-size: 29px; font-weight: 600; line-height: 1.25; letter-spacing: -.04em; }
+:is(#app, #reader-app) .initial-loading p { margin: 0; color: var(--boot-muted); font-size: 13px; letter-spacing: .01em; }
+:is(#app, #reader-app) .boot-loader-logo { display: block; width: 68px; height: 68px; overflow: visible; background: transparent; }
+.boot-loader-track { opacity: .22; }
+.boot-loader-route { stroke-dasharray: 1; stroke-dashoffset: 0; animation: boot-logo-route 1.9s cubic-bezier(.4,0,.2,1) infinite; }
+.boot-loader-destination { transform-origin: 35px 25px; animation: boot-logo-arrival 1.9s ease-in-out infinite; }
+@keyframes boot-logo-route { 0%, 8% { stroke-dashoffset: 1; } 66%, 86% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: .35; } }
+@keyframes boot-logo-arrival { 0%, 55%, 100% { transform: scale(1); } 75% { transform: scale(1.16); } }
+@media (max-width: 600px) { :is(#app, #reader-app) .boot-loader-logo { width: 64px; height: 64px; } }
+@media (prefers-reduced-motion: reduce) { .boot-loader-route, .boot-loader-destination { animation: none; stroke-dashoffset: 0; } }
+:is(#app, #reader-app) .loading-route { position: relative; width: 172px; height: 22px; color: var(--boot-accent); }
+:is(#app, #reader-app) .loading-route::before { content: ""; position: absolute; top: 10px; left: 4px; right: 4px; border-top: 1px dashed currentColor; opacity: .45; }
+:is(#app, #reader-app) .loading-route span { position: absolute; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .45; }
+:is(#app, #reader-app) .loading-route span:nth-child(1) { left: 2px; }
+:is(#app, #reader-app) .loading-route span:nth-child(2) { left: 84px; }
+:is(#app, #reader-app) .loading-route span:nth-child(3) { right: 2px; }
+:is(#app, #reader-app) .loading-route i { position: absolute; top: 6px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 13%, transparent); animation: loading-journey 2.1s ease-in-out infinite; }
+@keyframes loading-journey { 0%, 8% { transform: translateX(0); opacity: .45; } 45%, 55% { transform: translateX(82px); opacity: 1; } 92%, 100% { transform: translateX(164px); opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { :is(#app, #reader-app) .loading-route i { animation: none; transform: translateX(82px); } }
+
+/* Match the eventual trip layout without showing empty lists or editing controls. */
+.trip-startup{padding-block:22px 40px}.trip-startup-status{color:var(--muted);font-size:.9rem;margin:0 0 18px}.trip-startup-layout{display:grid;grid-template-columns:3fr 2fr;gap:28px}.trip-startup-day{padding:22px;margin-bottom:16px;border:1px solid var(--line);border-radius:14px;background:var(--white)}.trip-startup-day span,.trip-startup-day i{display:block;height:13px;border-radius:5px;background:var(--line);opacity:.6;animation:trip-loading-pulse 1.4s ease-in-out infinite alternate}.trip-startup-day span{width:37%;height:19px;margin-bottom:24px}.trip-startup-day i{width:78%;margin:16px 0}.trip-startup-day i:last-child{width:57%}.trip-startup-map{height:340px;border:1px solid var(--line);border-radius:14px;background:var(--white)}.total-loading{display:inline-block;min-width:3ch;opacity:.65}@keyframes trip-loading-pulse{to{opacity:.25}}@media(max-width:700px){.trip-startup-layout{grid-template-columns:1fr}.trip-startup-map{display:none}}@media(prefers-reduced-motion:reduce){.trip-startup-day span,.trip-startup-day i{animation:none}}
+
+.initial-loading .brand img{border-radius:16px}.boot-recovery{display:grid;justify-items:center;gap:15px;max-width:290px}.boot-recovery button{font:inherit;font-size:13px;padding:10px 18px;border:1px solid var(--boot-muted);border-radius:10px;background:transparent;color:var(--boot-ink);cursor:pointer}.boot-recovery button:focus-visible{outline:3px solid var(--boot-accent);outline-offset:4px}.initial-loading[data-failed="true"] .loading-route{display:none}

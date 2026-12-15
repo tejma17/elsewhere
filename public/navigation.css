@@ -1,0 +1,119 @@
+/* Shared header dimensions for every app and policy page. */
+@font-face {
+  font-family: "elsewhere Sora";
+  src: url("/assets/fonts/sora-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root {
+  --brand-font: "elsewhere Sora", "Sora", "Avenir Next", system-ui, sans-serif;
+  scrollbar-gutter: stable;
+  --page-content-width: 1120px;
+  --page-gutter: 48px;
+  --navigation-gutter: max(
+    var(--page-gutter),
+    calc((100% - var(--page-content-width)) / 2)
+  );
+  --navigation-height: 88px;
+  --navigation-brand-size: 25px;
+  --navigation-mark-size: 34px;
+}
+.brand,
+.brand .brand-word,
+.footer-brand,
+.brand-name {
+  font-family: var(--brand-font);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.04em;
+  font-synthesis: none;
+}
+.app-name {
+  font-style: italic;
+  font-synthesis: style;
+}
+.brand,
+.brand:hover,
+.brand:focus-visible {
+  text-decoration: none;
+}
+
+#app > .topbar,
+.legal-top {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--navigation-height);
+  min-height: var(--navigation-height);
+  padding: 0 var(--navigation-gutter);
+  flex-shrink: 0;
+}
+
+#app > .topbar .brand,
+.legal-top .brand {
+  font-size: var(--navigation-brand-size);
+}
+
+#app > .topbar .brand-mark,
+.legal-top .brand-mark {
+  width: var(--navigation-mark-size);
+  height: var(--navigation-mark-size);
+}
+#app .container,
+#app .workspace-content,
+#app > .footer {
+  width: 100%;
+  max-width: calc(var(--page-content-width) + 2 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+  margin-inline: auto;
+}
+#app .trip-cover-inner {
+  width: min(var(--page-content-width), calc(100% - 2 * var(--page-gutter)));
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --page-gutter: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-gutter: 18px;
+    --navigation-height: 66px;
+    --navigation-brand-size: 20px;
+    --navigation-mark-size: 29px;
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --page-gutter: 14px;
+  }
+  .legal-top .brand-word {
+    display: none;
+  }
+}
+
+/* Keep the shell still; let new content and cards settle into place. */
+@media (prefers-reduced-motion: no-preference) {
+  #app .page-arrive {
+    animation: elsewhere-page-arrive 280ms cubic-bezier(0.22, 0.75, 0.25, 1)
+      var(--page-arrive-delay, 0ms) backwards;
+  }
+
+  #app .card-arrive {
+    animation: elsewhere-card-arrive 400ms cubic-bezier(0.22, 0.75, 0.25, 1)
+      var(--card-arrive-delay, 0ms) backwards;
+  }
+
+  @keyframes elsewhere-page-arrive {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
+  }
+
+  @keyframes elsewhere-card-arrive {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

@@ -1,0 +1,118 @@
+/* Shared editor pages. Destination palettes come from the existing modal scope. */
+@media screen{
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor]:not(.image-document-modal):not(.pdf-document-modal){
+  inset:0;margin:auto;width:min(760px,calc(100% - 64px));max-width:760px;
+  height:fit-content;max-height:min(88dvh,var(--p-editor-viewport,88dvh));padding:0;
+  border:1px solid var(--p-line);border-radius:24px;background:var(--p-page);color:var(--p-ink);
+  font:400 14px/20px var(--sans);overflow:hidden;
+ }
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor][open]{display:flex;flex-direction:column}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor]>.modal-header{
+  flex:none;align-items:center;gap:16px;padding:24px 32px;border:0;
+  background:var(--p-page);color:var(--p-ink);
+ }
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] #modal-title{font:600 24px/32px var(--sans);letter-spacing:-.5px;color:var(--p-ink);margin:0;text-align:left}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-header>div>p:not(.pocket-editor-context){font:400 14px/20px var(--sans);color:var(--p-muted);margin:8px 0 0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-context{display:flex;align-items:center;gap:8px;color:var(--p-accent);font:600 12px/16px var(--sans);letter-spacing:.5px;margin:0 0 8px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-context svg{width:16px;height:16px;flex:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor]>.modal-header>[data-action=close-modal]{width:44px;height:44px;min-height:44px;flex-basis:44px;border-radius:12px;background:var(--p-secondary);color:var(--p-ink);padding:12px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor]>.modal-body{display:flex;flex-direction:column;gap:0;flex:1;min-height:0;overflow:hidden;margin:0;padding:0;width:100%;max-width:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .dialog-content{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 32px 24px;scroll-padding:16px;flex:1}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .dialog-content :is(.form-grid,.pocket-form-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0;margin:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .dialog-content :is(.form-grid,.pocket-form-grid)>:is(.full,.pocket-form-wide,.check-field,.pocket-editor-shares,.expense-preview){grid-column:1/-1}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(.pocket-form-section,.pocket-form-disclosure){padding:24px;background:var(--p-surface);border:1px solid var(--p-line);border-radius:16px;min-width:0;margin:0;box-shadow:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-section>h3{font:600 16px/24px var(--sans);color:var(--p-ink);margin:0 0 16px;letter-spacing:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:24px;list-style:none;cursor:pointer;color:var(--p-ink);font:500 14px/20px var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-disclosure>summary::-webkit-details-marker{display:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-disclosure>summary small{display:block;margin-top:4px;color:var(--p-muted);font:400 12px/16px var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-disclosure>summary>svg{width:16px;height:16px;flex:none;color:var(--p-muted);transform:rotate(90deg);transition:transform 300ms cubic-bezier(.22,1,.36,1)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-disclosure[open]>summary>svg{transform:rotate(-90deg)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-disclosure[open]>.pocket-form-grid{margin-top:24px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-disclosure:not([open])>:not(summary){display:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(label.pocket-editor-field,.field){display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;margin:0;font:500 12px/16px var(--sans);color:var(--p-muted)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]){
+  width:100%;max-width:100%;min-width:0;min-height:44px;padding:12px;border:1px solid color-mix(in srgb,var(--p-ink) 18%,transparent);
+  border-radius:8px;background:var(--p-surface);color:var(--p-ink);box-shadow:none;font:400 14px/20px var(--sans);text-align:left;
+ }
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(input,textarea)::placeholder{color:var(--p-muted);opacity:.8;font:inherit}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(input,select,textarea):focus-visible{outline:2px solid var(--p-accent);outline-offset:2px;border-color:var(--p-accent);box-shadow:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(input,select,textarea):disabled{opacity:.6}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] textarea{resize:vertical;min-height:88px;max-height:240px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] textarea[name=notes]{height:88px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(input[type=checkbox],input[type=radio]){accent-color:var(--p-accent);width:20px;height:20px;min-height:20px;flex:none;margin:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(.field-hint,.settings-help,.form-note,.attachment-status){font:400 12px/20px var(--sans);color:var(--p-muted);margin:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(label.check-field,label.split-row,.pocket-editor-shares>label){display:flex;flex-direction:row;align-items:center;gap:12px;color:var(--p-ink);font:400 14px/20px var(--sans);min-height:44px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .check-field>input{order:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-editor{display:grid;gap:16px;min-width:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-search{padding:24px;border:1px solid var(--p-line);border-radius:16px;background:var(--p-surface);min-width:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-search-input{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 12px;border:1px solid color-mix(in srgb,var(--p-ink) 18%,transparent);border-radius:8px;background:var(--p-surface)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-search-input>svg{position:static;transform:none;width:20px;height:20px;flex:none;color:var(--p-accent)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-search-input>input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]){padding:8px 0;background:transparent;border:0;outline:0;box-shadow:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-search-input>input#stop-search{text-align:left;padding:8px 0;min-height:44px;height:44px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-search-input:focus-within{outline:2px solid var(--p-accent);outline-offset:2px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-search .settings-help{margin-top:8px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-details{display:grid;gap:16px;border:0;margin:0;padding:0;min-width:0;background:transparent}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-notes{padding:24px;border-radius:16px;background:var(--p-surface);border:1px solid var(--p-line)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-schedule{padding:24px;border:1px solid var(--p-line);border-radius:16px;background:var(--p-surface);margin:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-schedule>summary{font:500 14px/20px var(--sans);color:var(--p-ink);padding:0;min-height:24px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-schedule[open]>.form-grid{margin-top:16px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .tag-editor{display:flex;flex-wrap:wrap;align-items:center;padding:0 8px;gap:4px;border:1px solid color-mix(in srgb,var(--p-ink) 18%,transparent);border-radius:8px;background:var(--p-surface)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .tag-editor input{border:0;background:transparent;min-width:96px;flex:1;padding-inline:4px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .transport-editor{display:grid;gap:16px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .transport-editor>details:not(.pocket-form-disclosure){padding:16px 24px;border:1px solid var(--p-line);border-radius:16px;background:var(--p-surface)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .transport-editor>details[open]>.form-grid{margin-top:16px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .inline-attachments{display:grid;gap:12px;padding:24px;border:1px solid var(--p-line);border-radius:16px;background:var(--p-surface);min-width:0;margin:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .attachment-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .attachment-tools>span{display:flex;align-items:center;gap:8px;font:500 14px/20px var(--sans);color:var(--p-ink);margin-right:auto}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .attachment-tools>select{flex:1 1 160px;width:auto}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .attachment-tools>label.attachment-upload{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:8px;background:var(--p-secondary);color:var(--p-accent);font:500 14px/20px var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .attachment-tools svg{width:16px;height:16px;flex:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-cover{padding:0;border:0;background:transparent;grid-column:1/-1}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-cover>.row:first-child{justify-content:flex-end}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-cover>.row:first-child h3{display:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-cover>.row{display:flex;flex-wrap:wrap;gap:8px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-cover>.row>input{flex:1 1 160px;width:auto}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-cover>.row>button{flex:0 0 auto;max-width:100%}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .sp-dialog-form{display:flex;flex-direction:column;gap:16px;min-width:0;padding:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .banner-current{height:144px;min-height:0;border-radius:12px;overflow:hidden;background:var(--p-secondary);margin:8px 0 16px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .banner-current>img{display:block;width:100%;height:100%;object-fit:cover}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-shares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;border:0;padding:0;margin:0;min-width:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .split-row{margin:0;padding:8px 0;border:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .split-row>span{flex:1;min-width:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .split-row>[data-share]{flex:0 0 80px;width:80px;min-height:40px;padding:8px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .expense-preview{padding:12px 16px;border:0;border-radius:8px;background:var(--p-secondary);color:var(--p-ink);font:400 12px/20px var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-amount{order:0;font-variant-numeric:tabular-nums}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .upload-zone{display:grid;justify-items:center;gap:12px;min-width:0;padding:24px;border:1px dashed var(--p-accent);border-radius:16px;background:var(--p-surface);color:var(--p-accent);text-align:center}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .upload-zone>svg{width:32px;height:32px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] input[type=file]{max-width:100%;font:400 12px/20px var(--sans);color:var(--p-muted)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] input[type=file]::file-selector-button{border:0;border-radius:8px;padding:12px;margin-right:8px;background:var(--p-secondary);color:var(--p-ink);font:500 12px/20px var(--sans);cursor:pointer}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions{display:flex;align-items:center;gap:12px;flex:none;flex-wrap:wrap;margin:0;padding:16px 32px;border:0;border-top:1px solid var(--p-line);background:var(--p-surface)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions .spacer{flex:1}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions>.btn{min-height:44px;width:auto;margin:0;border-radius:12px;padding:8px 16px;font:600 14px/20px var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions>button.btn[data-action=close-modal]{background:transparent;color:var(--p-muted);border:1px solid transparent}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions>button[type=submit]{min-width:144px;background:var(--p-accent);border:1px solid var(--p-accent);color:var(--p-on-accent)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-form-remove{color:var(--p-danger);border-color:var(--p-line);background:transparent;justify-self:start;font:500 14px/20px var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .form-error:not([hidden]){flex:none;max-height:96px;overflow:auto;margin:0;padding:12px 32px;background:color-mix(in srgb,var(--p-danger) 8%,var(--p-surface));color:var(--p-danger);font:400 14px/20px var(--sans);border:0}
+}
+@media screen and (max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor][data-pocket-editor-size=page]:not(.image-document-modal):not(.pdf-document-modal){inset:0;margin:0;width:100%;max-width:none;height:min(100dvh,var(--p-editor-viewport,100dvh));max-height:min(100dvh,var(--p-editor-viewport,100dvh));border:0;border-radius:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor][data-pocket-editor-size=compact]:not(.image-document-modal):not(.pdf-document-modal){inset:auto 0 0;margin:0 auto;width:100%;max-width:560px;max-height:min(90dvh,var(--p-editor-viewport,90dvh));border:0;border-radius:24px 24px 0 0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor]>.modal-header{padding:calc(16px + env(safe-area-inset-top,0px)) 16px 24px;gap:12px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] #modal-title{font-size:20px;line-height:28px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .dialog-content{padding:0 16px 24px;gap:16px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(.pocket-form-section,.pocket-form-disclosure,.stop-search,.stop-notes,.stop-schedule,.inline-attachments){padding:16px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(.form-grid,.pocket-form-grid){gap:16px 12px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]){font-size:16px;line-height:24px;padding:8px;min-height:44px}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .stop-search-input>input{padding-inline:0}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .pocket-editor-shares{grid-template-columns:1fr}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions>.spacer{display:none}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions>[data-action=close-modal]{flex:0 0 auto}
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .modal-actions>button[type=submit]{min-width:0;flex:1}
+}
+@media screen and (max-width:360px){
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] .dialog-content :is(.form-grid,.pocket-form-grid){grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-journey-beta][data-pocket-beta] #modal[data-pocket-editor] *{animation:none!important;transition:none!important}
+}

@@ -1,0 +1,13 @@
+/* Holding lifts a place; a short tap retains its normal Visit action. */
+html[data-journey-beta][data-pocket-beta] .pocket-itinerary .entry :is(.place-type-marker,.entry-drag-handle){-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+html[data-journey-beta][data-pocket-beta] body.pocket-touch-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing;overscroll-behavior:none}
+html[data-journey-beta][data-pocket-beta] body.pocket-touch-dragging .pocket-itinerary .entry :is(.place-type-marker,.entry-drag-handle){cursor:grabbing;touch-action:none}
+html[data-journey-beta][data-pocket-beta] .pocket-touch-origin{visibility:hidden!important}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-touch-ghost{position:fixed;z-index:150;pointer-events:none;margin:0;padding:0;max-width:none;min-height:0;isolation:isolate;will-change:transform;background:var(--trip-card);border-radius:13px;box-shadow:0 12px 26px color-mix(in srgb,var(--trip-ink) 18%,transparent),0 0 0 1px color-mix(in srgb,var(--trip-accent) 20%,transparent)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-touch-ghost .day-route{display:block;min-height:0;margin:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-touch-ghost .day-route:before{display:none;content:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-touch-ghost .day-route>.entry{width:100%;box-sizing:border-box;visibility:visible;opacity:1;margin:0;transform:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-touch-ghost .entry-actions{pointer-events:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day.pocket-touch-drop-day>.day-details{border-radius:12px;background:color-mix(in srgb,var(--trip-accent) 5%,transparent)}
+html[data-journey-beta][data-pocket-beta] .pocket-touch-drag-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-touch-ghost{will-change:auto;box-shadow:0 0 0 1px var(--trip-line)}}

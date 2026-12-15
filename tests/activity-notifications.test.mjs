@@ -1,0 +1,250 @@
+// One focused pass: real PostgreSQL permissions/events plus bounded push retries.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import {webcrypto} from 'node:crypto';
+import {createActivityHandler} from '../supabase/functions/activity-notifications/handler.mjs';
+globalThis.crypto??=webcrypto;
+import {activityDb} from './fixtures/activity-db.mjs';
+const {db}=await activityDb();
+const A='11111111-1111-4111-8111-111111111111',B='22222222-2222-4222-8222-222222222222',C='33333333-3333-4333-8333-333333333333';
+for(const [id,name] of [[A,'Alex'],[B,'Jamie'],[C,'Noor']])await db.query("insert into auth.users(id,raw_user_meta_data,email,email_confirmed_at) values($1,$2,$3,now())",[id,{full_name:name},name.toLowerCase()+'@example.test']);
+async function as(id){await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false),set_config('request.jwt.claims',$2,false)",[id,JSON.stringify({sub:id})]);await db.exec('set role authenticated');}
+async function rpc(name,args={}){const keys=Object.keys(args);return (await db.query(`select public.ew_${name}(${keys.map((key,i)=>`${key}=>$${i+1}`).join(',')}) value`,Object.values(args))).rows[0].value;}
+async function sql(text,args=[]){await db.exec('reset role');return (await db.query(text,args)).rows;}
+const sub={endpoint:'https://fcm.googleapis.com/fcm/send/test-activity',keys:{p256dh:'A'.repeat(87),auth:'B'.repeat(22)}};
+let trip,doc;
+test('joins notify other members, not the actor or outsiders; pending users have no inbox access',async()=>{
+  await as(A);trip=await rpc('create_trip',{p_data:{name:'Activity trip',destinations:'Pune',start_date:'2031-01-01',end_date:'2031-01-03',timezone:'Asia/Kolkata',currency:'INR'}});
+  assert.equal((await rpc('activity_inbox')).items.length,0);
+  await as(B);await sql('insert into public.participants(trip_id,user_id) values($1,$2)',[trip,B]);
+  await as(A);const result=await rpc('activity_inbox');assert.equal(result.unread,1);assert.equal(result.items[0].event_type,'joined');assert.match(result.items[0].body,/Jamie/);
+  await as(B);assert.equal((await rpc('activity_inbox')).items.length,0);
+  await as(C);assert.equal((await rpc('activity_inbox')).items.length,0);assert.equal((await db.query('select * from public.activity_notifications')).rows.length,0);
+  await assert.rejects(db.query("insert into public.activity_notifications(recipient_id,trip_id,category,event_type,event_key,title,body,trip_name) values($1,$2,'trip','joined','fake','fake','fake','fake')",[C,trip]),/permission denied/);
+  await assert.rejects(db.query('select public.ew_claim_activity_push()'),/permission denied/);
+});
+test('batch itinerary edits produce one notice; failed transactions produce none; shared uploads only',async()=>{
+  await as(A);await db.exec('begin');
+  const p=await rpc('save_place',{p_trip:trip,p_data:{title:'Temple',category:'attractions'}});
+  await rpc('save_entry',{p_trip:trip,p_data:{place_id:p,date:'2031-01-01',notes:'Morning'}});
+  await rpc('save_entry',{p_trip:trip,p_data:{place_id:p,date:'2031-01-02',notes:'Evening'}});
+  await db.exec('commit');
+  await as(B);let result=await rpc('activity_inbox',{p_category:'itinerary'});assert.equal(result.items.length,1);
+  const id=result.items[0].id;
+  await rpc('activity_inbox',{p_read:[id]});assert.equal((await rpc('activity_inbox',{p_category:'itinerary'})).items[0].read_at!==null,true);
+  await as(C);await rpc('activity_inbox',{p_read:[id]});
+  await as(A);await db.exec('begin');await rpc('save_entry',{p_trip:trip,p_data:{place_id:p,date:'2031-01-03'}});await db.exec('rollback');
+  await as(B);assert.equal((await rpc('activity_inbox',{p_category:'itinerary'})).items.length,1);
+  const insert=async privacy=>(await sql("insert into public.documents(trip_id,uploader_id,filename,mime,byte_size,path,kind,private,status) values($1,$2,'Ticket.pdf','application/pdf',100,$3,'tickets',$4,'pending') returning id",[trip,A,crypto.randomUUID(),privacy]))[0].id;
+  await as(A);doc=await insert(false);const secret=await insert(true);
+  await sql("update public.documents set status='ready' where id=any($1::uuid[])",[[doc,secret]]);
+  await as(B);result=await rpc('activity_inbox',{p_category:'documents'});assert.equal(result.items.length,1);assert.equal(result.items[0].event_type,'uploaded');
+  await sql('update public.documents set private=true where id=$1',[doc]);
+  await as(B);assert.equal((await rpc('activity_inbox',{p_category:'documents'})).items.length,0);
+});
+test('push opt-in keeps checklist independent; current membership/read state protects delivery',async()=>{
+  await as(B);assert.equal(await rpc('activity_push',{p_endpoint:sub.endpoint,p_subscription:sub,p_enabled:true}),true);
+  assert.equal((await sql('select * from elsewhere_private.checklist_push_trips')).length,0);
+  await as(A);await rpc('save_day',{p_trip:trip,p_date:'2031-01-01',p_version:1,p_timezone:'Asia/Kolkata',p_notes:'Meeting point'});
+  await sql("update elsewhere_private.activity_push_deliveries set retry_at=now()-interval '1 minute'");
+  await sql("update public.activity_notifications set deliver_after=now()-interval '1 second' where event_type='plan_updated'");
+  let jobs=(await sql('select public.ew_claim_activity_push() jobs'))[0].jobs;assert.equal(jobs.length,1);assert.equal(jobs[0].user_id,B);
+  assert.equal((await sql('select public.ew_claim_activity_push() jobs'))[0].jobs.length,0,'leased jobs are not double claimed');
+  await as(B);await rpc('activity_inbox',{p_mark_all:true});
+  await sql("update elsewhere_private.activity_push_deliveries set retry_at=now()-interval '1 minute'");
+  assert.equal((await sql('select public.ew_claim_activity_push() jobs'))[0].jobs.length,0,'read notices do not push');
+  await as(B);await rpc('leave_trip',{p_trip:trip});
+  assert.equal((await rpc('activity_inbox')).items.length,0,'departed member cannot read old trip notices');
+  await as(A);assert.equal((await rpc('activity_inbox',{p_category:'trip'})).items[0].event_type,'left');
+  await as(C);assert.equal((await rpc('activity_inbox')).items.length,0);
+  await db.exec('set role anon');await assert.rejects(db.query('select public.ew_activity_inbox()'),/permission denied/);await db.exec('reset role');
+});
+
+test('major native expense/settlement events respect email opt-in, actor, private upload and rolling cap',async()=>{
+  await as(A);const id=await rpc('create_trip',{p_data:{name:'Native finances',destinations:'Pune',start_date:'2031-01-01',end_date:'2031-01-03',timezone:'Asia/Kolkata',currency:'INR'}});
+  await as(B);await sql('insert into public.participants(trip_id,user_id) values($1,$2)',[id,B]);
+  await assert.rejects(rpc('activity_email_preferences',{p_enabled:true}),/not available/);
+  await sql('update elsewhere_private.activity_email_config set enabled=true,daily_cap=2');
+  await as(B);await rpc('activity_email_preferences',{p_enabled:true});
+  const data={title:'Dinner',date:'2030-12-01',currency:'INR',base_currency:'INR',original_minor:10000,rate:'1',payer_id:A,method:'equal',split_input:{[A]:'1',[B]:'1'},notes:'Do not email these private notes'};
+  await as(A);const expense=await rpc('save_expense',{p_trip:id,p_data:data});
+  await rpc('save_expense',{p_trip:id,p_id:expense,p_version:1,p_data:{...data,original_minor:12000}});
+  await rpc('set_deleted',{p_trip:id,p_kind:'expenses',p_id:expense,p_version:2,p_deleted:true});
+  await rpc('set_deleted',{p_trip:id,p_kind:'expenses',p_id:expense,p_version:3,p_deleted:false});
+  const payment=await rpc('save_settlement',{p_trip:id,p_data:{from_id:B,to_id:A,base_currency:'INR',amount_minor:1000,date:'2031-01-01'}});
+  await rpc('set_deleted',{p_trip:id,p_kind:'settlements',p_id:payment,p_version:1,p_deleted:true});
+  assert.equal((await rpc('activity_inbox',{p_category:'expenses'})).items.length,0,'Manual author does not get a self-alert');
+  await as(B);const notices=(await rpc('activity_inbox',{p_category:'expenses'})).items.filter(x=>x.trip_id===id);
+  assert.deepEqual(new Set(notices.map(x=>x.event_type)),new Set(['expense_added','expense_updated','expense_removed','expense_restored','settlement_recorded','settlement_reversed']));
+  assert(!JSON.stringify(notices).includes(data.notes));
+  const queued=(await sql("select n.event_type from elsewhere_private.activity_email_deliveries j join public.activity_notifications n on n.id=j.notification_id where n.trip_id=$1",[id])).map(row=>row.event_type);
+  assert.deepEqual(new Set(queued),new Set(['expense_added','expense_updated','expense_removed','expense_restored','settlement_recorded','settlement_reversed']),'Every opted-in financial change queues its own email');
+  await rpc('activity_inbox',{p_mark_all:true});
+  let jobs=(await sql('select public.ew_claim_activity_email() jobs'))[0].jobs;
+  assert.equal(jobs.length,2,'Rolling hard cap limits dispatch; reading the inbox does not cancel an opted-in major email');
+  assert.equal((await sql('select public.ew_claim_activity_email() jobs'))[0].jobs.length,0,'A parallel/repeated worker cannot exceed the cap');
+  const address=(await sql('select public.ew_activity_email_sendable($1) value',[jobs[0].id]))[0].value;assert.equal(address.email,'jamie@example.test');
+  await as(B);await rpc('activity_email_preferences',{p_enabled:false});
+  assert.equal((await sql('select public.ew_activity_email_sendable($1) value',[jobs[0].id]))[0].value,null,'Opt-out is checked again after claim');
+  await sql("update elsewhere_private.activity_email_deliveries set lease_until=now()-interval '1 minute' where status='leased'");
+  await sql('select public.ew_claim_activity_email()');
+  assert.equal((await sql("select count(*)::integer n from elsewhere_private.activity_email_deliveries where status='uncertain'"))[0].n,2,'Lost acknowledgements are not blindly replayed');
+  // MFA/host identity is represented by the trusted delegated claim, not a request flag.
+  await as(A);await db.query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub:A,client_id:'trusted-ai-test'})]);
+  await rpc('save_expense',{p_trip:id,p_data:{...data,title:'AI added dinner'}});
+  assert((await rpc('activity_inbox',{p_category:'expenses'})).items.some(x=>x.event_type==='expense_added'),'AI writes can notify their actor');
+  // Link transition cancels all old native alerts. No SharePenny financial data is copied here.
+  await sql("update public.trips set expense_provider='sharepenny',sharepenny_group_id='synthetic-group',sharepenny_linked_by=$2 where id=$1",[id,A]);
+  await as(B);assert.equal((await rpc('activity_inbox',{p_category:'expenses'})).items.filter(x=>x.trip_id===id).length,0);
+  assert.equal((await sql("select count(*)::integer n from elsewhere_private.activity_email_deliveries j join public.activity_notifications n on n.id=j.notification_id where n.trip_id=$1 and n.category='expenses'",[id]))[0].n,0,'Linking also removes queued native email deliveries');
+  await as(A);await assert.rejects(rpc('save_expense',{p_trip:id,p_data:data}),/SharePenny/);
+  await sql("insert into public.change_log(trip_id,actor_id,entity,entity_id,after_data) values($1,$2,'expenses',$3,$4)",[id,A,crypto.randomUUID(),{title:'Source audit must stay quiet',deleted:false}]);
+  await as(B);assert.equal((await rpc('activity_inbox',{p_category:'expenses'})).items.filter(x=>x.trip_id===id).length,0,'Even a trusted audit cannot create native alerts for a SharePenny trip');
+  await as(C);assert.equal((await rpc('activity_inbox',{p_category:'expenses'})).items.length,0);
+});
+test('account changes are private and routine itinerary edits never queue email',async()=>{
+  await sql('update elsewhere_private.activity_email_config set daily_cap=270');
+  await as(A);await rpc('activity_email_preferences',{p_enabled:true,p_categories:['account','trip','documents','settings']});
+  const profile=await rpc('my_profile');await rpc('update_profile',{p_name:'Alex Updated',p_version:profile.version});
+  let inbox=await rpc('activity_inbox',{p_category:'account'});assert(inbox.items.some(x=>x.event_type==='profile_updated'&&x.trip_id===null));
+  await as(B);assert.equal((await rpc('activity_inbox',{p_category:'account'})).items.length,0);
+  await rpc('activity_email_preferences',{p_enabled:true});
+  await as(A);const quiet=await rpc('create_trip',{p_data:{name:'Quiet plan',destinations:'Pune',start_date:'2031-01-01',end_date:'2031-01-02',timezone:'Asia/Kolkata',currency:'INR'}});
+  await as(B);await sql('insert into public.participants(trip_id,user_id) values($1,$2)',[quiet,B]);
+  await as(A);await rpc('save_day',{p_trip:quiet,p_date:'2031-01-01',p_version:1,p_timezone:'Asia/Kolkata',p_notes:'Routine itinerary note'});
+  assert.equal((await sql("select count(*)::integer n from elsewhere_private.activity_email_deliveries j join public.activity_notifications n on n.id=j.notification_id where n.trip_id=$1 and n.category='itinerary'",[quiet]))[0].n,0);
+  const upload=async()=>{await as(A);return (await sql("insert into public.documents(trip_id,uploader_id,filename,mime,byte_size,path,kind,private,status) values($1,$2,'Booking.pdf','application/pdf',100,$3,'bookings',false,'ready') returning id",[quiet,A,crypto.randomUUID()]))[0].id;};
+  const shared=await upload();
+  const docNotice=(await sql("select id from public.activity_notifications where document_id=$1 and recipient_id=$2",[shared,B]))[0];assert(docNotice);
+  assert.equal((await sql('select * from elsewhere_private.activity_email_deliveries where notification_id=$1',[docNotice.id])).length,0,'Shared uploads remain in-app only');
+  // Model a document email queued by an older deployment, before the allowlist changed.
+  const legacy=(await sql('insert into elsewhere_private.activity_email_deliveries(notification_id) values($1) returning id',[docNotice.id]))[0];
+  await sql('select public.ew_claim_activity_email()');
+  assert.equal((await sql('select status from elsewhere_private.activity_email_deliveries where id=$1',[legacy.id]))[0].status,'cancelled');
+  const version=(await sql('select version from public.participants where trip_id=$1 and user_id=$2',[quiet,B]))[0].version;
+  await as(A);await rpc('set_member_role',{p_trip:quiet,p_user:B,p_version:version,p_role:'admin'});
+  const claimed=(await sql('select public.ew_claim_activity_email() jobs'))[0].jobs;
+  const leaveDelivery=claimed.find(row=>row.event_type==='role_updated'&&row.trip_id===quiet);assert(leaveDelivery);
+  await as(B);await rpc('leave_trip',{p_trip:quiet});
+  assert.equal((await sql('select public.ew_activity_email_sendable($1) value',[leaveDelivery.id]))[0].value,null,'Membership is rechecked after claim');
+  await as(C);await assert.rejects(db.query('select public.ew_claim_activity_email()'),/permission denied/);await assert.rejects(db.query('select * from elsewhere_private.activity_email_deliveries'),/permission denied/);
+});
+test('worker requires owner secret, sends bounded trusted payloads and removes gone subscriptions',async()=>{
+  let calls=[],payload;
+  const handler=createActivityHandler({secret:'test-only',supabaseUrl:'https://example.test',serviceKey:'test-service',send:async(s,p)=>{payload=p;throw {response:{status:410}};},fetcher:async(url,options)=>{
+    calls.push([url,JSON.parse(options.body)]);return url.endsWith('ew_claim_activity_push')?Response.json([{id:'delivery',notification_id:'notice',user_id:B,trip_id:trip,title:'Itinerary updated',body:'Updated',category:'itinerary',trip_name:'Trip',subscription:sub}]):new Response(null,{status:204});
+  }});
+  const request=secret=>new Request('https://example.test',{method:'POST',headers:{Authorization:`Bearer ${secret}`}});
+  assert.equal((await handler(request('wrong'))).status,401);assert.equal(calls.length,0);
+  assert.deepEqual(await (await handler(request('test-only'))).json(),{processed:1,sent:0,failed:1});
+  assert.equal(payload.kind,'activity');assert.equal(payload.user_id,B);assert.equal(calls[1][1].p_gone,true);
+});
+test('trusted sign-ins queue required private mail without opt-in; refreshes are quiet and webhook wakes once per transaction',async()=>{
+  await sql('update elsewhere_private.activity_email_config set enabled=true,daily_cap=270');
+  await db.exec(`create schema vault;create table vault.decrypted_secrets(name text,decrypted_secret text);
+    insert into vault.decrypted_secrets values('elsewhere_checklist_url','https://example.supabase.co/functions/v1/checklist-reminders'),('elsewhere_checklist_cron_secret','synthetic-worker-secret');
+    create schema net;create table net.test_requests(id bigint generated always as identity,url text,headers jsonb,body jsonb);
+    create function net.http_post(url text,body jsonb default '{}',params jsonb default '{}',headers jsonb default '{}',timeout_milliseconds integer default 1000) returns bigint language plpgsql as $$
+    declare request_id bigint;begin insert into net.test_requests(url,headers,body) values(url,headers,body) returning id into request_id;return request_id;end $$;`);
+  const D=crypto.randomUUID();await sql("insert into auth.users(id,email,email_confirmed_at) values($1,'new@example.test',now())",[D]);
+  const session=crypto.randomUUID(),ua='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/142.0.0.0 Safari/537.36';
+  await sql('insert into auth.sessions(id,user_id,user_agent,ip) values($1,$2,$3,$4)',[session,D,ua,'203.0.113.24']);
+  let notices=await sql("select * from public.activity_notifications where recipient_id=$1",[D]);assert.equal(notices.length,1);assert.equal(notices[0].event_type,'account_created');
+  assert.equal((await sql('select * from elsewhere_private.activity_email_preferences where user_id=$1',[D])).length,0,'No opt-in is required');
+  let requests=await sql('select * from net.test_requests');assert.equal(requests.length,1);assert.equal(requests[0].url,'https://example.supabase.co/functions/v1/activity-notifications');assert.deepEqual(requests[0].body,{});assert.equal(requests[0].headers.Authorization,'Bearer synthetic-worker-secret');
+  await sql('update auth.sessions set updated_at=now(),user_agent=$2 where id=$1',[session,'Refreshed browser']);
+  assert.equal((await sql('select * from net.test_requests')).length,1,'Token refreshes never wake another security email');
+  // Simulate an account which existed before migration 047: no registration marker.
+  await sql('delete from elsewhere_private.activity_account_registrations where user_id=$1',[C]);
+  await db.exec('begin');
+  await db.query('insert into auth.sessions(user_id,user_agent,ip) values($1,$2,$3)',[D,ua,'203.0.113.25']);
+  await db.query('insert into auth.sessions(user_id,user_agent) values($1,$2)',[C,'Unidentified browser']);
+  await db.exec('commit');
+  assert.equal((await sql('select * from net.test_requests')).length,2,'A multi-recipient transaction needs one wake, not one per recipient');
+  notices=await sql('select event_type from public.activity_notifications where recipient_id=$1 order by created_at',[D]);assert.deepEqual(notices.map(n=>n.event_type),['account_created','account_signed_in']);
+  assert((await sql("select 1 from public.activity_notifications where recipient_id=$1 and event_type='account_signed_in'",[C])).length);
+  let jobs=(await sql('select public.ew_claim_activity_email() value'))[0].value;
+  const required=jobs.filter(job=>job.user_id===D);assert.equal(required.length,2);assert.equal(required.find(job=>job.event_type==='account_created').account_details.ip,'203.0.113.24');assert(!JSON.stringify(required).includes(session));
+  await as(D);await rpc('activity_email_preferences',{p_enabled:false,p_categories:[]});
+  assert.equal((await sql('select public.ew_activity_email_sendable($1) value',[required[0].id]))[0].value.email,'new@example.test','User opt-out cannot suppress a required service email');
+  await as(D);assert(!JSON.stringify(await rpc('activity_inbox')).includes('203.0.113.'),'Raw IP/browser metadata is not exposed through the activity inbox');
+  await assert.rejects(db.query('select * from elsewhere_private.activity_signin_details'),/permission denied/);await assert.rejects(db.query('select elsewhere_private.ew_account_signed_in()'),/permission denied/);await assert.rejects(db.query('insert into auth.sessions(user_id) values($1)',[A]),/permission denied/);
+  await as(A);assert(!(await rpc('activity_inbox')).items.some(row=>row.event_type==='account_created'&&row.actor_id===D));
+  await sql('update elsewhere_private.activity_email_config set enabled=false');assert.equal((await sql('select public.ew_activity_email_sendable($1) value',[required[0].id]))[0].value,null,'The owner pause and free cap still apply');
+  await sql('update elsewhere_private.activity_email_config set enabled=true');await sql('delete from auth.sessions where id=$1',[session]);assert.equal((await sql('select * from elsewhere_private.activity_signin_details where session_id=$1',[session])).length,1,'Signing out does not erase the security event');
+});
+test('security mail has priority within the hard cap; rollback and failed immediate dispatch preserve action semantics',async()=>{
+  await sql("update elsewhere_private.activity_email_deliveries set status='cancelled',lease_until=null where status in ('pending','leased')");await sql('delete from elsewhere_private.activity_email_attempts');
+  await sql('update elsewhere_private.activity_email_config set enabled=true,daily_cap=1');
+  await as(B);await rpc('activity_email_preferences',{p_enabled:true});const profile=await rpc('my_profile');await rpc('update_profile',{p_name:'Jamie Check',p_version:profile.version});
+  await sql('insert into auth.sessions(user_id) values($1)',[C]);
+  const jobs=(await sql('select public.ew_claim_activity_email() value'))[0].value;assert.equal(jobs.length,1);assert.equal(jobs[0].event_type,'account_signed_in');assert.equal((await sql('select public.ew_claim_activity_email() value'))[0].value.length,0);
+  const count=(await sql('select count(*)::integer n from public.activity_notifications'))[0].n,requests=(await sql('select count(*)::integer n from net.test_requests'))[0].n;
+  await db.exec('begin');await db.query('insert into auth.sessions(user_id) values($1)',[C]);await db.exec('rollback');
+  assert.equal((await sql('select count(*)::integer n from public.activity_notifications'))[0].n,count);assert.equal((await sql('select count(*)::integer n from net.test_requests'))[0].n,requests);
+  await db.exec("create or replace function net.http_post(url text,body jsonb default '{}',params jsonb default '{}',headers jsonb default '{}',timeout_milliseconds integer default 1000) returns bigint language plpgsql as $$begin raise exception 'Synthetic transport failure';end $$;");
+  const session=crypto.randomUUID();await sql('insert into auth.sessions(id,user_id) values($1,$2)',[session,C]);assert.equal((await sql('select * from auth.sessions where id=$1',[session])).length,1,'Webhook failure does not block sign-in');
+  const pending=await sql("select j.status from elsewhere_private.activity_email_deliveries j join public.activity_notifications n on n.id=j.notification_id where n.event_key=$1",['auth-session:'+session]);assert.equal(pending[0].status,'pending','The recovery worker can still deliver the durable event');
+});
+test('AI connection activity and authorising devices stay private and revocation removes stale device details',async()=>{
+  const app=crypto.randomUUID();
+  await sql('update elsewhere_private.activity_email_config set enabled=true,daily_cap=270');
+  await as(A);await rpc('activity_email_preferences',{p_enabled:true,p_categories:['account']});
+  await sql("insert into auth.oauth_clients(id,client_name) values($1,'Google')",[app]);
+  await sql('insert into auth.oauth_consents(user_id,client_id) values($1,$2)',[A,app]);
+  const notices=await sql("select id,title from public.activity_notifications where recipient_id=$1 and event_type='ai_connected'",[A]);
+  assert.equal(notices.length,1);assert.equal(notices[0].title,'Gemini connected');
+  assert.equal((await sql('select * from elsewhere_private.activity_email_deliveries where notification_id=$1',[notices[0].id])).length,1);
+  await sql("insert into auth.oauth_authorizations values('synthetic-consent',$1,$2,'approved')",[A,app]);
+  await as(A);let details=await rpc('connection_details',{p_authorization:'synthetic-consent',p_device:'Mac'});
+  assert.equal(details.length,1);assert.equal(details[0].device,'Mac');assert.equal(details[0].client_id,app);assert(details[0].connected_at);
+  await as(B);assert.deepEqual(await rpc('connection_details'),[]);
+  await assert.rejects(rpc('connection_details',{p_authorization:'synthetic-consent',p_device:'Android'}),/Complete the connection/);
+  await assert.rejects(db.query('select * from elsewhere_private.connection_devices'),/permission denied/);
+  await as(A);await assert.rejects(rpc('connection_details',{p_authorization:'synthetic-consent',p_device:'invented device'}),/supported device/);
+  await db.query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub:A,client_id:app})]);
+  await assert.rejects(rpc('connection_details',{p_authorization:'synthetic-consent',p_device:'Android'}),/Open Connections/);
+  await sql("update auth.oauth_consents set granted_at=granted_at+interval '1 second' where user_id=$1 and client_id=$2",[A,app]);
+  await as(A);assert.deepEqual(await rpc('connection_details'),[],'A new grant cannot inherit an older device');
+  await rpc('connection_details',{p_authorization:'synthetic-consent',p_device:'Android'});
+  await sql('update auth.oauth_consents set revoked_at=now() where user_id=$1 and client_id=$2',[A,app]);
+  await as(A);assert.deepEqual(await rpc('connection_details'),[]);
+  assert.equal((await sql("select * from public.activity_notifications where recipient_id=$1 and event_type='ai_disconnected'",[A])).length,1);
+  await sql("insert into elsewhere_private.sharepenny_accounts(user_id,firebase_uid,display_name,email,token_cipher) values($1,'synthetic-id','Alex','alex@example.test','synthetic-cipher')",[A]);
+  await as(A);details=await rpc('connection_details',{p_sharepenny:true,p_device:'iPhone'});assert.equal(details[0].kind,'sharepenny');assert.equal(details[0].device,'iPhone');
+  await sql('update elsewhere_private.sharepenny_accounts set token_cipher=null where user_id=$1',[A]);
+  await as(A);assert.deepEqual(await rpc('connection_details'),[]);
+});
+test('role changes notify only that traveller; deletion notice survives without exposing the deleted trip',async()=>{
+  // Prior test deliberately broke the wake transport. Recovery must still work.
+  await sql('update elsewhere_private.activity_email_config set enabled=true,daily_cap=270');
+  for(const user of [A,B,C]){await as(user);await rpc('activity_email_preferences',{p_enabled:true,p_categories:['settings']});}
+  await as(A);const id=await rpc('create_trip',{p_data:{name:'Trip to remove',destinations:'Pune',start_date:'2031-01-01',end_date:'2031-01-02',currency:'INR',timezone:'Asia/Kolkata'}});
+  await sql('insert into public.participants(trip_id,user_id) values($1,$2),($1,$3)',[id,B,C]);
+  const version=(await sql('select version from public.participants where trip_id=$1 and user_id=$2',[id,B]))[0].version;
+  await as(A);await rpc('set_member_role',{p_trip:id,p_user:B,p_version:version,p_role:'admin'});
+  const roleNotices=await sql("select recipient_id,id from public.activity_notifications where trip_id=$1 and event_type='role_updated'",[id]);
+  assert.deepEqual(roleNotices.map(row=>row.recipient_id),[B]);
+  assert.equal((await sql('select * from elsewhere_private.activity_email_deliveries where notification_id=$1',[roleNotices[0].id])).length,1);
+  // Unchanged names/settings may still appear in-app, but never create email.
+  await as(A);await sql("update public.trips set name='Renamed trip',archived=true where id=$1",[id]);
+  assert.equal((await sql("select j.id from elsewhere_private.activity_email_deliveries j join public.activity_notifications n on n.id=j.notification_id where n.trip_id=$1 and n.event_type in ('trip_updated','trip_archived')",[id])).length,0);
+  await as(C);await rpc('leave_trip',{p_trip:id});
+  const place=await (async()=>{await as(A);return rpc('save_place',{p_trip:id,p_data:{title:'Private former itinerary',category:'attractions'}});})();assert(place);
+  const t=(await sql('select version,content_version from public.trips where id=$1',[id]))[0];
+  await as(A);await rpc('delete_trip',{p_trip:id,p_version:t.version,p_content_version:t.content_version});
+  const notices=await sql("select id,recipient_id from public.activity_notifications where trip_id=$1 and event_type='trip_deleted'",[id]);
+  assert.deepEqual(notices.map(row=>row.recipient_id),[B],'Only the other active traveller receives deletion mail');
+  await as(B);const inbox=(await rpc('activity_inbox',{p_category:'settings'})).items.filter(row=>row.trip_id===id);
+  assert.deepEqual(inbox.map(row=>row.event_type),['trip_deleted']);
+  assert.equal((await db.query('select * from public.trips where id=$1',[id])).rows.length,0);
+  assert.equal((await db.query('select * from public.places where trip_id=$1',[id])).rows.length,0);
+  const jobs=(await sql('select public.ew_claim_activity_email() value'))[0].value;
+  const deleted=jobs.find(row=>row.trip_id===id&&row.event_type==='trip_deleted');assert(deleted);
+  assert.equal((await sql('select public.ew_activity_email_sendable($1) value',[deleted.id]))[0].value.email,'jamie@example.test');
+  assert(!jobs.some(row=>row.trip_id===id&&row.event_type!=='trip_deleted'),'Old trip notices remain inaccessible after deletion');
+  await as(C);assert(!(await rpc('activity_inbox')).items.some(row=>row.trip_id===id));
+  await as(B);await rpc('activity_email_preferences',{p_enabled:false});
+  assert.equal((await sql('select public.ew_activity_email_sendable($1) value',[deleted.id]))[0].value,null,'Deletion emails still honour opt-out');
+});

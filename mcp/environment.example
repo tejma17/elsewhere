@@ -1,0 +1,7 @@
+# Public URLs, not AI API keys. Set in Supabase Edge Function secrets/settings.
+MCP_RESOURCE_URL=https://YOUR_PROJECT_REF.supabase.co/functions/v1/mcp
+MCP_SITE_URL=https://elsewhere.web.app
+MCP_AUTH_ISSUER=https://YOUR_PROJECT_REF.supabase.co/auth/v1
+# Optional override; the website and MCP resource origins are always allowed.
+# Native AI servers normally send no Origin. Do not use * here.
+MCP_BROWSER_ORIGINS=https://chatgpt.com,https://claude.ai,https://gemini.google.com

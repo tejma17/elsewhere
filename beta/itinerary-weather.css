@@ -1,0 +1,182 @@
+/* Weather is confined to the protected itinerary and its existing detail sheet. */
+html[data-journey-beta][data-pocket-beta] #app .itinerary-weather-risk.weather-early-outlook{background:var(--trip-secondary);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal:has(.weather-notice-sheet){width:min(100%,520px)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-sheet{display:grid;gap:16px;color:var(--trip-ink);font:400 14px/20px var(--sans);min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-sheet p{margin:0;text-wrap:pretty}
+html[data-journey-beta][data-pocket-beta] #modal :is(.weather-notice-intro,.weather-notice-source){color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-list{display:grid;gap:12px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-item{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:12px;padding:16px;border-radius:16px;background:var(--trip-secondary)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-item>.itinerary-weather-icon{width:24px;height:24px;color:var(--trip-danger-text);margin-top:4px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-item h3{margin:4px 0 8px;font:600 16px/24px var(--sans);color:var(--trip-ink);text-wrap:balance}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-item :is(small,.weather-notice-date){font:400 12px/16px var(--sans);color:var(--trip-muted);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-item small{display:block;margin-top:8px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-source{font:400 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-notice-source a{color:var(--trip-accent-text)}
+@media print{.weather-notice-sheet{display:none!important}}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.entry.pocket-weather-entry{grid-template-columns:20px 32px minmax(0,1fr) 60px;grid-template-rows:auto auto auto;row-gap:4px;align-items:start}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry>.entry-main{display:grid;grid-template-rows:subgrid;grid-row:1/3;row-gap:4px;align-self:stretch}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .entry-top{display:contents}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .entry-title{display:grid;grid-template-rows:subgrid;grid-row:1/3;min-height:0;align-self:stretch;row-gap:4px;justify-items:stretch;text-align:left}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .pocket-place-name{grid-row:1;align-self:start}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry :is(.pocket-place-note,.pocket-weather-note-spacer){grid-row:2;align-self:start;margin:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry>.visit-check{grid-row:1/3;align-self:stretch;min-height:0;height:auto;transform:none;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry>.pocket-timeline-point{position:absolute;grid-column:1/2;grid-row:1/3;align-self:center;transform:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry.pocket-weather-entry:has(.pocket-entry-meta>.entry-actions)>:is(.visit-check,.pocket-timeline-point){transform:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry>.visit-check>.beta-place-symbol{color:var(--place-color);stroke:currentColor}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry>.pocket-entry-meta{display:contents}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .pocket-entry-meta>.pocket-place-time{grid-column:4;grid-row:1;align-self:start;justify-self:center}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .itinerary-place-weather{position:relative;grid-column:4;grid-row:1/3;display:grid;grid-template-rows:subgrid;align-self:stretch;align-items:center;justify-items:center;row-gap:4px;width:100%;min-width:44px;min-height:0;margin:0;padding:0;border:0;border-radius:8px;background:transparent;color:var(--trip-muted);font:500 12px/16px var(--sans);cursor:pointer;font-variant-numeric:tabular-nums}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .itinerary-place-weather:after{content:'';position:absolute;inset:-3px 0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .itinerary-place-weather .pocket-place-time{grid-row:1;align-self:start}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .weather-reading{grid-row:2;align-self:start;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .weather-reading>span:not(.weather-possible-label){display:flex;align-items:baseline;gap:2px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .pocket-entry-meta>.entry-actions{grid-column:4;grid-row:3;align-self:center;justify-self:center;margin:0;min-height:18px;width:44px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .entry-actions>summary{position:relative;inset:auto;width:44px;height:18px;min-height:18px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .entry-actions>summary:after{content:'';position:absolute;inset:-5px 0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry>.pocket-place-tags{grid-column:3;grid-row:3;align-self:center;align-items:center;gap:4px;min-height:18px;margin-top:0;overflow:visible}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-tags>[hidden]{display:none!important}
+.itinerary-weather-icon{display:block;flex:none;width:16px;height:16px;pointer-events:none}
+html[data-journey-beta][data-pocket-beta] .weather-possible-label{display:block;font:400 12px/16px var(--sans);text-align:center;text-wrap:balance;white-space:normal}
+html[data-journey-beta][data-pocket-beta] #app .itinerary-place-weather .weather-reading:has(>.weather-possible-label){display:grid;grid-template-columns:auto auto;justify-content:center}
+html[data-journey-beta][data-pocket-beta] #app .weather-reading>.weather-possible-label{grid-column:1/-1}
+html[data-journey-beta][data-pocket-beta] #app .itinerary-day-weather{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:0 0 62px;max-width:62px;min-width:62px;min-height:44px;margin:0;padding:4px 2px;border:0;border-radius:9px;background:transparent;color:var(--trip-muted);font:550 11px/16px var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .itinerary-day-weather>.itinerary-weather-icon{width:14px;height:14px}
+html[data-journey-beta][data-pocket-beta] #app .itinerary-day-weather>span:not(.weather-stale-mark,.weather-possible-label){font:inherit;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .weather-stale-mark{font-weight:750;color:var(--trip-accent-text)}
+html[data-journey-beta][data-pocket-beta] #app .itinerary-weather-risk{display:inline-flex;align-items:center;gap:3px;flex:0 1 auto;min-width:0;max-width:100%;min-height:18px;margin:0;padding:2px 5px;border:0;border-radius:6px;background:color-mix(in srgb,var(--trip-danger-text) 8%,transparent);color:var(--trip-danger-text);font:550 9px/13px var(--sans);cursor:pointer;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .itinerary-weather-risk>.itinerary-weather-icon{width:12px;height:12px}
+html[data-journey-beta][data-pocket-beta] #app :is(.itinerary-place-weather,.itinerary-day-weather,.itinerary-weather-risk):focus-visible{outline:2px solid var(--trip-accent);outline-offset:2px}
+html[data-journey-beta][data-pocket-beta] #app :is(.itinerary-place-weather,.itinerary-day-weather):hover{background:var(--trip-secondary)}
+html[data-journey-beta][data-pocket-beta] #modal:has(.itinerary-weather-sheet){width:min(100%,520px)}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-weather-sheet{display:grid;gap:14px;min-width:0;color:var(--trip-ink);font:400 13px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-location-picker{display:grid;gap:6px;color:var(--trip-muted);font-size:12px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-location-picker select{width:100%;min-height:44px;background:var(--trip-secondary);color:var(--trip-ink);font:inherit;border:1px solid var(--trip-line);border-radius:10px;padding:8px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-location{margin:4px 0 0;color:var(--trip-muted);font:500 12px/16px var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-content{min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .weather-overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--trip-muted);font:500 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-info{display:inline-flex;flex:none}
+html[data-journey-beta][data-pocket-beta] #modal .weather-info-toggle{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:12px;border:0;border-radius:12px;color:var(--trip-muted);background:transparent;cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #modal .weather-info-toggle:hover{color:var(--trip-accent-text);background:var(--trip-secondary)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-info-toggle:active{transform:scale(.98)}
+html[data-journey-beta][data-pocket-beta] #modal :is(.weather-info-toggle,.weather-area-forecast):focus-visible{outline:2px solid var(--trip-accent);outline-offset:2px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-info-toggle .itinerary-weather-icon{width:18px;height:18px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-info-overlay{position:fixed;inset:auto;box-sizing:border-box;width:min(280px,calc(100vw - 32px));height:max-content;margin:0;padding:12px;border:1px solid var(--trip-line);border-radius:12px;background:var(--trip-secondary);color:var(--trip-ink);font:400 12px/16px var(--sans);box-shadow:0 8px 32px color-mix(in srgb,var(--trip-ink) 16%,transparent);overflow-wrap:anywhere;text-wrap:pretty}
+html[data-journey-beta][data-pocket-beta] #modal .weather-area-forecasts{display:grid;gap:4px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-area-forecast{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:12px;border:0;border-radius:12px;background:transparent;color:var(--trip-ink);text-align:left;cursor:pointer;font:500 14px/20px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-area-forecast:hover{background:var(--trip-secondary)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-area-forecast:active{transform:scale(.98)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-area-forecast>span:first-child{flex:1;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .weather-area-forecast strong{font:600 14px/20px var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .weather-area-forecast>strong{flex:none;font-variant-numeric:tabular-nums}
+html[data-journey-beta][data-pocket-beta] #modal .weather-area-forecast small{display:block;margin-top:2px;font:400 12px/16px var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-outlook-reading{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 16px;color:var(--trip-muted);font:400 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-overview{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 20px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-overview p{margin:0 0 3px;font-size:12px;color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-overview strong{display:block;font:600 46px/1.2 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-2px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-overview small{display:block;color:var(--trip-muted);font-size:12px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-overview>.itinerary-weather-icon{width:60px;height:60px;color:var(--trip-accent-text);stroke-width:1.2}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hourly{min-width:0;padding:14px 0;border-top:1px solid var(--trip-line);border-bottom:1px solid var(--trip-line)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hourly h3{margin:0;font:600 13px/1.5 var(--sans);color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart{margin:8px 0 4px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart>div{display:flex;flex-wrap:wrap;gap:4px 12px;font:400 12px/16px var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart>div>span{display:inline-flex;align-items:center;gap:4px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart>div>span:before{content:'';width:12px;height:2px;background:var(--trip-accent-text)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart>div>span+span:before{height:8px;background:var(--trip-accent-text);opacity:.5}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart svg{display:block;width:100%;height:auto;max-height:144px;overflow:visible}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart text{fill:var(--trip-muted);font:400 10px var(--sans);font-variant-numeric:tabular-nums}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart path{fill:none;vector-effect:non-scaling-stroke}
+html[data-journey-beta][data-pocket-beta] #modal .weather-graph-guide{stroke:var(--trip-line)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-graph-selected{stroke:var(--trip-muted);stroke-dasharray:3 3}
+html[data-journey-beta][data-pocket-beta] #modal .weather-graph-line{stroke:var(--trip-accent-text);stroke-width:2;stroke-linejoin:round}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart rect{fill:var(--trip-accent-text);opacity:.5}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hour-chart rect[data-weather-severe]{fill:var(--trip-danger-text);opacity:1}
+html[data-journey-beta][data-pocket-beta] #modal .weather-impact-list{display:grid;gap:4px;list-style:none;margin:8px 0 12px;padding:0}
+html[data-journey-beta][data-pocket-beta] #modal .weather-impact-list li{display:flex;align-items:flex-start;gap:8px;padding:8px;border-radius:8px;background:var(--trip-secondary);color:var(--trip-ink);font:400 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-impact-list li[data-weather-severe]{background:color-mix(in srgb,var(--trip-danger-text) 8%,transparent);color:var(--trip-danger-text)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours button[data-weather-severe] small{color:inherit}
+html[data-journey-beta][data-pocket-beta] #modal :is(.weather-impact-note,.weather-hour-selection){margin:8px 0;color:var(--trip-muted);font:400 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours{display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 0;scrollbar-width:thin}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours button{display:grid;justify-items:center;gap:7px;flex:0 0 52px;min-width:52px;min-height:96px;padding:9px 4px;border:0;border-radius:10px;background:transparent;color:var(--trip-ink);font:500 13px/1.2 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours:has(.weather-possible-label) button{align-content:start}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours button:has(>.weather-possible-label){flex-basis:64px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours button[aria-pressed=true]{background:var(--trip-secondary);box-shadow:inset 0 0 0 1px var(--trip-accent);color:var(--trip-accent-text)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours button[data-weather-planned]{background:var(--trip-secondary);color:var(--trip-accent-text)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours button[data-weather-severe]{background:color-mix(in srgb,var(--trip-danger-text) 8%,transparent);color:var(--trip-danger-text)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours button:focus-visible{outline:2px solid var(--trip-accent);outline-offset:-2px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-hours small{font:400 10px/1.2 var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-metrics :is(dt,dd){margin:0;font:400 12px/1.5 var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-metrics dt{color:var(--trip-muted);margin-bottom:3px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-metrics dd{font-size:17px;font-weight:550;color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-metrics>div{display:flex;flex-direction:column}
+html[data-journey-beta][data-pocket-beta] #modal .weather-detail-metrics dd{margin-top:auto;font-variant-numeric:tabular-nums}
+html[data-journey-beta][data-pocket-beta] #modal .weather-day-metrics{margin:12px 0 16px}
+html[data-journey-beta][data-pocket-beta] #modal :is(.weather-attribution,.weather-detail-footnote){margin:10px 0 0;font:400 10px/1.6 var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-attribution a{color:var(--trip-accent-text)}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-weather-empty{display:grid;justify-items:center;gap:12px;text-align:center;padding:24px 8px;color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-weather-empty>.itinerary-weather-icon{width:32px;height:32px}
+@media(min-width:761px){
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.entry.pocket-weather-entry{grid-template-columns:24px 40px minmax(0,1fr) 70px;column-gap:12px}
+ html[data-journey-beta][data-pocket-beta] #app .itinerary-day-weather{font-size:13px;max-width:100px;flex-basis:88px;gap:6px}
+}
+@media(max-width:350px){
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.entry.pocket-weather-entry{grid-template-columns:16px 30px minmax(0,1fr) 56px;column-gap:5px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry>.visit-check{width:30px;min-width:30px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-date-text{font-size:14px}
+ html[data-journey-beta][data-pocket-beta] #app .itinerary-day-weather{font-size:10px;min-width:54px;max-width:54px;flex-basis:54px;gap:2px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry .weather-reading{line-height:14px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .weather-reading>.itinerary-weather-icon{width:14px;height:14px}
+}
+@media print{.itinerary-day-weather,.itinerary-place-weather,.itinerary-weather-risk{display:none!important}}
+
+html[data-journey-beta][data-pocket-beta] #app .itinerary-day-weather.weather-has-risk,html[data-journey-beta][data-pocket-beta] #app .weather-has-risk .weather-reading{color:var(--trip-danger-text)}
+html[data-journey-beta][data-pocket-beta] :is(.itinerary-place-weather,.itinerary-day-weather,[data-place-weather])[hidden]{display:none!important}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry.weather-empty .pocket-entry-meta>.entry-actions{grid-row:1}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry.weather-empty.weather-with-time .pocket-entry-meta>.entry-actions{grid-row:2}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-weather-entry>.pocket-place-tags:empty{display:none}
+html[data-journey-beta][data-pocket-beta] #modal:has(.beta-place-details) .modal-header>div>p{margin:6px 0 0;font:400 12px/1.5 var(--sans);color:var(--trip-muted);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .place-detail-info{display:grid;gap:12px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .place-detail-tags{display:flex;flex-wrap:wrap;gap:6px}
+html[data-journey-beta][data-pocket-beta] #modal .place-detail-tags>span{padding:4px 8px;border-radius:7px;background:var(--trip-secondary);color:var(--trip-muted);font:500 10px/1.4 var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .place-detail-schedule{display:grid;gap:8px}
+html[data-journey-beta][data-pocket-beta] #modal .place-detail-visit{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;font:400 12px/1.5 var(--sans);color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .place-detail-visit>strong{font:600 14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+html[data-journey-beta][data-pocket-beta] #modal .place-detail-visit>small{font:400 11px/1.5 var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-place-forecast{min-width:0;padding:16px 0 0;border-top:1px solid var(--trip-line);color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-heading>h3{margin:0;color:var(--trip-ink);font:600 14px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-heading>select{width:auto;min-width:0;max-width:65%;min-height:32px;border:1px solid var(--trip-line);border-radius:8px;background:var(--trip-secondary);color:var(--trip-ink);font:400 11px var(--sans);padding:5px 24px 5px 8px}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-area{margin:-6px 0 12px;color:var(--trip-muted);font:400 11px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-place-forecast .weather-detail-overview{padding:0 0 12px}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-place-forecast .weather-detail-overview>div>strong{font-size:32px;letter-spacing:-1px}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-place-forecast .weather-detail-overview>.itinerary-weather-icon{width:40px;height:40px}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-hours>summary{display:flex;align-items:center;justify-content:space-between;min-height:36px;color:var(--trip-accent-text);font:500 12px var(--sans);cursor:pointer;list-style:none}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-hours>summary::-webkit-details-marker{display:none}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-hours[open]>summary>span{transform:rotate(180deg)}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-place-forecast .weather-detail-metrics{margin:12px 0;gap:10px 14px}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-place-forecast .weather-detail-metrics dd{font-size:15px}
+html[data-journey-beta][data-pocket-beta] #modal .itinerary-place-forecast .weather-detail-metrics dt{font-size:11px}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary{display:grid;grid-template-columns:24px minmax(0,1fr) auto 16px;align-items:center;gap:12px;min-height:56px;padding:8px 0;list-style:none;cursor:pointer;border-radius:8px;color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary::-webkit-details-marker{display:none}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary>.itinerary-weather-icon{width:24px;height:24px;color:var(--trip-accent-text)}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary strong{display:block;font:500 12px/16px var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary small{display:block;font:500 14px/20px var(--sans);color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary b{font:600 18px/28px var(--sans);font-variant-numeric:tabular-nums}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-chevron{color:var(--trip-muted);text-align:center}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure[open]>summary .place-weather-chevron{transform:rotate(180deg)}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary:hover{background:var(--trip-secondary)}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary:active{opacity:.8}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-disclosure>summary:focus-visible{outline:2px solid var(--trip-accent);outline-offset:4px}
+html[data-journey-beta][data-pocket-beta] #modal .place-weather-expanded{padding-top:12px}
+html[data-journey-beta][data-pocket-beta] #modal .weather-air-quality{margin:16px 0 0;padding:16px;border-radius:12px;background:var(--trip-secondary);color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-aqi-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 12px/16px var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-aqi-heading>strong{font:600 24px/32px var(--sans);font-variant-numeric:tabular-nums;color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-aqi-condition{margin:4px 0 0;font:500 14px/20px var(--sans);color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-air-quality[data-aqi-level=good] .weather-aqi-condition{color:var(--trip-success-text,var(--trip-ink))}
+html[data-journey-beta][data-pocket-beta] #modal .weather-air-quality:is([data-aqi-level=sensitive],[data-aqi-level=unhealthy],[data-aqi-level=very-unhealthy],[data-aqi-level=hazardous]) .weather-aqi-condition{color:var(--trip-danger-text)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-air-quality>small{display:block;margin-top:4px;font:400 12px/16px var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-aqi-pollutants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+html[data-journey-beta][data-pocket-beta] #modal .weather-aqi-pollutants :is(dt,dd){margin:0;font:400 12px/16px var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-aqi-pollutants dd{margin-top:4px;font:500 14px/20px var(--sans);color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-aqi-pollutants dd>span{font:400 12px/16px var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #modal .weather-aqi-credit{font:400 12px/16px var(--sans);color:var(--trip-accent-text)}

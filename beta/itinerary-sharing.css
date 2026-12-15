@@ -1,0 +1,28 @@
+/* One trip-themed modal, with independent read-only sharing and PDF choices. */
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:4px;margin:0 0 19px;border:0;border-radius:14px;background:var(--p-secondary)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-tabs>button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:10px 7px;border:0;border-radius:10px;background:transparent;color:var(--p-muted);font:550 12px/1.35 var(--sans);white-space:normal;text-align:center;cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-tabs>button[aria-selected=true]{background:var(--p-accent);color:var(--p-on-accent)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-tabs svg{width:16px;height:16px;flex:none;color:inherit}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-panel{min-width:0;outline:0}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-panel[hidden]{display:none}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal :is(.pocket-share-tabs>button,.pocket-share-panel,.pocket-share-pdf-choices input,.pocket-share-export):focus-visible{outline:2px solid var(--p-accent);outline-offset:3px}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-intro{margin:0 0 17px;color:var(--p-muted);font:400 13px/1.6 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices{display:grid;gap:0;min-width:0;margin:0;padding:0;border:0}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices legend{margin-bottom:7px;padding:0;font:600 13px/1.4 var(--sans);color:var(--p-ink)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices label{display:flex;align-items:center;gap:12px;min-height:58px;margin:0;padding:9px 0;cursor:pointer;color:var(--p-ink);font:550 14px/1.4 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices label+label{border-top:1px solid var(--p-line)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices input{width:20px;height:20px;min-width:20px;min-height:20px;margin:0;accent-color:var(--p-accent)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices small{display:block;margin-top:3px;color:var(--p-muted);font:400 12px/1.4 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-hint{margin:9px 0 20px;color:var(--p-muted);font:400 12px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-export{display:flex;justify-content:center;gap:7px;width:100%;min-height:44px;padding:11px 14px;border:0;border-radius:13px;background:var(--p-accent);color:var(--p-on-accent);font:600 13px/1.4 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-export svg{width:16px;height:16px;flex:none}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-export-status{margin:11px 0 0;color:var(--p-muted);font:400 12px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-export-status.share-error{color:var(--p-danger)}
+@media(max-width:360px){html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-tabs>button{gap:5px;padding-inline:5px;font-size:11px}}
+/* Explicit grid overrides the inherited full-width form-input rules. */
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices label{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;justify-content:start;gap:12px;text-align:left}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices input[type=checkbox]{display:block;position:static;align-self:center;justify-self:start;flex:none;width:20px!important;height:20px!important;min-width:20px;max-width:20px;min-height:20px;padding:0;margin:0;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices label>span{display:block;min-width:0;text-align:left}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices{background:transparent;box-shadow:none;border-radius:0}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices label{padding:12px;background:var(--p-secondary);border:0;border-radius:12px}
+html[data-journey-beta][data-pocket-beta] #modal.pocket-share-modal .pocket-share-pdf-choices label+label{margin-top:8px;border:0}

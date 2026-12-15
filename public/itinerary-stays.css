@@ -1,0 +1,148 @@
+/* Compact stay details; check-in and checkout belong in the day's route. */
+.day-stays {
+  display: grid;
+  gap: 6px;
+  padding: 0 20px 12px 85px;
+  margin-top: -6px;
+}
+.day-stay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.day-stay-main {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+.day-stay-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+}
+.day-stay-icon {
+  display: inline-flex;
+  color: var(--muted);
+}
+.day-stay-icon .icon {
+  width: 14px;
+  height: 14px;
+}
+.day-stay h3 {
+  display: inline;
+  margin: 0;
+  font: 500 12px/1.5 var(--sans);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.day-stay.selected h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 3px;
+}
+.day-stay-label {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.day-stay-timing {
+  font-variant-numeric: tabular-nums;
+}
+.day-stay-notes {
+  margin: 2px 0 0 21px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.day-stay-files,
+.day-stay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.day-stay-files .linked-document,
+.day-stay-files .btn,
+.day-stay-files .place-navigation {
+  min-height: 28px;
+  padding: 3px 5px;
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+.day-stay-files :is(.linked-document, .btn, .place-navigation):hover {
+  color: var(--teal);
+  background: var(--surface-2);
+}
+.day-stay-files .icon {
+  width: 13px;
+  height: 13px;
+}
+.day-stay-actions .icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  color: var(--muted);
+}
+.day-stay-actions .icon {
+  width: 14px;
+  height: 14px;
+}
+.day-route > .day-stay {
+  position: relative;
+  margin: 6px 20px 6px 74px;
+  padding: 10px 0;
+}
+.day-route > .day-stay::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: -21px;
+  width: 16px;
+  border-top: 1px dotted var(--line);
+}
+.day-route > .day-stay h3 { font-size: 13px; }
+.day-route > .day-stay .day-stay-label { font-size: 12px; }
+.day-stay-context {
+  margin: 8px 20px 0 74px;
+  padding-block: 10px;
+  border-top: 1px dashed var(--line);
+}
+@media (max-width: 600px) {
+  .day-stays {
+    padding: 0 13px 10px 65px;
+    margin-top: -4px;
+  }
+  .day-stay {
+    gap: 2px 4px;
+  }
+  .day-stay-main {
+    flex-basis: calc(100% - 36px);
+  }
+  .day-stay-files {
+    order: 2;
+    flex: 1 1 100%;
+    margin-left: 16px;
+  }
+  .day-stay-files .linked-document,
+  .day-stay-files .btn,
+  .day-stay-files .place-navigation,
+  .day-stay-actions .icon-btn {
+    min-height: 34px;
+  }
+  .day-stay-actions {
+    flex: 0 0 28px;
+  }
+  .day-route > .day-stay { margin: 4px 14px 4px 52px; }
+  .day-route > .day-stay::before { left: -23px; width: 17px; }
+  .day-stay-context { margin-inline: 52px 14px; }
+}

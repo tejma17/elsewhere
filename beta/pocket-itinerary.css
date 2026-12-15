@@ -1,0 +1,185 @@
+/* Pocket itinerary. Production IDs, disclosure and drag contracts are retained. */
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary{min-width:0;max-width:760px;width:100%;margin-inline:auto;color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .journal-day-list{display:block;gap:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .beta-day-chapter{margin:10px 0 18px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;isolation:auto}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .beta-day-chapter:after{display:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-details,
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-heading,
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-body{background:transparent;border:0;border-radius:0;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary :is(.day-details,.day-heading,.day-number):before,
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary :is(.day-details,.day-heading,.day-number):after{content:none;display:none;background:none;border:0;box-shadow:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-heading{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 9px;margin-bottom:7px;border:1px solid var(--trip-line);border-radius:15px;isolation:auto}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-toggle{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;flex:1;padding:0;border:0;background:transparent;color:var(--trip-ink);text-align:left}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-number{display:flex;flex:0 0 25px;flex-direction:column;align-items:center;justify-content:center;align-self:center;gap:2px;width:25px;min-width:25px;height:auto;min-height:36px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--trip-ink);box-shadow:none;font-family:var(--sans);text-align:center}
+/* Complementary 12/22 px lines make both two-line stacks exactly 36 px. */
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-number>small{display:block;width:100%;margin:0;padding:0;text-align:center;color:var(--trip-muted);font:550 8px/12px var(--sans);letter-spacing:0;text-transform:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-number>strong{display:block;width:100%;margin:0;padding:0;text-align:center;font:650 18px/22px var(--sans);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.3px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-toggle>.pocket-day-date{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;flex:1;min-width:0;min-height:36px;margin:0;padding:0;text-align:left;align-self:center}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-date-text{display:block;margin:0;padding:0;font:600 17px/22px var(--sans);letter-spacing:0;color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-subline{display:flex;align-items:baseline;gap:7px;max-width:100%;min-width:0;margin:0;color:var(--trip-muted);font:400 10px/12px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-stop-count{flex:none;font:inherit;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-caption{display:block;min-width:0;margin:0;font:italic 10px/12px var(--serif,Georgia,serif);color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-chevron{display:grid;place-items:center;flex:0 0 14px;color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-chevron>.icon{width:13px;height:13px;transition:transform 160ms ease}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .collapsed .pocket-day-chevron>.icon{transform:rotate(-90deg)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary :is(.pocket-day-stays,.pocket-day-art){position:relative;display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;min-height:42px;overflow:hidden;border:0;border-radius:12px;padding:0;background:transparent;color:var(--trip-accent-text)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-stays{background:color-mix(in srgb,var(--trip-secondary) 65%,transparent);cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-stays>.icon{width:19px;height:19px;position:relative;z-index:1}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary :is(.pocket-day-stays,.pocket-day-art)>.beta-day-art{position:absolute;inset:auto 0 0;display:block;width:42px;height:32px;margin:0;opacity:.65;z-index:0;pointer-events:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-stays>.beta-day-art{opacity:.18}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-stay-count{position:absolute;top:1px;right:2px;min-width:14px;padding:0 2px;border-radius:8px;background:var(--trip-secondary);font:600 9px/14px var(--sans);color:var(--trip-ink)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-stay-source[hidden]{display:none!important}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route{--pocket-place-icon-inset:27px;position:relative;display:flex;flex-direction:column;gap:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route:before{content:'';display:block;position:absolute;left:9px;top:10px;bottom:30px;width:0;border:0;border-left:2px dotted color-mix(in srgb,var(--trip-muted) 32%,transparent);pointer-events:none;transform:none;background:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.entry{position:relative;display:grid!important;grid-template-columns:20px 32px minmax(0,1fr) 46px;grid-template-rows:auto;align-items:center;column-gap:7px;row-gap:0;min-height:70px;padding:10px 0;margin:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none;isolation:auto}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.pocket-timeline-point{position:relative;inset:auto;display:grid;grid-column:1;grid-row:1;place-items:center;align-self:center;justify-self:center;width:20px;height:44px;min-height:44px;margin:0;padding:0;opacity:1;cursor:grab;touch-action:pan-y;color:var(--trip-accent);background:transparent}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-timeline-point:before{content:'';display:block;width:10px;height:10px;border-radius:50%;border:1px solid var(--trip-accent);background:var(--trip-bg);box-shadow:0 0 0 3px var(--trip-bg),inset 0 0 0 2px var(--trip-bg);outline:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-timeline-point:after{content:'';position:absolute;top:20px;left:8px;width:4px;height:4px;border-radius:50%;background:var(--trip-accent)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-timeline-point>.icon{display:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.visit-check{grid-column:2;grid-row:1;position:relative;inset:auto;display:grid;place-items:center;align-self:center;width:32px;min-width:32px;height:36px;min-height:36px;margin:0;padding:6px;border-radius:10px;border:1px solid color-mix(in srgb,var(--place-color) 28%,transparent);background:color-mix(in srgb,var(--place-color) 12%,var(--trip-bg));color:var(--place-color)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.visit-check:before{content:'';position:absolute;inset:-4px -3px;background:transparent;border:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.visit-check>.beta-place-symbol{width:18px;height:18px;stroke-width:1.7}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-main{grid-column:3;grid-row:1;display:block;align-self:center;min-width:0;margin:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-top{display:block;min-height:0;margin:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-title{display:flex;flex-direction:column;gap:3px;width:100%;min-height:42px;justify-content:center;padding:0;margin:0;border:0;border-radius:0;background:transparent;font:600 15px/1.35 var(--sans);letter-spacing:-.2px;color:var(--trip-ink);text-align:left;text-decoration:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-name{display:block;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font:400 11px/1.45 var(--sans);letter-spacing:0;color:var(--trip-muted);overflow-wrap:anywhere;text-decoration:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.pocket-place-tags{grid-column:2/4;grid-row:2;display:flex;gap:4px;min-width:0;max-width:100%;margin-top:4px;overflow:hidden}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-tag{flex:0 1 auto;min-width:0;max-width:100%;padding:2px 6px;border:0;border-radius:6px;background:var(--trip-secondary);color:var(--trip-muted);font:400 9px/1.35 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry.visited .entry-title{text-decoration:none;color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry.visited .pocket-place-name{text-decoration:line-through;text-decoration-thickness:1px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.pocket-entry-meta{grid-column:4;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;align-self:stretch;min-width:0;margin:0;padding:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-time{display:block;font:600 13px/18px var(--sans);font-variant-numeric:lining-nums tabular-nums;color:var(--trip-ink);white-space:nowrap;letter-spacing:-.2px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-entry-meta>.entry-actions{position:relative;inset:auto;display:block;min-height:30px;width:42px;margin:0;padding:0;align-self:center;z-index:3}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-entry-meta>.entry-actions>summary{display:grid;place-items:center;position:static;width:42px;height:30px;min-height:30px;padding:0;margin:0;border:0;background:transparent;color:var(--trip-muted);border-radius:8px;list-style:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-actions>summary>.icon{width:17px;height:17px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-actions .entry-controls{position:absolute;inset:calc(100% + 2px) 0 auto auto;width:min(244px,76vw);min-width:190px;max-width:76vw;padding:6px;border:1px solid var(--trip-line);border-radius:14px;background:var(--trip-card);box-shadow:var(--trip-card-shadow);z-index:20}
+/* An open stop menu must sit above later stops, chapters and the end scene. */
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main:has(.entry-actions[open]){z-index:2}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry:has(.entry-actions[open]){z-index:10}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-actions[open]{z-index:20}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-actions .entry-controls{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:0;overflow-y:auto;overscroll-behavior:contain}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .beta-day-chapter:not(.collapsed):has(.entry-actions[open]),
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .beta-day-chapter:not(.collapsed):has(.entry-actions[open]) .day-body>div{overflow:visible}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-actions[data-pocket-menu-up]>.entry-controls{inset:auto 0 calc(100% + 4px) auto}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-actions [data-action=delete-place]{color:var(--trip-danger-text)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-actions .entry-controls :is(.btn,.place-navigation,.linked-document){display:flex;flex:none;align-items:center;justify-content:flex-start;gap:7px;min-height:40px;width:100%;height:auto;padding:7px 9px;font:500 12px/1.4 var(--sans);text-align:left;white-space:normal;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-controls .btn>.icon{width:16px;height:16px;flex:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary :is(.pocket-entry-menu-tags,.pocket-entry-duration){display:flex;flex-wrap:wrap;gap:4px;margin:4px 8px;padding:0;color:var(--trip-muted);font:400 11px/1.5 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-stage-marker{grid-column:2;grid-row:1;align-self:center}
+
+/* Route, larger time and service lines; the compact file stub stays directly reachable. */
+/* Reset the complete legacy 51% left/right mask; intersecting those inherited
+   half-size masks would leave only a thin centre stripe of a real connection. */
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.pocket-ticket{--ticket-fill:transparent;--ticket-outline:color-mix(in srgb,var(--trip-accent) 55%,var(--trip-line));position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:0 8px;width:min(calc(100% - var(--pocket-place-icon-inset)),460px);max-width:none;min-height:76px;margin:4px 0 8px var(--pocket-place-icon-inset);padding:8px 13px;border:1px solid var(--ticket-outline);border-radius:12px;background:var(--ticket-fill);color:var(--trip-muted);box-shadow:none;mask:radial-gradient(circle at 0 50%,transparent 0 7px,black 7.5px) center/100% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 0 7px,black 7.5px) center/100% 100% no-repeat;mask-composite:intersect;-webkit-mask:radial-gradient(circle at 0 50%,transparent 0 7px,black 7.5px) center/100% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 0 7px,black 7.5px) center/100% 100% no-repeat;-webkit-mask-composite:source-in;box-sizing:border-box;overflow:visible}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.pocket-ticket-has-files{grid-template-columns:minmax(0,1fr) 43px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.pocket-ticket:after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:12px;background:radial-gradient(circle at 0 50%,transparent 7.5px,var(--ticket-outline) 7.5px 8.5px,transparent 8.5px) left,radial-gradient(circle at 100% 50%,transparent 7.5px,var(--ticket-outline) 7.5px 8.5px,transparent 8.5px) right;background-size:51% 100%;background-repeat:no-repeat}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket>.transport-route{grid-column:1;grid-row:1;display:flex;align-items:center;gap:5px;min-width:0;margin:0;padding:0;font:550 12px/1.4 var(--sans);color:var(--trip-muted);white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .transport-route :is(.transport-from,.transport-to){display:block;flex:0 1 auto;min-width:0;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .transport-route :is(.transport-route-arrow,.beta-ticket-arrow){display:block;flex:none;font-size:12px;line-height:1}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket>.transport-main{grid-column:1;grid-row:2;min-width:0;padding:0;margin:0;display:block}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .transport-details>summary{display:block;min-height:24px;padding:3px 0 0;list-style:none;color:var(--trip-muted);cursor:pointer}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-meta{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;min-height:18px;font:400 11px/1.4 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .pocket-ticket-timing{display:flex;align-items:center;gap:5px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-meta .transport-summary-meta{display:block;flex:1;min-width:0;max-width:none;margin:0;font:600 13px/1.4 var(--sans);font-variant-numeric:lining-nums tabular-nums;color:var(--trip-muted);white-space:normal;overflow:visible}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-meta .transport-heading{display:block;min-width:0;margin:0;font:400 11px/1.4 var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .transport-heading strong{display:block;min-width:0;max-width:100%;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--trip-muted);white-space:normal;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .transport-chevron{display:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-kind-icon{display:inline-flex;flex:none;margin:0;padding:0;width:14px;height:14px;color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-kind-icon>.icon{width:14px;height:14px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket>.beta-ticket-side{grid-column:2;grid-row:1/3;justify-self:end;align-self:stretch;display:flex;align-items:center;gap:0;width:auto;min-width:0;min-height:0;margin:0;padding:0 0 0 7px;border-left:1px dashed var(--trip-line)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-action{display:flex;flex-direction:column;gap:4px;width:35px;min-width:0;margin:0;padding:0;border:0;max-width:35px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-action .linked-document{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:35px;min-width:0;max-width:35px;min-height:52px;margin:0;padding:1px 0;border:0;background:transparent;font:550 9px/1.2 var(--sans);color:var(--trip-accent-text);white-space:normal;text-align:center}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .pocket-ticket-file-label{display:flex;flex-direction:column;gap:1px;flex:none}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-action .linked-document>.icon~.icon{position:absolute;top:0;right:0;width:8px;height:8px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .beta-ticket-action .linked-document>.icon{width:14px;height:14px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .pocket-ticket-details{padding-top:7px;font:400 11px/1.5 var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .transport-times{display:grid;grid-template-columns:1fr;gap:7px;font-size:11px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .transport-times small{font-size:10px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-ticket .transport-note{font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-tickets{display:none;padding:0 0 4px 27px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .collapsed .day-tickets{display:flex;flex-wrap:wrap;gap:3px 9px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-tickets .day-ticket{min-height:0;padding:0;font-size:10px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-tickets .linked-document{min-height:32px;font-size:10px;padding:3px 0}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-notes{margin:3px 0 6px 27px;font-size:11px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-notes>summary{font-size:11px;min-height:32px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-add{margin:1px 0 0 27px;font:400 11px/1.5 var(--sans);color:var(--trip-muted)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-add>summary{display:flex;align-items:center;gap:5px;min-height:36px;width:max-content;cursor:pointer;list-style:none;color:var(--trip-accent-text)}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-add>summary>.icon{width:13px;height:13px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-add>div{display:flex;flex-wrap:wrap;gap:4px 10px;padding-bottom:5px}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-add .btn{min-height:36px;font-size:11px;padding:5px 7px}
+
+/* Nested hotel sheets reuse the real booking preview and document handlers. */
+html[data-journey-beta][data-pocket-beta] #modal :is(.pocket-stay-list,.pocket-stay-detail){display:grid;gap:12px;min-width:0;color:var(--trip-ink,var(--ink))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-list-row{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;gap:9px;align-items:center;width:100%;min-height:64px;padding:9px 0;background:transparent;border:0;border-bottom:1px solid var(--trip-line,var(--line));color:inherit;text-align:left}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-list-row strong{display:block;font:550 14px/1.4 var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-list-row small{display:block;margin-top:3px;font:400 11px/1.5 var(--sans);color:var(--trip-muted,var(--muted))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-list-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--trip-secondary,var(--soft));color:var(--trip-accent-text,var(--theme-accent))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-list-icon>.icon{width:18px;height:18px}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-stage{margin:0;font:500 12px/1.5 var(--sans);color:var(--trip-muted,var(--muted))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-dates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:12px;border-radius:12px;background:var(--trip-secondary,var(--soft))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-dates :is(dt,dd){margin:0;font:400 11px/1.5 var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-dates dt{color:var(--trip-muted,var(--muted));margin-bottom:3px}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-dates dd{color:var(--trip-ink,var(--ink));font-weight:550}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-note{font:400 12px/1.65 var(--sans);margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--trip-muted,var(--muted))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-bookings{display:grid;gap:12px;min-width:0}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-booking{overflow:hidden;border-radius:14px;background:var(--trip-secondary,var(--soft))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-file-preview{display:grid;place-items:center;min-height:150px;width:100%;max-height:360px;overflow:auto;background:var(--trip-card,var(--paper));color:var(--trip-muted,var(--muted))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-file-preview>span{display:flex;align-items:center;justify-content:center;gap:7px;max-width:100%;padding:16px;font:400 11px/1.5 var(--sans);overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-file-preview>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-booking>.linked-document{display:flex;align-items:center;gap:7px;width:100%;min-height:44px;padding:10px 12px;background:transparent;border:0;font:500 11px/1.45 var(--sans);color:var(--trip-accent-text,var(--theme-accent));text-align:left}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-booking>.linked-document>span{flex:1;min-width:0;overflow-wrap:anywhere}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-booking>.linked-document>.icon{width:16px;height:16px;flex:none}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-map{height:min(34vh,280px);min-height:180px;border-radius:14px;overflow:hidden;background:var(--trip-secondary,var(--soft))}
+html[data-journey-beta][data-pocket-beta] #modal :is(.pocket-stay-map-status,.pocket-stay-map-unavailable){margin:0;font:400 12px/1.5 var(--sans);color:var(--trip-muted,var(--muted))}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-detail-actions{display:flex;flex-wrap:wrap;gap:8px}
+html[data-journey-beta][data-pocket-beta] #modal .pocket-stay-detail-actions .btn{min-height:40px;font-size:12px}
+@media(max-width:350px){
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-date-text{font-size:16px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route{--pocket-place-icon-inset:24px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.entry{grid-template-columns:18px 30px minmax(0,1fr) 42px;column-gap:6px;min-height:64px;padding-block:7px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-title{font-size:14px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-note{font-size:10px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.visit-check{width:30px;min-width:30px;height:34px;min-height:34px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-time{font-size:12px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route:before{left:8px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.pocket-ticket{padding-inline:12px;gap:0 6px}
+}
+@media(prefers-reduced-motion:reduce){html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary :is(.day-body,.pocket-day-chevron>.icon){transition:none}}
+@media print{
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route{--pocket-place-icon-inset:0px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary :is(.pocket-day-stays,.pocket-day-art,.pocket-entry-meta,.pocket-timeline-point,.pocket-day-add){display:none!important}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-day-stay-source[hidden]{display:block!important}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-body{grid-template-rows:1fr!important}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.entry{grid-template-columns:minmax(0,1fr)}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-main{grid-column:1}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry.visited .pocket-place-name{text-decoration:none}
+}
+/* Shared rows align the time with the first line of the place name.
+   Notes and their menu occupy the following row; tags remain below both. */
+@supports(grid-template-rows:subgrid){
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .day-route>.entry{grid-template-rows:minmax(20px,auto) auto auto}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>:is(.pocket-timeline-point,.visit-check,.entry-stage-marker){grid-row:1/3}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-main{display:grid;grid-template-rows:subgrid;grid-row:1/3}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-top{display:contents}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-title{display:grid;grid-template-rows:subgrid;grid-row:1/3;gap:0;min-height:0;align-items:center}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-name{grid-row:1;align-self:start}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-note{grid-row:2;align-self:start;padding-top:3px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.pocket-entry-meta{display:grid;grid-template-rows:subgrid;grid-row:1/3;justify-items:center}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-place-time{grid-row:1;align-self:start}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .pocket-entry-meta>.entry-actions{grid-row:2;align-self:start}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.pocket-place-tags{grid-row:3}
+}
+
+/* Grid items stretch left; grid column centering must never indent short names. */
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry-title{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:stretch;text-align:left}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary :is(.pocket-place-name,.pocket-place-note){width:100%;min-width:0;justify-self:stretch;text-align:left}
+html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry>.visit-check{align-self:center;justify-self:center}
+@supports(grid-template-rows:subgrid){
+ /* The options target is taller than one note line. Offset the icon by half
+    that excess, so its centre follows the visible title + note, not the menu. */
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry{--pocket-note-height:0px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry:has(.pocket-place-note){--pocket-note-height:calc(11px * 1.45 + 3px)}
+ html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry:has(.pocket-entry-meta>.entry-actions)>:is(.visit-check,.pocket-timeline-point){transform:translateY(calc((var(--pocket-note-height) - 30px)/2))}
+ @media(max-width:350px){html[data-journey-beta][data-pocket-beta] #app .beta-trip-main .pocket-itinerary .entry:has(.pocket-place-note){--pocket-note-height:calc(10px * 1.45 + 3px)}}
+}

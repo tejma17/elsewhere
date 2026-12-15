@@ -1,0 +1,267 @@
+{
+  "hosting": {
+    "public": "public",
+    "site": "elsewhere",
+    "cleanUrls": true,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "config.example.js"
+    ],
+    "redirects": [
+      {
+        "source": "/ai/connections",
+        "destination": "/connections",
+        "type": 301
+      },
+      {
+        "source": "/legal/privacy.html",
+        "destination": "/legal/privacy",
+        "type": 301
+      },
+      {
+        "source": "/legal/terms.html",
+        "destination": "/legal/terms",
+        "type": 301
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/beta",
+        "destination": "/beta.html"
+      },
+      {
+        "source": "/beta/**",
+        "destination": "/beta.html"
+      },
+      {
+        "source": "/s/**",
+        "destination": "/itinerary.html"
+      },
+      {
+        "source": "/itinerary",
+        "destination": "/itinerary.html"
+      },
+      {
+        "source": "/legal/privacy",
+        "destination": "/legal/privacy.html"
+      },
+      {
+        "source": "/legal/terms",
+        "destination": "/legal/terms.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/connections{,.html}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(self)"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://googleusercontent.com https://tile.openstreetmap.org https://maps.geoapify.com https://upload.wikimedia.org https://thumb.wikimedia.org;connect-src 'self' https://tile.openstreetmap.org https://*.supabase.co wss://*.supabase.co https://api.geoapify.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://cdn.jsdelivr.net https://esm.sh https://maps.geoapify.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://previous-runs-api.open-meteo.com https://mesonet.agron.iastate.edu; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+          }
+        ]
+      },
+      {
+        "source": "/config.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
+      },
+      {
+        "source": "/sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/ai/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/s/**",
+        "headers": [
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/itinerary",
+        "headers": [
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/itinerary.html",
+        "headers": [
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/ai/read-document{,.html}",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors *; form-action 'self'"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/vendor/tesseract/worker.min.js",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; object-src 'none'"
+          }
+        ]
+      },
+      {
+        "source": "/usage{,.html}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          }
+        ]
+      },
+      {
+        "source": "/beta{,.html}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "private, no-store, max-age=0"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'sha256-dmPku9G79IOPvSFwOtumogTe8t8Fm+6fIbAgePZ7GqQ=' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://googleusercontent.com https://tile.openstreetmap.org https://maps.geoapify.com https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://tile.openstreetmap.org https://*.supabase.co wss://*.supabase.co https://api.geoapify.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://cdn.jsdelivr.net https://esm.sh https://maps.geoapify.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://previous-runs-api.open-meteo.com https://mesonet.agron.iastate.edu; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          }
+        ]
+      },
+      {
+        "source": "/beta/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "private, no-store, max-age=0"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'sha256-dmPku9G79IOPvSFwOtumogTe8t8Fm+6fIbAgePZ7GqQ=' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://googleusercontent.com https://tile.openstreetmap.org https://maps.geoapify.com https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://tile.openstreetmap.org https://*.supabase.co wss://*.supabase.co https://api.geoapify.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://cdn.jsdelivr.net https://esm.sh https://maps.geoapify.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://previous-runs-api.open-meteo.com https://mesonet.agron.iastate.edu; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          }
+        ]
+      }
+    ]
+  }
+}

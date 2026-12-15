@@ -1,0 +1,85 @@
+/* Each day has its own rail. Ideas stay independent until assigned a day. */
+.trip-page .day-route { --route-x: 53px; position: relative; isolation: isolate; padding-block: 4px; }
+.trip-page .day-route::before { content: ""; position: absolute; z-index: -1; top: 32px; bottom: 22px; left: var(--route-x); border-left: 2px dotted color-mix(in srgb, var(--teal) 42%, var(--line)); }
+.trip-page .day-route > .entry { border-top: 0; position: relative; background: transparent; }
+.trip-page .day-route > .entry.selected { background: color-mix(in srgb, var(--teal) 7%, transparent); }
+.trip-page .day-route > .entry .visit-check { position: relative; background: var(--white); border-radius: 50%; }
+.trip-page .day-route > .entry.visited .visit-check { background: var(--teal); }
+.trip-page .day-route > .entry .visit-check:hover { box-shadow: 0 0 0 4px var(--teal-light); }
+.trip-page .day-route > .transport-connector { position: relative; margin: 2px 18px 8px 74px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); }
+.trip-page .day-route > .transport-connector::before { content: ""; position: absolute; top: 24px; left: -23px; width: 22px; border-top: 2px dotted color-mix(in srgb, var(--teal) 42%, var(--line)); }
+.trip-page .day[data-day="unscheduled"] .day-route::before, .trip-page .day[data-day="unscheduled"] .day-route > .transport-connector::before { content: none; }
+.transport-details { min-width: 0; }
+.transport-details > summary { position: relative; list-style: none; cursor: pointer; padding-right: 28px; min-height: 35px; }
+.transport-details > summary::-webkit-details-marker { display: none; }
+.transport-details > summary::marker { content: ""; }
+.transport-details > summary .transport-heading strong { font-size: 12px; line-height: 1.5; }
+.transport-details:not([open]) .transport-route { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.transport-summary-meta { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.transport-summary-meta:empty { display: none; }
+.transport-summary-meta > span { display: inline-flex; gap: 4px; align-items: center; }
+.transport-summary-meta .icon { width: 13px; height: 13px; }
+.transport-chevron { position: absolute; right: 0; top: 1px; display: grid; place-items: center; min-width: 24px; height: 28px; color: var(--muted); }
+.transport-chevron .icon { width: 15px; height: 15px; transition: transform .18s ease; }
+.transport-details[open] .transport-chevron .icon { transform: rotate(180deg); }
+.transport-expanded { padding-top: 12px; margin-top: 10px; border-top: 1px dashed var(--line); }
+.transport-expanded .transport-times { gap: 6px 18px; }
+.transport-expanded .transport-note { line-height: 1.65; }
+.transport-main > .transport-tickets { margin-top: 6px; }
+.day-tickets { display: grid; gap: 6px; padding: 0 20px 12px 85px; }
+.day:not(.collapsed) > .day-details > .day-tickets { display: none; }
+.day-ticket { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+.day-ticket-label { flex: 1 1 150px; min-width: 0; color: var(--ink); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.day-ticket-files { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+:is(.day-ticket-files, .transport-tickets) .linked-document { min-height: 28px; padding: 3px 5px; border-color: transparent; background: none; font-size: 11px; }
+:is(.day-ticket-files, .transport-tickets) .linked-document:hover { background: var(--surface-2); }
+.profile-dropdown > a[role="menuitem"] { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 16px; font-size: 13px; color: var(--ink); text-decoration: none; }
+.profile-dropdown > a[role="menuitem"]:hover, .profile-dropdown > a[role="menuitem"]:focus-visible { background: var(--surface-2); }
+.profile-dropdown > a[role="menuitem"] .icon { width: 16px; height: 16px; }
+.ai-connection-shortcut { display: flex; align-items: center; gap: 9px; font-size: 13px; padding: 12px 14px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--violet-light); color: var(--violet); text-decoration: none; }
+.ai-connection-shortcut:hover { border-color: var(--violet); }
+.ai-connection-shortcut .icon { flex-shrink: 0; width: 17px; height: 17px; }
+@media (max-width: 600px) {
+  .day-tickets { padding: 0 13px 10px 65px; }
+  :is(.day-ticket-files, .transport-tickets) .linked-document { min-height: 34px; }
+  .trip-page .day-route { --route-x: 29px; }
+  .trip-page .day-route > .transport-connector { margin: 2px 14px 8px 52px; padding: 10px; gap: 7px; }
+  .trip-page .transport-compact > .transport-glyph { width: 21px; }
+  .trip-page .transport-compact > .transport-glyph .icon { width: 16px; }
+  .trip-page .transport-compact > .icon-btn { min-width: 35px; width: 35px; min-height: 38px; }
+  .transport-details > summary { padding-right: 22px; }
+  .transport-details .transport-route { font-size: 12px; line-height: 1.6; }
+  .transport-expanded .transport-times { font-size: 12px; }
+  .ai-connection-shortcut { align-items: flex-start; line-height: 1.6; }
+}
+@media (prefers-reduced-motion: reduce) { .transport-chevron .icon { transition: none; } }
+
+/* A visible grip and a full-size landing space while stops move. */
+.trip-page .entry-drag-handle {
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  opacity: 1;
+  padding: 5px 2px;
+  margin: -3px -2px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+.trip-page .entry-drag-handle .icon { width: 14px; height: 20px; stroke-width: 2.6; }
+.trip-page .entry:hover .entry-drag-handle { color: var(--teal); background: var(--teal-light); }
+.trip-page .entry.drag-source-hidden { position: absolute; opacity: 0; pointer-events: none; }
+.itinerary-drop-slot { position: relative; height: var(--drop-height); pointer-events: none; }
+.itinerary-drop-slot::after {
+  content: "Drop here";
+  position: absolute;
+  inset: 8px 14px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--teal);
+  border-radius: 9px;
+  background: var(--teal-light);
+  color: var(--teal);
+  font-size: 12px;
+}
+.day-body > div:has(> .day-route > .itinerary-drop-slot) > .day-note { display: none; }
+.itinerary-dragging, .itinerary-dragging .entry { cursor: grabbing; }

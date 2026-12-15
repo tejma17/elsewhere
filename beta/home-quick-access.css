@@ -1,0 +1,120 @@
+/* Home is a compact trip summary; the trip screen owns the display title. */
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-trip-banner h2{
+ font-size:24px;line-height:32px;letter-spacing:0;margin:0 0 8px;text-wrap:balance;
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-home:has(.beta-home-ongoing)>.beta-home-welcome,
+html[data-journey-beta][data-pocket-beta] #app .beta-home:has(.home-current-agenda)>.beta-home-welcome{
+ display:none!important;
+}
+/* The active trip summary stays compact above today's plan. */
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .beta-home-trip-banner{
+ display:block;position:relative;isolation:isolate;height:auto!important;min-height:0!important;padding:0!important;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--p-cover-base,var(--p-secondary)) 14%,var(--p-surface)),var(--p-page))!important;
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .holiday-scene{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;opacity:0!important;pointer-events:none;
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .trip-intro-copy{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:16px 24px!important;margin:0!important;width:100%!important;max-width:none!important;box-sizing:border-box;min-height:0!important;position:relative;z-index:1;
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .trip-intro-copy h2{grid-column:1;grid-row:1;margin:0;overflow-wrap:anywhere;text-wrap:pretty}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing :is(.holiday-region,.pocket-card-date,.trip-overline,.trip-subtitle,.banner-credit,.trip-cover-credit,.beta-home-trip-status){display:none!important}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .beta-trip-finance-row{display:contents!important}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .beta-trip-spending{grid-column:2;grid-row:1/3;display:flex!important;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;align-self:center;padding:0;margin:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .home-spending-label{display:block;margin:0;color:var(--p-muted);font:400 12px/16px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .beta-spending-link{padding:0;min-height:0}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .beta-spending-link strong{font-size:24px;line-height:32px;font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-home-trip-banner [data-home-sharepenny-total]{
+ display:inline-block;min-inline-size:5.8em;min-block-size:1em;min-block-size:1lh;vertical-align:top;
+}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .home-active-clock{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;color:var(--p-muted);font:400 14px/20px var(--sans)}
+html[data-journey-beta][data-pocket-beta] #app .beta-home .home-active-clock time{white-space:nowrap}
+html[data-journey-beta][data-pocket-beta] #app .beta-home:has(.home-active-clock) .home-agenda-heading p{display:none}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-trip-banner h2{font-size:20px;line-height:28px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .trip-intro-copy{padding:16px!important;gap:8px 12px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-home .beta-home-ongoing .beta-spending-link strong{font-size:20px;line-height:28px}
+}
+
+/* The Home photograph frames the featured trip and fades into the plan. */
+html[data-journey-beta][data-pocket-beta][data-beta-home]:has(.beta-home .ongoing-trip-card){
+ --p-home-summary-space:16px;
+ --p-home-summary-photo:var(--p-home-photo);
+ --p-home-photo-edge:#183a50;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home]:has(.beta-home .ongoing-trip-card) body:before{
+ content:"";display:block;position:absolute;inset:0 0 auto;
+ height:calc(330px + var(--p-home-summary-space) + env(safe-area-inset-top,0px));
+ background:linear-gradient(180deg,var(--p-home-photo-edge),#183a5059 32%,transparent 58%),var(--p-home-summary-photo) center 38%/cover no-repeat;
+ mask-image:linear-gradient(#000 50%,transparent);
+ -webkit-mask-image:linear-gradient(#000 50%,transparent);
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home:has(.ongoing-trip-card)>.beta-home-welcome,
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app:has(.beta-home .ongoing-trip-card) :is(.home-atmosphere,.pocket-ai-fab,.pocket-next-heading){
+ display:none!important;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .ongoing-trip-section{
+ max-width:900px;margin:var(--p-home-summary-space) auto 0;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home]:not([data-theme=dark]) #app .beta-home .ongoing-trip-card .beta-home-trip-banner{
+ min-height:0!important;height:auto!important;padding:0!important;background:transparent!important;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .beta-home-upcoming .beta-home-trip-banner{
+ display:flex;flex-direction:column;align-items:stretch;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home-trip-banner :is(.holiday-scene,.banner-credit,.trip-cover-credit){
+ position:absolute;opacity:0;visibility:hidden;pointer-events:none;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .beta-home-upcoming .trip-intro-copy{
+ width:100%;max-width:none;min-height:0;margin:0;padding:8px 24px 16px;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .beta-home-upcoming .beta-home-trip-status{
+ position:static;order:-1;width:auto;margin:0;padding:14px 24px 0;background:transparent;color:var(--p-accent);text-shadow:none;
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .ongoing-trip-section>.ongoing-agenda{
+ margin:16px 0 0;padding:16px 24px;border:1px solid var(--p-line);border-radius:16px;background:var(--p-surface);
+}
+html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area:has(.beta-home .ongoing-trip-card){
+ --p-browser-chrome:var(--p-home-photo-edge);
+ background:transparent;
+}
+@media(min-width:761px){
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area:has(.beta-home .ongoing-trip-card)>.beta-page-header{
+  height:calc(80px + env(safe-area-inset-top,0px));padding-top:calc(8px + env(safe-area-inset-top,0px));
+  padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px));
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home:has(.ongoing-trip-card){
+  padding-inline:max(32px,env(safe-area-inset-left,0px)) max(32px,env(safe-area-inset-right,0px));
+ }
+}
+@media(max-width:760px){
+ html[data-journey-beta][data-pocket-beta][data-beta-home]:has(.beta-home .ongoing-trip-card){
+  --p-home-summary-space:12px;
+  --p-home-summary-photo:url('/beta-assets/home-islands-mobile.webp');
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home:has(.ongoing-trip-card){
+  padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area:has(.beta-home .ongoing-trip-card)>.pocket-native-top{
+  position:absolute;box-sizing:border-box;background:transparent;color:var(--p-home-photo-ink);backdrop-filter:none;
+  padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px));
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area:has(.beta-home .ongoing-trip-card)>.pocket-native-top:before{
+  content:none;
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app>.canvas-area:has(.beta-home .ongoing-trip-card)>.pocket-native-top .pocket-native-brand{
+  color:inherit;
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home]:has(.beta-home .ongoing-trip-card) body:before{
+  height:calc(250px + var(--p-home-summary-space) + env(safe-area-inset-top,0px));
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .beta-home-upcoming .trip-intro-copy{
+  padding:8px 16px 16px;
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .beta-home-upcoming .beta-home-trip-status{
+  padding-inline:16px;
+ }
+ html[data-journey-beta][data-pocket-beta][data-beta-home] #app .beta-home .ongoing-trip-section>.ongoing-agenda{
+  padding:16px;
+ }
+}

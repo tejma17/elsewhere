@@ -1,0 +1,15 @@
+{
+  "name": "elsewhere-travel",
+  "version": "1.10.1",
+  "displayName": "elsewhere \u2014 Travel planner",
+  "publisher": {
+    "name": "Tejas Milind Mane",
+    "email": "tejasmane1710@gmail.com",
+    "url": "https://elsewhere.web.app"
+  },
+  "siteUrl": "https://elsewhere.web.app",
+  "mcpUrl": "https://edlafwbjecwmmskyycgh.supabase.co/functions/v1/mcp",
+  "issuerUrl": "https://edlafwbjecwmmskyycgh.supabase.co/auth/v1",
+  "repositoryUrl": null,
+  "demoRecordingUrl": null
+}

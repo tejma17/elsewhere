@@ -1,0 +1,36 @@
+{
+  "document_type": "console-worksheet-not-import-manifest",
+  "name": "elsewhere",
+  "description": "Plan travel, save agreed itineraries, and manage shared trip expenses and document references with your elsewhere account.",
+  "website_url": "https://elsewhere.web.app",
+  "privacy_policy_url": "https://elsewhere.web.app/legal/privacy",
+  "terms_of_service_url": "https://elsewhere.web.app/legal/terms",
+  "endpoint": "https://edlafwbjecwmmskyycgh.supabase.co/functions/v1/mcp",
+  "authorization_model": "User-delegated Authorization Code",
+  "issuer": "https://edlafwbjecwmmskyycgh.supabase.co/auth/v1",
+  "registration": "DCR when supported; otherwise register a dedicated provider client and exact console callbacks",
+  "scopes": [
+    "openid",
+    "profile"
+  ],
+  "capabilities": [
+    "Personalise a plan through adaptive trip questions",
+    "Save an agreed travel itinerary",
+    "Organize stays and meaningful transport",
+    "Maintain priority checklists and optional reminders",
+    "Record shared expenses and calculate balances"
+  ],
+  "example_prompts": [
+    "@elsewhere help me plan a trip. Ask about my dates, group and preferences first.",
+    "@elsewhere save the itinerary we agreed on to my trip.",
+    "Show simplified trip balances using elsewhere."
+  ],
+  "location_context_required": false,
+  "ai_workflow_tool": "plan_trip",
+  "requires_confirmation": [
+    "update_trip",
+    "review_join_request",
+    "prepare_removal"
+  ],
+  "notes": "Also review all write tools' confirmation policies in the console. A suggested simplified transfer is not a paid settlement. File uploads/previews remain on the website."
+}

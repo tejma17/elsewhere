@@ -1,0 +1,126 @@
+/* Shared screen typography and account layout. One scale owns these pages;
+   destination artwork, itinerary rows and print output keep their own roles. */
+@media screen{
+ html[data-journey-beta][data-pocket-beta]{
+  --p-ui-page-title:38px;--p-ui-section-title:16px;--p-ui-body:14px;
+  --p-ui-meta:12px;--p-ui-control:13px;--p-ui-gutter:28px;
+  --p-ui-page-top:32px;--p-ui-section-gap:24px;--p-ui-card-pad:20px;
+  --p-ui-card-radius:20px;--p-ui-control-radius:12px;--p-ui-account-width:900px;
+ }
+ html[data-journey-beta][data-pocket-beta] :is(#app,#modal){font-family:var(--sans)}
+ html[data-journey-beta][data-pocket-beta] :is(#app,#modal) :is(button,input,select,textarea,label,summary){font-family:var(--sans)}
+ /* Page headings are display type; section titles and controls are UI type. */
+ html[data-journey-beta][data-pocket-beta] #app #main:is(.beta-trips,.beta-documents,.uploads-page)>.content-toolbar h2,
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-you,.beta-connections,.activity-page,.how-page) h1,
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .modal-header #modal-title{
+  font:400 var(--p-ui-page-title)/1.2 var(--p-heading);letter-spacing:-.7px;color:var(--p-ink);
+ }
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-you,.beta-connections,.activity-page,.how-page),
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen{
+  font:400 var(--p-ui-body)/1.6 var(--sans);color:var(--p-ink);
+ }
+ html[data-journey-beta][data-pocket-beta] #app .canvas-area>main:is(.beta-you,.beta-connections,.activity-page,.how-page){
+  position:relative;width:100%;max-width:var(--p-ui-account-width);min-width:0;
+  margin:0 auto;padding:var(--p-ui-page-top) var(--p-ui-gutter) 32px;
+ }
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page) :is(h2,h3,h4),
+ html[data-journey-beta][data-pocket-beta] #app .pocket-people-settings .panel h2,
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen h3{
+  font:600 var(--p-ui-section-title)/1.4 var(--sans);letter-spacing:-.2px;
+  color:var(--p-ink);margin:0 0 8px;
+ }
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page) p,
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen p{
+  font:400 var(--p-ui-body)/1.6 var(--sans);color:var(--p-muted);
+ }
+ /* The same Back target and title row on every account destination. */
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page)>.pocket-account-back{
+  position:absolute;left:var(--p-ui-gutter);top:var(--p-ui-page-top);
+  display:grid;place-items:center;width:44px;height:44px;min-height:44px;
+  padding:10px;margin:0;border:0;border-radius:var(--p-ui-control-radius);
+  background:var(--p-secondary);color:var(--p-accent);font-size:0;
+ }
+ html[data-journey-beta][data-pocket-beta] #app .pocket-account-back>span{display:none}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-account-back>svg{width:20px;height:20px}
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page) h1{
+  display:flex;align-items:center;min-height:44px;margin:0 0 8px 56px;
+ }
+ html[data-journey-beta][data-pocket-beta] #app .activity-page>.content-toolbar,
+ html[data-journey-beta][data-pocket-beta] #app .how-header{margin:0 0 var(--p-ui-section-gap);padding:0}
+ html[data-journey-beta][data-pocket-beta] #app .beta-connections .ai-account-id,
+ html[data-journey-beta][data-pocket-beta] #app .activity-page>.content-toolbar p,
+ html[data-journey-beta][data-pocket-beta] #app .how-header p{margin:8px 0 var(--p-ui-section-gap);font-size:var(--p-ui-body)}
+ html[data-journey-beta][data-pocket-beta] #app :is(.activity-page>.content-toolbar,.how-header) p{margin-bottom:0}
+ /* Shared card treatment, rather than different panels on each settings page. */
+ html[data-journey-beta][data-pocket-beta] #app .beta-connections :is(.sp-connection,.ai-connect,.ai-connected),
+ html[data-journey-beta][data-pocket-beta] #app :is(.activity-push,.activity-email,.activity-list,.how-chapter),
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen :is(.profile-photo-editor,.profile-account-info,.profile-drive){
+  border:0;border-radius:var(--p-ui-card-radius);background:var(--p-surface);box-shadow:none;
+ }
+ html[data-journey-beta][data-pocket-beta] #app .beta-connections :is(.sp-connection,.ai-connect,.ai-connected),
+ html[data-journey-beta][data-pocket-beta] #app :is(.activity-push,.how-chapter){padding:var(--p-ui-card-pad);margin:0 0 var(--p-ui-section-gap)}
+ html[data-journey-beta][data-pocket-beta] #app .activity-email{margin:0 0 var(--p-ui-section-gap)}
+ html[data-journey-beta][data-pocket-beta] #app .activity-email>summary{padding:16px var(--p-ui-card-pad);font:500 var(--p-ui-body)/1.5 var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #app .activity-email-body{padding:0 var(--p-ui-card-pad) var(--p-ui-card-pad)}
+ html[data-journey-beta][data-pocket-beta] #app .activity-item a{padding:18px var(--p-ui-card-pad);gap:12px}
+ html[data-journey-beta][data-pocket-beta] #app .activity-copy strong{font:600 var(--p-ui-body)/1.5 var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #app .activity-copy>span:not(.activity-meta){font-size:var(--p-ui-body);line-height:1.6}
+ html[data-journey-beta][data-pocket-beta] #app :is(.activity-meta,.activity-retention,.activity-copy small,.connection-details,.field-hint){font:400 var(--p-ui-meta)/1.6 var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #app .beta-connections :is(.ai-provider-card,.ai-starter-grid>article){border:0;border-radius:var(--p-ui-control-radius);background:var(--p-secondary);padding:16px;gap:8px 10px}
+ html[data-journey-beta][data-pocket-beta] #app .beta-connections :is(.ai-provider-card h3,.ai-starter-grid h4){font:600 14px/1.5 var(--sans);margin:0}
+ html[data-journey-beta][data-pocket-beta] #app .beta-connections :is(.ai-provider-card>p,.ai-starter-grid p,.ai-provider-card>details){font:400 var(--p-ui-meta)/1.6 var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #app .how-chapter{margin:0;gap:16px}
+ html[data-journey-beta][data-pocket-beta] #app .how-chapter-copy>p{margin:8px 0 16px}
+ html[data-journey-beta][data-pocket-beta] #app .how-topics{margin-bottom:var(--p-ui-section-gap)}
+ /* Settings index follows the same text sizes and section rhythm. */
+ html[data-journey-beta][data-pocket-beta] #app .pocket-you-profile{gap:16px;padding:0 0 var(--p-ui-section-gap)}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-you-profile h1{margin:0 0 6px}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-you-profile p{font:400 var(--p-ui-meta)/1.6 var(--sans);margin:0;color:var(--p-muted)}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-you-links{padding:0 var(--p-ui-card-pad);margin:0 0 var(--p-ui-section-gap);border-radius:var(--p-ui-card-radius);background:var(--p-surface)}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-you-row{min-height:64px;gap:12px;font:500 var(--p-ui-body)/1.5 var(--sans)}
+ /* Every settings control uses the same sizing, weight and surface roles. */
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page) :is(.btn,.text-button),
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;max-width:100%;padding:10px 14px;margin:0;
+  border:1px solid transparent;border-radius:var(--p-ui-control-radius);
+  background:var(--p-accent);color:var(--p-on-accent);box-shadow:none;
+  font:500 var(--p-ui-control)/1.5 var(--sans);text-decoration:none;white-space:normal;
+ }
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page) .btn.secondary,
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .btn.secondary{background:var(--p-secondary);color:var(--p-ink)}
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page) :is(.btn.ghost,.text-button),
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .btn.ghost{background:transparent;color:var(--p-accent)}
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page) .btn.danger,
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .btn.danger{background:var(--p-danger);color:var(--p-on-accent)}
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page) .btn>.icon,
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .btn>.icon{width:18px;height:18px;flex:none}
+ /* Profile stays a page, with the exact same header and gutters as its siblings. */
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen>.modal-header{
+  width:100%;max-width:var(--p-ui-account-width);gap:12px;
+  padding:var(--p-ui-page-top) var(--p-ui-gutter) 24px;margin:0 auto;
+ }
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .modal-header #modal-title{margin:0;min-height:44px;display:flex;align-items:center}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .pocket-profile-back{width:44px;height:44px;flex-basis:44px;border-radius:var(--p-ui-control-radius)}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen>.modal-body{width:100%;max-width:var(--p-ui-account-width);padding:0 var(--p-ui-gutter) 32px}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen :is(.profile-photo-editor,.profile-account-info,.profile-drive){padding:var(--p-ui-card-pad);margin:0 0 var(--p-ui-section-gap)}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .profile-photo-editor{gap:16px;flex-wrap:wrap}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .profile-photo-editor .avatar{width:72px;height:72px}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .profile-account-info{gap:20px}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .profile-account-info dt{font:500 var(--p-ui-meta)/1.5 var(--sans);margin:0 0 5px}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .profile-account-info dd{font:500 var(--p-ui-body)/1.6 var(--sans)}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen :is(.settings-help,.profile-drive>a){font:400 var(--p-ui-meta)/1.6 var(--sans);color:var(--p-muted)}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .profile-drive>.settings-help{margin:8px 0 16px}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .modal-actions{margin:0;padding:0;border:0;gap:12px}
+}
+@media screen and (max-width:760px){
+ html[data-journey-beta][data-pocket-beta]{--p-ui-page-title:30px;--p-ui-section-title:16px;--p-ui-body:13px;--p-ui-gutter:16px;--p-ui-page-top:24px;--p-ui-card-pad:16px}
+ html[data-journey-beta][data-pocket-beta] #app .canvas-area>main:is(.beta-you,.beta-connections,.activity-page,.how-page){padding-top:calc(var(--p-ui-page-top) + env(safe-area-inset-top,0px));max-width:none}
+ html[data-journey-beta][data-pocket-beta] #app :is(.beta-connections,.activity-page,.how-page)>.pocket-account-back{top:calc(var(--p-ui-page-top) + env(safe-area-inset-top,0px))}
+ html[data-journey-beta][data-pocket-beta] #app .pocket-you-row{min-height:60px;font-size:14px}
+ html[data-journey-beta][data-pocket-beta] #app .how-header{align-items:flex-start;flex-wrap:wrap;gap:16px}
+ html[data-journey-beta][data-pocket-beta] #app .how-header>div{width:100%}
+ html[data-journey-beta][data-pocket-beta] #app .how-chapters{grid-template-columns:minmax(0,1fr);gap:var(--p-ui-section-gap)}
+ html[data-journey-beta][data-pocket-beta] #app .activity-push>.btn{margin-left:0}
+ html[data-journey-beta][data-pocket-beta] #modal.pocket-account-screen .profile-photo-editor .avatar{width:60px;height:60px}
+}

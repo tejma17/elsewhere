@@ -1,0 +1,19 @@
+/* Boot selectors intentionally work before data-journey-beta is set. */
+#app>.initial-loading{box-sizing:border-box;position:fixed;inset:0;display:grid;place-content:center;place-items:center;width:100%;max-width:none;height:100vh;height:100dvh;min-height:0;margin:0;padding:28px;text-align:center;isolation:isolate;background:var(--boot-paper,#f3f5ee);color:var(--boot-ink,#203c37)}
+#app>.initial-loading .initial-loading-content{display:grid;justify-items:center;align-content:center;gap:18px}
+#app>.initial-loading .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:auto;margin:0;text-align:center}
+.beta-journey-loader{display:grid;place-content:center;place-items:center;min-width:0;width:100%;min-height:clamp(230px,42dvh,390px);padding:28px;text-align:center;color:var(--ink,#203c37);background:transparent;box-sizing:border-box}
+.beta-journey-loader--screen{position:fixed;inset:0;z-index:60;width:100%;max-width:none;height:100vh;height:100dvh;min-height:0;margin:0;background:var(--boot-paper,#f5f4ef);color:var(--boot-ink,#233b3a)}
+.beta-journey-loader--screen::before{content:"";position:absolute;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#173d43;pointer-events:none}
+.beta-loader-brand{display:grid;justify-items:center;align-content:center;gap:15px;max-width:100%}
+.beta-loader-logo{display:block;flex:none;width:68px;height:68px;overflow:visible}
+.beta-loader-wordmark{font:600 28px/1.25 var(--sans,"Sora","Avenir Next",system-ui,sans-serif);letter-spacing:-1.2px;color:inherit;text-transform:none}
+.beta-loader-track{opacity:.22}
+.beta-loader-route{stroke-dasharray:1;stroke-dashoffset:0;animation:beta-logo-route 1.9s cubic-bezier(.4,0,.2,1) infinite}
+.beta-loader-destination{transform-origin:35px 25px;animation:beta-logo-arrival 1.9s ease-in-out infinite}
+.beta-loader-status{position:absolute!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;border:0!important}
+html[data-theme=dark] .beta-journey-loader--screen{background:var(--boot-paper,#172a2e);color:var(--boot-ink,#eef5ef)}
+@keyframes beta-logo-route{0%,8%{stroke-dashoffset:1}66%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.35}}
+@keyframes beta-logo-arrival{0%,55%,100%{transform:scale(1)}75%{transform:scale(1.16)}}
+@media(max-width:600px){.beta-journey-loader{min-height:260px;padding:24px}.beta-journey-loader--screen{min-height:0}.beta-loader-logo{width:64px;height:64px}.beta-loader-wordmark{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.beta-loader-route,.beta-loader-destination{animation:none;stroke-dashoffset:0}}

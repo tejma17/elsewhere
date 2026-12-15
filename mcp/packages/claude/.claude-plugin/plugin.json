@@ -1,0 +1,13 @@
+{
+  "name": "elsewhere-travel",
+  "displayName": "elsewhere — Travel planner",
+  "version": "1.10.0",
+  "description": "Research a practical trip, review the itinerary, and save it to elsewhere. Organize days, stays, transport, priority checklists, shared expenses and document references.",
+  "author": {
+    "name": "Tejas Milind Mane",
+    "email": "tejasmane1710@gmail.com",
+    "url": "https://elsewhere.web.app"
+  },
+  "homepage": "https://elsewhere.web.app",
+  "license": "LicenseRef-Elsewhere"
+}

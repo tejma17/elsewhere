@@ -1,0 +1,296 @@
+/* Documents and My Trips share the notebook page shell and filter controls. */
+.trips-page .trip-grid {
+  margin-top: 22px;
+}
+.trips-page .trip-card {
+  background: var(--white);
+  border-color: var(--line);
+}
+.trips-page .trip-card h3 {
+  font-size: 23px;
+}
+.trips-page .content-toolbar .tool-actions {
+  flex-wrap: wrap;
+}
+.trips-page .trip-filters {
+  flex-wrap: wrap;
+}
+.library-empty-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.home-focus {
+  padding-top: 24px;
+}
+.home-focus .ongoing-trip-section {
+  max-width: 1120px;
+  padding-top: 12px;
+}
+.home-featured-trip .ongoing-trip-heading h2 {
+  font-size: clamp(26px, 3.3vw, 38px);
+}
+.home-featured-trip .home-trip-destination {
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+.home-featured-trip .ongoing-trip-heading .home-trip-clock {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin-top: 12px;
+  color: #b4ffde;
+  font-size: clamp(16px, 1.7vw, 19px);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.home-trip-clock .home-trip-day {
+  font-weight: 750;
+}
+.home-trip-clock .ongoing-timezone {
+  margin: 0;
+  font-weight: 400;
+}
+:root[data-theme="light"] .home-featured-trip .home-trip-clock {
+  color: #17634d;
+}
+.home-trip-progress {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  padding: 17px 28px 0;
+  font-size: 12px;
+  color: inherit;
+  opacity: 0.85;
+}
+.home-trip-progress > span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+.home-trip-progress .icon {
+  width: 15px;
+  height: 15px;
+}
+.home-trip-more {
+  margin: 7px 28px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.home-trip-more summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 16px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+}
+.home-trip-more summary::-webkit-details-marker {
+  display: none;
+}
+.home-trip-more summary .icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s;
+}
+.home-trip-more[open] summary .icon {
+  transform: rotate(180deg);
+}
+.home-trip-more > div {
+  padding: 0 0 10px;
+}
+.home-day-detail {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.home-day-detail > .icon {
+  flex: 0 0 16px;
+  width: 16px;
+  margin-top: 3px;
+}
+.home-day-detail small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.home-day-note {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0 0 15px;
+  padding-left: 12px;
+  border-left: 2px solid currentColor;
+}
+.home-library-link {
+  padding-block: 22px 32px;
+  text-align: center;
+}
+.home-library-link .home-trips-button {
+  min-height: 44px;
+  padding: 11px 19px;
+  border: 1px solid #b4ffde99;
+  background: #102c37ed;
+  color: #e5fff2;
+  font-size: 13px;
+  box-shadow: 0 5px 18px #00182226;
+  text-decoration: none;
+}
+.home-library-link .home-trips-button:hover {
+  background: #1b443e;
+  border-color: #b4ffde;
+  text-decoration: none;
+}
+:root[data-theme="light"] .home-library-link .home-trips-button {
+  background: #f1faf2;
+  border-color: #c8e1cf;
+  color: #215940;
+}
+:root[data-theme="light"] .home-library-link .home-trips-button:hover {
+  background: #dfeee2;
+}
+.privacy-note > .icon {
+  flex-shrink: 0;
+}
+.privacy-note > span {
+  min-width: 0;
+}
+.home-offline-note {
+  color: #e6f2f4;
+  font-size: 13px;
+  padding-bottom: 20px;
+}
+.itinerary-import-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 24px;
+  padding: 13px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal) 4%, var(--white));
+}
+.trip-page .itinerary-import-hint {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 0;
+}
+.trip-page .with-journal:has(.itinerary-import-hint) .journal-day-list,
+.trip-page .with-journal:has(.itinerary-import-hint) > .trip-journal-sidebar {
+  grid-row: 4;
+}
+.import-hint-symbol {
+  color: var(--teal);
+}
+.import-hint-symbol .icon {
+  width: 19px;
+  height: 19px;
+}
+.itinerary-import-hint p {
+  flex: 1;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.itinerary-import-hint p strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.itinerary-import-hint > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.itinerary-import-hint .btn {
+  font-size: 12px;
+  min-height: 34px;
+  padding: 6px 10px;
+}
+@media (max-width: 1000px) {
+  .trip-page .with-journal.with-map:has(.itinerary-import-hint) > .trip-journal-sidebar {
+    grid-row: 5;
+  }
+}
+@media (max-width: 600px) {
+  /* Keep the logo/account row and both library links available without scrolling. */
+  #app > .topbar {
+    height: auto;
+    min-height: var(--navigation-height);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding-block: 12px 8px;
+  }
+  #app > .topbar > .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #app > .topbar > .row {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #app > .topbar > nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    gap: 22px;
+    min-width: 0;
+  }
+  #app > .topbar > nav .nav-link {
+    font-size: 13px;
+    padding: 7px 0;
+    min-height: 32px;
+  }
+  #app > .topbar .nav-link.active::after {
+    bottom: 0;
+  }
+  .home-focus {
+    padding-top: 12px;
+  }
+  .home-focus .ongoing-trip-section {
+    padding-top: 12px;
+  }
+  .home-trip-progress {
+    padding: 15px 20px 0;
+    gap: 10px 16px;
+  }
+  .home-trip-more {
+    margin-inline: 20px;
+  }
+  .trips-page .content-toolbar {
+    gap: 16px;
+  }
+  .trips-page .content-toolbar .tool-actions {
+    gap: 8px;
+  }
+  .trips-page .content-toolbar .btn {
+    min-height: 40px;
+  }
+  .itinerary-import-hint {
+    flex-wrap: wrap;
+    padding: 13px;
+    gap: 9px;
+    margin-bottom: 18px;
+  }
+  .itinerary-import-hint p {
+    min-width: 180px;
+  }
+  .itinerary-import-hint > div {
+    padding-left: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-trip-more summary .icon {
+    transition: none;
+  }
+}

@@ -1,0 +1,92 @@
+/* AI discovery is shared by Home and every trip section. */
+.home-copy .ai-promo--home { margin-top:28px; max-width:490px; }
+.ai-promo {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid color-mix(in srgb, var(--violet) 38%, var(--line));
+  border-radius: 16px;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--violet-light) 75%, var(--white)), var(--white) 80%);
+  color: var(--ink);
+}
+.ai-promo-symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--violet) 35%, transparent);
+  border-radius: 14px;
+  color: var(--violet);
+  background: color-mix(in srgb, var(--violet) 10%, transparent);
+}
+.ai-promo-symbol .icon { width: 24px; height: 24px; }
+.ai-promo-copy { flex: 1; min-width: 0; }
+.ai-promo-eyebrow { display: block; color: var(--violet); font-size: 10px; font-weight: 700; letter-spacing: .12em; margin-bottom: 6px; }
+.ai-promo h2 { margin: 0; font: 600 19px/1.4 var(--sans); letter-spacing: -.45px; }
+.ai-promo p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.ai-promo-providers { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 11px 0 0; }
+.ai-promo-providers li { border: 1px solid color-mix(in srgb, var(--violet) 24%, var(--line)); border-radius: 5px; padding: 3px 7px; color: var(--violet); font-size: 10px; line-height: 1.3; }
+#app .ai-promo .ai-promo-link { flex-shrink: 0; gap: 10px; padding: 12px 16px; border: 1px solid transparent; border-radius: 10px; background: var(--violet); color: var(--paper); font-size: 12px; font-weight: 650; text-decoration: none; box-shadow: none; transition: transform .18s ease, box-shadow .18s ease; }
+.ai-promo .ai-promo-link:hover { transform: translateY(-2px); box-shadow: 0 5px 18px color-mix(in srgb, var(--violet) 20%, transparent); }
+.ai-promo .ai-promo-link:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
+.ai-promo-link .icon { width: 16px; height: 16px; }
+.ai-promo--trip { margin: -5px 0 24px; }
+.ai-promo--trip .ai-promo-providers { gap: 9px; margin-top: 7px; }
+.ai-promo--trip .ai-promo-providers li { border: 0; padding: 0; color: var(--muted); }
+.ai-promo--trip .ai-promo-providers li + li::before { content: "·"; padding-right: 9px; }
+.ai-promo--trip .ai-promo-eyebrow { display: none; }
+.home-hero > .home-intro-layout { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(30px, 7vw, 90px); }
+.home-ai-section { padding-block: 12px 4px; }
+.ai-promo--home { flex-wrap: wrap; gap: 18px 14px; padding: 28px; background: linear-gradient(135deg, #1d3547f5, #172b3fed); border-color: #b4c6ee65; color: #f5f7ff; box-shadow: 0 16px 48px #04213126; --violet: #c4d4ff; --muted: #d0deeb; --paper: #162d41; --line: #668198; }
+.ai-promo--home .ai-promo-copy { flex-basis: calc(100% - 60px); }
+.ai-promo--home h2 { font-size: 23px; line-height: 1.35; }
+.ai-promo--home p { margin-top: 9px; font-size: 14px; }
+.ai-promo--home .ai-promo-link { margin-left: 58px; }
+.home-ai-section .ai-promo--home { flex-wrap: nowrap; }
+.home-ai-section .ai-promo-copy { flex-basis: auto; }
+.home-ai-section .ai-promo-link { margin-left: 0; }
+@media (max-width: 850px) {
+  .home-hero > .home-intro-layout { grid-template-columns: 1fr; gap: 34px; }
+  .home-intro-layout .ai-promo--home { max-width: 540px; }
+  .home-ai-section .ai-promo--home { flex-wrap: wrap; }
+  .home-ai-section .ai-promo-copy { flex-basis: calc(100% - 60px); }
+  .home-ai-section .ai-promo-link { margin-left: 58px; }
+}
+@media (max-width: 600px) {
+  .ai-promo { padding: 18px; gap: 13px; border-radius: 13px; }
+  .ai-promo-symbol { flex-basis: 36px; height: 36px; border-radius: 11px; }
+  .ai-promo-symbol .icon { width: 21px; height: 21px; }
+  .ai-promo h2 { font-size: 17px; letter-spacing: -.35px; }
+  .ai-promo p { font-size: 12px; }
+  .ai-promo--trip { flex-wrap: wrap; align-items: flex-start; margin-bottom: 22px; }
+  .ai-promo--trip .ai-promo-copy { flex-basis: calc(100% - 49px); }
+  .ai-promo .ai-promo-link { margin-left: 49px; min-height: 40px; padding: 10px 13px; }
+  .ai-promo--home h2 { font-size: 21px; }
+  .ai-promo--home p { font-size: 13px; }
+  .ai-promo--home .ai-promo-copy, .home-ai-section .ai-promo-copy { flex-basis: calc(100% - 49px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-promo .ai-promo-link { transition: none; }
+  .ai-promo .ai-promo-link:hover { transform: none; }
+}
+
+/* A small, dismissible reminder above the trip sections. */
+.ai-promo.ai-promo--trip { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 28px; gap: 10px; align-items: center; margin: 0 0 14px; padding: 9px 12px; border-radius: 11px; }
+.ai-promo--trip .ai-promo-symbol { width: 30px; height: 30px; border-radius: 9px; }
+.ai-promo--trip .ai-promo-symbol .icon { width: 18px; height: 18px; }
+.ai-promo--trip h2 { font-size: 15px; line-height: 1.4; letter-spacing: -.25px; }
+.ai-promo--trip p { margin-top: 2px; font-size: 12px; line-height: 1.45; }
+#app .ai-promo--trip .ai-promo-link { min-height: 32px; margin: 0; padding: 7px 11px; border-radius: 8px; font-size: 12px; }
+.ai-promo--trip .ai-promo-close { width: 28px; height: 28px; min-height: 28px; padding: 5px; color: var(--muted); }
+.ai-promo-close .icon { width: 16px; height: 16px; }
+@media (max-width: 600px) {
+  .ai-promo.ai-promo--trip { grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 7px 9px; padding: 10px; }
+  .ai-promo--trip h2 { font-size: 14px; }
+  .ai-promo--trip p { display: none; }
+  .ai-promo--trip .ai-promo-close { grid-column: 3; grid-row: 1; }
+  #app .ai-promo--trip .ai-promo-link { grid-column: 2; grid-row: 2; justify-self: start; min-height: 30px; padding: 5px 9px; }
+}

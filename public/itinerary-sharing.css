@@ -1,0 +1,26 @@
+.itinerary-share-tools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:-12px 0 12px}
+.itinerary-share-tools .btn{color:var(--muted)}.itinerary-share-tools .btn:hover{color:var(--teal)}
+.trip-share-modal{width:min(560px,calc(100vw - 32px));max-width:560px}
+.trip-share-modal .modal-header{padding:24px 26px 20px}.trip-share-modal .modal-header h2{font-size:25px;letter-spacing:-.04em}
+.trip-share-modal .modal-header p{font-size:13px;margin-top:7px;overflow-wrap:anywhere}
+.trip-share-modal .modal-body{padding:0 26px 20px}.trip-share-modal .modal-actions{margin-top:22px;padding-top:16px}
+.share-access-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:21px}
+.share-access-tabs>button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+.share-access-tabs>button[aria-selected=true]{color:var(--ink);background:var(--teal-light);border-color:var(--teal)}
+.share-access-tabs>button>svg{height:20px;width:20px;flex:none;color:var(--teal)}
+.share-access-tabs span{font-size:13px;font-weight:600;line-height:1.4}.share-access-tabs small{display:block;font-size:10px;font-weight:400;margin-top:4px;color:var(--muted)}
+.itinerary-share-dialog .share-access-description{font-size:13px;line-height:1.65;margin:0 0 20px;color:var(--muted)}
+.share-link-label{display:block;font-size:11px;font-weight:600;margin-bottom:7px;color:var(--muted)}
+.share-url-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:0 12px}
+.share-url-row input{display:block;width:0;flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:12px;padding:14px 0;box-shadow:none;border-radius:0;outline-offset:0}
+.share-url-row>a{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--teal);white-space:nowrap;text-decoration:none}.share-url-row>a svg{width:14px;height:14px}
+.share-primary-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.share-primary-actions .btn{justify-content:center;min-height:43px;font-size:13px}
+.itinerary-share-dialog .share-private-note{display:flex;align-items:start;gap:7px;font-size:11px;line-height:1.6;color:var(--muted);margin:16px 0 0}.share-private-note svg{width:13px;height:13px;flex:none;margin-top:2px}
+.share-link-settings{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.share-link-settings>summary{font-size:11px;color:var(--muted);cursor:pointer;list-style:none}.share-link-settings>summary::after{content:'+';float:right;font-size:15px}.share-link-settings[open]>summary::after{content:'−'}.share-link-settings>summary::-webkit-details-marker{display:none}
+.share-link-settings>div{display:flex;gap:24px;margin-top:12px}.share-link-settings button{border:0;padding:0;background:none;color:var(--teal);font:inherit;font-size:12px;cursor:pointer}
+.itinerary-share-dialog .share-status{font-size:12px;line-height:1.6;margin:16px 0 0;color:var(--action,var(--teal));background:none;border:0;padding:0}.share-status[hidden]{display:none}.itinerary-share-dialog .share-status.share-error{color:var(--negative)}
+.share-trip-code{text-align:center;font-size:25px;letter-spacing:.2em;font-weight:650;border:1px dashed var(--line);border-radius:11px;padding:14px 12px;margin:0 0 20px;color:var(--teal)}
+.share-disabled{padding:16px;border:1px solid var(--line);border-radius:12px}.share-disabled p{font-size:13px;margin:0 0 12px;color:var(--muted)}
+.guest-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--muted);background:var(--surface-2);margin-right:10px}.guest-avatar svg{width:18px;height:18px}.guest-request-label{display:block;font-size:10px;color:var(--muted)}
+.share-request-notice{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--teal-light);border-radius:12px;font-size:13px;color:var(--teal);margin-bottom:16px}
+@media(max-width:650px){.itinerary-share-tools{justify-content:flex-start;margin:0 0 16px}.itinerary-share-tools .btn{flex:1;justify-content:center;font-size:12px}.share-request-notice{font-size:12px}.trip-share-modal .modal-header{padding:22px 20px 18px}.trip-share-modal .modal-body{padding:0 20px 18px}.share-access-tabs{gap:7px}.share-access-tabs>button{padding:12px 10px;gap:7px}.share-access-tabs>button>svg{width:16px;height:16px}.share-access-tabs span{font-size:12px}.share-access-tabs small{font-size:9px}.share-url-row{padding:0 10px}.share-url-row input{font-size:11px}.share-url-row>a{font-size:10px}}

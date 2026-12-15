@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elsewhere": {
+      "type": "http",
+      "url": "https://edlafwbjecwmmskyycgh.supabase.co/functions/v1/mcp"
+    }
+  }
+}

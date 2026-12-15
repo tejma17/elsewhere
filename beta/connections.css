@@ -1,0 +1,84 @@
+/* Account Connections stays in the site's default palette outside trip pages. */
+html[data-journey-beta] #app #ai-page.beta-connections{width:100%;max-width:990px;min-width:0;margin:0 auto 40px;padding:0;color:var(--ink);font:400 14px/1.6 var(--sans)}
+html[data-journey-beta] #app .beta-connections>.panel{padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+html[data-journey-beta] #app .beta-connections h1{font:400 clamp(30px,3vw,40px)/1.2 var(--trip-display,Georgia,serif);letter-spacing:-.035em;margin:0 0 12px}
+html[data-journey-beta] #app .beta-connections h2{font:550 19px/1.4 var(--sans);letter-spacing:-.025em;margin:0 0 10px}
+html[data-journey-beta] #app .beta-connections :is(p,li,label){line-height:1.65;overflow-wrap:anywhere}
+html[data-journey-beta] #app .beta-connections p{margin:7px 0 0;color:var(--muted);font-size:13px}
+html[data-journey-beta] #app .beta-connections .ai-account-id{margin:0 0 26px;font-size:13px}
+html[data-journey-beta] #app .beta-connections :is(.sp-connection,.ai-connect,.ai-connected){min-width:0;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--paper);margin:0 0 20px}
+html[data-journey-beta] #app .beta-connections .ai-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:16px}
+html[data-journey-beta] #app .beta-connections .ai-actions>a{display:inline-flex;align-items:center;justify-content:center}
+html[data-journey-beta] #app .beta-connections .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 13px;border-radius:10px;font:500 13px/1.4 var(--sans);white-space:normal;text-align:center;max-width:100%}
+html[data-journey-beta] #app .beta-connections .btn>.icon{flex:none;width:17px;height:17px}
+html[data-journey-beta] #app .beta-connections .ai-provider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+html[data-journey-beta] #app .beta-connections .ai-provider-card{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto 1fr auto auto;align-items:start;gap:10px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
+html[data-journey-beta] #app .beta-connections .ai-provider-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--paper);color:var(--ink);font-size:21px;font-weight:550;grid-column:1;grid-row:1}
+html[data-journey-beta] #app .beta-connections .ai-provider-card h3{grid-column:2;grid-row:1;align-self:center;min-width:0;margin:0;font:550 15px/1.4 var(--sans)}
+html[data-journey-beta] #app .beta-connections .ai-provider-card>p{grid-column:1/-1;grid-row:2;margin:0;font-size:12px;line-height:1.6}
+html[data-journey-beta] #app .beta-connections .ai-provider-card>.btn{grid-column:1/-1;grid-row:3;width:100%;font-size:12px;padding-inline:8px}
+html[data-journey-beta] #app .beta-connections .ai-provider-card>details{grid-column:1/-1;grid-row:4;min-width:0;margin:0;font-size:12px}
+html[data-journey-beta] #app .beta-connections summary{min-height:36px;align-content:center;padding-block:6px;color:var(--theme-accent);cursor:pointer;font-size:12px}
+html[data-journey-beta] #app .beta-connections details p{font-size:12px;margin-top:6px}
+html[data-journey-beta] #app .beta-connections .ai-server-url{margin-top:22px;min-width:0}
+html[data-journey-beta] #app .beta-connections .ai-server-url label{font-size:12px;font-weight:550;color:var(--ink)}
+html[data-journey-beta] #app .beta-connections .ai-server-url>div{display:flex;align-items:stretch;gap:8px;margin-top:7px;min-width:0}
+html[data-journey-beta] #app .beta-connections .ai-server-url input{flex:1;min-width:0;max-width:100%;min-height:42px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--ink);font:400 12px var(--sans)}
+html[data-journey-beta] #app .beta-connections .ai-connect-status{color:var(--theme-accent);min-height:0;margin-top:12px}
+html[data-journey-beta] #app .beta-connections .ai-connect-status:empty{display:none}
+html[data-journey-beta] #app .beta-connections .ai-starters{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+html[data-journey-beta] #app .beta-connections .ai-starters>h3{font:550 15px/1.5 var(--sans);margin:0 0 14px}
+html[data-journey-beta] #app .beta-connections .ai-starter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html[data-journey-beta] #app .beta-connections .ai-starter-grid>article{display:flex;flex-direction:column;align-items:start;gap:9px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+html[data-journey-beta] #app .beta-connections .ai-starter-grid h4{font:550 14px/1.4 var(--sans);margin:0}
+html[data-journey-beta] #app .beta-connections .ai-starter-grid p{font-size:12px;margin:0}
+html[data-journey-beta] #app .beta-connections .ai-starter-grid .btn{margin-top:auto}
+html[data-journey-beta] #app .beta-connections .ai-permission-help{margin-top:14px}
+html[data-journey-beta] #app .beta-connections .ai-starter-fallback{display:block;margin-top:15px;font-size:12px}
+html[data-journey-beta] #app .beta-connections .ai-starter-fallback[hidden]{display:none}
+html[data-journey-beta] #app .beta-connections .ai-starter-fallback textarea{display:block;width:100%;margin-top:8px;padding:12px;min-height:120px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:400 14px/1.6 var(--sans);resize:vertical}
+html[data-journey-beta] #app .beta-connections .ai-grant{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--line);min-width:0}
+html[data-journey-beta] #app .beta-connections .ai-grant:last-child{border-bottom:0;padding-bottom:0}
+html[data-journey-beta] #app .beta-connections .ai-grant>div:first-child{flex:1;min-width:0}
+html[data-journey-beta] #app .beta-connections .ai-grant strong{font-size:15px;font-weight:550;overflow-wrap:anywhere}
+html[data-journey-beta] #app .beta-connections .ai-grant>.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:end;flex:none}
+html[data-journey-beta] #app .beta-connections .connection-details{font-size:12px;margin-top:5px;color:var(--muted)}
+html[data-journey-beta] #app .beta-connections .connection-details time{font-variant-numeric:lining-nums tabular-nums}
+html[data-journey-beta] #app .beta-connections .field-hint{font-size:12px;line-height:1.65;margin-top:10px;color:var(--muted)}
+html[data-journey-beta] #app .beta-connections .ai-error{margin-top:16px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--ink)}
+html[data-journey-beta] #app .beta-connections :is(a,button,input,textarea,summary):focus-visible{outline:3px solid var(--theme-accent);outline-offset:3px}
+@media(max-width:800px){
+ html[data-journey-beta] #app .beta-connections .ai-provider-grid{grid-template-columns:minmax(0,1fr)}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card{grid-template-columns:32px minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:6px 10px;padding:14px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-mark{width:32px;height:32px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card>.btn{grid-column:3;grid-row:1;width:auto;max-width:130px;min-height:40px;font-size:12px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card>p{grid-column:2/-1;grid-row:2;font-size:12px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card>details{grid-column:2/-1;grid-row:3}
+}
+@media(max-width:600px){
+ html[data-journey-beta] #app #ai-page.beta-connections{margin-bottom:28px}
+ html[data-journey-beta] #app .beta-connections :is(.sp-connection,.ai-connect,.ai-connected){padding:16px;border-radius:13px;margin-bottom:16px}
+ html[data-journey-beta] #app .beta-connections h1{font-size:32px}
+ html[data-journey-beta] #app .beta-connections h2{font-size:18px}
+ html[data-journey-beta] #app .beta-connections .ai-account-id{margin-bottom:20px;font-size:12px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card{grid-template-columns:30px minmax(0,1fr) auto;padding:12px;gap:6px 8px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-mark{width:30px;height:30px;font-size:19px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card h3{font-size:14px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card>.btn{padding:8px;font-size:11px;min-height:42px;max-width:120px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card>.btn>.icon{width:14px;height:14px}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card>p{grid-column:1/-1;line-height:1.6}
+ html[data-journey-beta] #app .beta-connections .ai-provider-card>details{grid-column:1/-1}
+ html[data-journey-beta] #app .beta-connections summary{min-height:40px}
+ html[data-journey-beta] #app .beta-connections .ai-starter-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ html[data-journey-beta] #app .beta-connections .ai-server-url>div{flex-wrap:wrap}
+ html[data-journey-beta] #app .beta-connections .ai-server-url input{flex-basis:100%;font-size:14px}
+ html[data-journey-beta] #app .beta-connections .ai-grant{align-items:start;flex-wrap:wrap;gap:10px;padding-block:15px}
+ html[data-journey-beta] #app .beta-connections .ai-grant>div:first-child{flex-basis:100%}
+ html[data-journey-beta] #app .beta-connections .ai-grant>.row{width:100%;justify-content:start}
+ html[data-journey-beta] #app .beta-connections .ai-actions .btn{min-height:44px}
+}
+/* The mounted account view is nested inside the page; only the page owns gutters. */
+html[data-journey-beta][data-pocket-beta] #app main.beta-connections{width:100%;max-width:760px;margin-inline:auto;padding-inline:20px}
+html[data-journey-beta][data-pocket-beta] #app #ai-page.beta-connections{max-width:none;margin:0;padding:0;min-height:0}
+html[data-journey-beta][data-pocket-beta] #app #ai-page.beta-connections>.panel{margin:0;padding:0}
+@media(max-width:760px){html[data-journey-beta][data-pocket-beta] #app main.beta-connections{padding:calc(64px + env(safe-area-inset-top,0px)) 16px 28px;max-width:none}html[data-journey-beta][data-pocket-beta] #app #ai-page.beta-connections{padding:0;margin:0}html[data-journey-beta][data-pocket-beta] #app .beta-connections .ai-provider-card{grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto auto auto}html[data-journey-beta][data-pocket-beta] #app .beta-connections .ai-provider-card>.btn{grid-column:1/-1;grid-row:3;max-width:none;width:100%}html[data-journey-beta][data-pocket-beta] #app .beta-connections .ai-provider-card>details{grid-row:4}}
