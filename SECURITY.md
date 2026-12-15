@@ -13,6 +13,6 @@ Run `npm run check` before committing and `npm audit` when changing the lockfile
 These are focused checks, not a complete security audit. Backend authorization
 must remain enforced by database RLS/RPC and Edge Functions.
 
-See [the Git-readiness security review](docs/SECURITY_REVIEW.md) for the scope of
+See [the Git-readiness security review](docs/reports/SECURITY_REVIEW.md) for the scope of
 this workspace preparation. No production secret rotation or deployment is
 performed by a local build.

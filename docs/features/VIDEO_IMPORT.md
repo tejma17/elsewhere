@@ -15,17 +15,17 @@ Clipboard permissions are optional. Keyboard/mobile Paste and manual copying rem
 
 ## Instagram description
 
-![Illustrated browser copying guide](../public/assets/import-guides/instagram-description.svg)
+![Illustrated browser copying guide](../../public/assets/import-guides/instagram-description.svg)
 
 Open the Reel or post and expand its written description. Select/copy the text in a browser if that is easier. Paste the description, useful comments or your own transcript into the source box. The written description and spoken transcript can contain different details.
 
 If text cannot be selected, extract the words from a screenshot with the phone's text-selection feature, then paste and check the place names:
 
-![Illustrated screenshot text guide](../public/assets/import-guides/screenshot-text.svg)
+![Illustrated screenshot text guide](../../public/assets/import-guides/screenshot-text.svg)
 
 ## YouTube transcript or description
 
-![Illustrated transcript copying guide](../public/assets/import-guides/youtube-transcript.svg)
+![Illustrated transcript copying guide](../../public/assets/import-guides/youtube-transcript.svg)
 
 Copy the itinerary from the description, or copy an available transcript. Timestamps may remain in the source text: the prompt identifies them as video positions rather than travel times. Menus and selection behaviour can vary by device.
 

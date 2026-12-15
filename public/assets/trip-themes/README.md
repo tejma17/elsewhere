@@ -21,7 +21,7 @@ and dark colours, edge artwork and small heading/day/map details. Heritage uses
 a general arch and rosette rather than claiming a region-specific identity.
 The existing `classic` identifier serves the neutral mixed route.
 
-See `docs/DESTINATION_THEMES.md` for local destination matching, manual overrides
+See `docs/features/DESTINATION_THEMES.md` for local destination matching, manual overrides
 and scope. The desktop/mobile collection is available from the sample server at
 `/theme-preview/collection.html`. Its PNGs are review screenshots only and are
 outside the deployed `public/` tree.

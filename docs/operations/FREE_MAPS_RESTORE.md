@@ -1,5 +1,10 @@
 # Restored Geoapify/OpenStreetMap maps
 
+This records the historical 011 → 012 map-provider restoration. For a current
+backend, follow the [migration guide](../../supabase/migrations/README.md) and
+apply only reconciled pending files; do not replay this restoration on an
+already updated database. Use [Deployment](../DEPLOYMENT.md) for releases.
+
 The website again uses Leaflet, the existing Geoapify key for place search and the road/transit style, and OpenStreetMap as the fallback. Google Maps is only opened externally for navigation. The website does not load Google's Maps SDK or Places API and needs no Maps billing setup or payment card.
 
 Your existing `geoapifyKey` remains in `public/config.js`. The Google Maps configuration fields and network permissions have been removed. The shared 2,500-credit daily application guard and 100-credit per-traveler allowance are restored. Search starts after three characters; denied search still allows saving the typed place name. Manual pins, selected-day routes, numbered markers and the 60% stops / 40% map layout remain.

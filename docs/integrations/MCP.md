@@ -37,12 +37,12 @@ The connector exposes narrowly scoped tools for planning and managing trips. For
 
 Normal travellers do not perform these steps. Building/deploying does not automatically publish an AI marketplace listing.
 
-1. After migrations through 018, apply [019_mcp.sql](../supabase/migrations/019_mcp.sql) if it is not installed, then [020_trip_context.sql](../supabase/migrations/020_trip_context.sql). They add private receipts, review requests, a tool-call rate limit and bounded trip context without deleting existing trip data. Do not replay installed migrations.
+1. Reconcile the current schema history using the [migration guide](../../supabase/migrations/README.md); apply only missing files. Migration 019 introduced MCP and later migrations extend its contract. Do not treat an early feature migration list as a complete current backend.
 2. In **Authentication → OAuth Server**, enable Supabase's OAuth 2.1 server and dynamic client registration. Set its authorization path to `/ai/consent`. The Auth Site URL must be your production website origin. This is separate from your existing Google provider configuration.
 3. Use asymmetric JWT signing (ES256/RS256), required by Supabase's MCP middleware. If still using HS256, follow the supported signing-key rotation process; do not abruptly remove a key signing existing sessions.
 4. In Authentication → URL Configuration, add the narrowly scoped redirect pattern `https://elsewhere.web.app/ai/**` (replace the origin if different). This permits the consent/review/account pages, including their request query parameters, to receive Google sign-in. Retain existing callback entries. Google Cloud's redirect URI remains Supabase's existing `/auth/v1/callback`.
 5. Deploy Firebase Hosting with the standalone account pages. Firebase's `cleanUrls` setting serves `/ai/connections`, `/ai/consent`, `/ai/review` and `/ai/upload` from the static HTML files and redirects old `.html` links. They need no custom server, reuse the existing Google account and scrub Google provider tokens from persistent session storage. Deploy Hosting before updating MCP links to these clean routes.
-6. Configure the public URLs from [environment.example](../mcp/environment.example). `MCP_RESOURCE_URL` must be the full public endpoint without a trailing slash. Set these via the Edge Function secrets dashboard, or `supabase secrets set --env-file PATH_TO_YOUR_LOCAL_ENV_FILE`. No new AI or Google key is required; the runtime provides its normal Supabase client settings.
+6. Configure the public URLs from [environment.example](../../mcp/environment.example). `MCP_RESOURCE_URL` must be the full public endpoint without a trailing slash. Set these via the Edge Function secrets dashboard, or `supabase secrets set --env-file PATH_TO_YOUR_LOCAL_ENV_FILE`. No new AI or Google key is required; the runtime provides its normal Supabase client settings.
 7. Deploy only the new function:
 
    ```sh
@@ -65,7 +65,7 @@ Use a separate sample account and trip. An unauthenticated tool call must return
 - **ChatGPT:** connect a personal MCP plugin for owner testing. Public directory review is separate and needs reviewer access, privacy/support URLs and test cases. A published remote plugin can work on supported mobile accounts; do not mark it desktop-only.
 - **Gemini:** connect through Custom Connected Apps where available, or register through Google's Connected Apps Platform for publication. The custom route currently has US/personal-account/English restrictions. Hosting does not bypass provider availability.
 
-The public-user path should be **directory listing → Connect → Google sign-in → consent**. [client-config.example.json](../mcp/client-config.example.json) is for developer clients, not mandatory traveller setup. Listing approvals/links must be obtained separately. The server cannot install itself into anyone's AI account.
+The public-user path should be **directory listing → Connect → Google sign-in → consent**. [client-config.example.json](../../mcp/client-config.example.json) is for developer clients, not mandatory traveller setup. Listing approvals/links must be obtained separately. The server cannot install itself into anyone's AI account.
 
 ### Planning starts with questions (connector 1.2)
 
@@ -100,14 +100,15 @@ Suggested listing: **elsewhere — Trips, plans & shared expenses**. Description
 
 ## Focused local checks
 
-Development dependencies stay in a temporary folder, outside the static app. Point `PGLITE_MODULE` at an installed `@electric-sql/pglite` module for the ephemeral database:
+Install the pinned root dependencies with `npm ci`. The standard database runner
+sets the MCP/PGlite module locations and uses an ephemeral database:
 
 ```sh
-npm install --prefix /tmp/elsewhere-mcp-check --ignore-scripts @modelcontextprotocol/server@2.4.0 zod@4.3.6 @electric-sql/pglite
-MCP_TEST_MODULES=/tmp/elsewhere-mcp-check/node_modules \
-PGLITE_MODULE=/tmp/elsewhere-mcp-check/node_modules/@electric-sql/pglite/dist/index.js \
-node --experimental-default-type=module --test tests/mcp.test.mjs
+npm run test:database
 ```
+
+For a focused connector run, see [Testing](../TESTING.md#focused-runs). Do not
+install an older SDK/Zod copy in a separate temporary tree to run current tests.
 
 Sources: [Supabase MCP hosting](https://supabase.com/docs/guides/ai-tools/byo-mcp), [OAuth setup](https://supabase.com/docs/guides/auth/oauth-server/getting-started), [OAuth token/RLS scope](https://supabase.com/docs/guides/auth/oauth-server/token-security), [OpenAI MCP requirements](https://developers.openai.com/plugins/concepts/mcp-server).
 
@@ -144,7 +145,7 @@ After deploying the MCP function, refresh the custom connection's schemas (Gemin
 AI cover searches use one prominent place name in `cover_keyword`, chosen from the main base, traveller emphasis or most nights/activities. For example, a Dalhousie/Khajjiar trip searches **Dalhousie**, not the complete route plus region. Older callers that send a destination list are reduced to one place: prefer the sole destination named in the trip title, otherwise the first listed destination. Multiword names stay intact. One photo query is made; attribution and the existing failure fallback remain unchanged.
 
 
-Checklist support requires migrations 027 and 028 and the updated MCP deployment. Shared tasks are returned by get_trip/get_checklist; reminder subscriptions and keys are private and excluded. Use task IDs/versions to edit, and include all IDs/versions when reordering. AI import includes a practical outstanding checklist by default; never invent deadlines or booking completion. Device reminder permissions remain a personal website opt-in. See [CHECKLIST_REMINDERS.md](CHECKLIST_REMINDERS.md) for owner setup and delivery limits.
+Checklist support requires migrations 027 and 028 and the updated MCP deployment. Shared tasks are returned by get_trip/get_checklist; reminder subscriptions and keys are private and excluded. Use task IDs/versions to edit, and include all IDs/versions when reordering. AI import includes a practical outstanding checklist by default; never invent deadlines or booking completion. Device reminder permissions remain a personal website opt-in. See [CHECKLIST_REMINDERS.md](../operations/CHECKLIST_REMINDERS.md) for owner setup and delivery limits.
 
 ## Version 1.5: themes and trip management
 
@@ -152,4 +153,4 @@ See [the complete feature/tool map](MCP_CAPABILITIES.md). Apply migration **032_
 
 ## Version 1.6: trip admin and user roles
 
-Apply **033_trip_roles.sql** after 032. See [Trip roles](TRIP_ROLES.md) for the permission table and existing-trip ownership rule. `get_trip_permissions` and `get_trip` describe the connected person's current role. Users can add/edit; admins additionally control deletions, resets, reversals, sharing, invitations and join approvals. `set_member_role` changes an existing active participant's role; `remove_trip_member` prepares a browser confirmation. No direct adding of participants is offered. The database enforces the same rules for browser, legacy, offline-sync and MCP calls. Refresh/reconnect AI schemas after deployment.
+Apply **033_trip_roles.sql** after 032. See [Trip roles](../features/TRIP_ROLES.md) for the permission table and existing-trip ownership rule. `get_trip_permissions` and `get_trip` describe the connected person's current role. Users can add/edit; admins additionally control deletions, resets, reversals, sharing, invitations and join approvals. `set_member_role` changes an existing active participant's role; `remove_trip_member` prepares a browser confirmation. No direct adding of participants is offered. The database enforces the same rules for browser, legacy, offline-sync and MCP calls. Refresh/reconnect AI schemas after deployment.

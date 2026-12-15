@@ -22,10 +22,15 @@ Open <http://127.0.0.1:4173>. A fresh clone starts with empty backend settings
 and supports browser-local planning. To use a configured backend, edit the
 ignored `public/config.js` created by `npm run setup`.
 
+New to the codebase? Start with the [developer documentation](docs/README.md),
+then [Contributing](CONTRIBUTING.md). The guides explain configuration, the
+data model, module ownership and common development workflows.
+
 ```sh
 npm test                 # Unit and mocked-service tests
 npm run test:database    # Isolated PostgreSQL/WASM authorization tests
 npm run check            # Local imports, Git exclusions and secret patterns
+npm run docs:check       # Documentation links, anchors and npm command names
 npm run verify           # Build, workspace checks and unit tests
 ```
 
@@ -37,14 +42,14 @@ optional and require a separately installed Playwright/browser environment.
 
 | Directory | Purpose |
 | --- | --- |
-| `public/` | Browser source, static assets, pinned browser libraries and legal pages |
-| `beta/` | Approved trip UI, themes, weather and presentation adapters used by the live build |
-| `supabase/functions/` | Drive, MCP, notifications, private beta and SharePenny services |
-| `supabase/migrations/` | Ordered database schema and permission migrations |
-| `mcp/` | AI connector resources, planning guidance and provider packages |
-| `scripts/` | Local setup, packaging, preview and guarded deployment tools |
-| `tests/` | Unit, mocked-service, database and optional browser tests |
-| `docs/` | Architecture, operations and feature guides |
+| [public/](public/README.md) | Browser source, static assets, pinned browser libraries and legal pages |
+| [beta/](beta/README.md) | Approved trip UI, themes, weather and presentation adapters used by the live build |
+| [supabase/functions/](supabase/functions/README.md) | Drive, MCP, notifications, private beta and SharePenny services |
+| [supabase/migrations/](supabase/migrations/README.md) | Database schema and permission history |
+| [mcp/](mcp/README.md) | AI connector resources, planning guidance and provider packages |
+| [scripts/](scripts/README.md) | Local setup, packaging, preview and guarded deployment tools |
+| [tests/](tests/README.md) | Unit, mocked-service, database and optional browser tests |
+| [docs/](docs/README.md) | Architecture, configuration, feature and operations guides |
 
 All build/test dependencies are declared here. The project does not require
 another checkout or a machine-specific `node_modules` path. SharePenny rules
@@ -55,9 +60,9 @@ needed by the deployed services live in `supabase/functions/_shared/sharepenny/`
 - [Development and build outputs](docs/DEVELOPMENT.md)
 - [Architecture and access boundaries](docs/ARCHITECTURE.md)
 - [Deployment](docs/DEPLOYMENT.md)
-- [Google Drive setup](docs/GOOGLE_DRIVE.md)
-- [MCP connector](docs/MCP.md) and [provider publishing](docs/MCP_PUBLISHING.md)
-- [Workspace security review](docs/SECURITY_REVIEW.md)
+- [Google Drive setup](docs/integrations/GOOGLE_DRIVE.md)
+- [MCP connector](docs/integrations/MCP.md) and [provider publishing](docs/integrations/MCP_PUBLISHING.md)
+- [Workspace security review](docs/reports/SECURITY_REVIEW.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 Commit source, migrations, lockfiles and configuration templates. Local keys,

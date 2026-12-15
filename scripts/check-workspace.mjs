@@ -7,7 +7,8 @@ const root=resolve(fileURLToPath(new URL('../',import.meta.url))),errors=[];
 const pkg=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
 if(pkg.name!=='elsewhere'||pkg.private!==true)errors.push('Keep the elsewhere package private.');
 await access(resolve(root,'package-lock.json'));
-const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
+const deleted=new Set(execFileSync('git',['ls-files','--deleted','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));
+const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(file=>file&&!deleted.has(file));
 const forbidden=/^(?:tmp|output|dist|design-previews|node_modules|\.firebase)\/|^supabase\/\.(?:temp|branches)\/|(?:^|\/)\.env(?:\.|$)|^public\/config\.js$|^docs\/audits\//;
 for(const file of files){
  if(forbidden.test(file)&&!file.endsWith('.example'))errors.push('Private/generated file is not excluded: '+file);

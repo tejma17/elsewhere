@@ -19,7 +19,8 @@
     "test": "node scripts/run-tests.mjs unit",
     "test:database": "node scripts/run-tests.mjs database",
     "check": "node scripts/check-workspace.mjs",
-    "verify": "npm run build && npm run check && npm test",
+    "docs:check": "node scripts/check-docs.mjs",
+    "verify": "npm run build && npm run check && npm run docs:check && npm test",
     "audit:dependencies": "npm audit"
   },
   "devDependencies": {

@@ -66,13 +66,13 @@ The app does not fetch videos or connect to social/AI accounts. Source drafts st
 
 ## Owner deployment
 
-Apply [030_maps_enabled_by_default.sql](../supabase/migrations/030_maps_enabled_by_default.sql) for map defaults and atomic AI-import enablement. It enables maps on existing account trips once, makes new database-created trips default maps on, and preserves the reviewed-state/conflict checks around imports. No map-provider configuration or paid service is added.
+Apply [030_maps_enabled_by_default.sql](../../supabase/migrations/030_maps_enabled_by_default.sql) for map defaults and atomic AI-import enablement. It enables maps on existing account trips once, makes new database-created trips default maps on, and preserves the reviewed-state/conflict checks around imports. No map-provider configuration or paid service is added.
 
 AI imports now replace an existing itinerary **only after confirmation**. The review uses **Replace itinerary** and explains that current visits, stays, transport connections and day notes will be overwritten. Cancel keeps both the current plan and the unsaved draft. Saved places, documents, expenses and existing checklist items stay available; selected imported checklist tasks are added. Empty itineraries do not need a replacement warning. File imports and ordinary typed plans keep their existing append behaviour.
 
-Apply [029_confirmed_plan_replacement.sql](../supabase/migrations/029_confirmed_plan_replacement.sql) before deploying this update. The new member-only operation checks the reviewed trip/content revisions and performs the itinerary reset, date changes and import in one transaction. Invalid drafts roll back everything; concurrent edits require reopening and reviewing the import. Browser-local plans use the same confirmation and rollback behaviour. The new static module is included in the service-worker shell for offline startup.
+Apply [029_confirmed_plan_replacement.sql](../../supabase/migrations/029_confirmed_plan_replacement.sql) before deploying this update. The new member-only operation checks the reviewed trip/content revisions and performs the itinerary reset, date changes and import in one transaction. Invalid drafts roll back everything; concurrent edits require reopening and reviewing the import. Browser-local plans use the same confirmation and rollback behaviour. The new static module is included in the service-worker shell for offline startup.
 
-Apply **[015_plan_dates.sql](../supabase/migrations/015_plan_dates.sql)** after migration 014, then redeploy Firebase Hosting. The new authenticated import function checks membership and the trip version, updates calendar dates, preserves existing visits and commits the reviewed plan in one transaction. Failed imports roll back their date changes. Existing v2/legacy import RPCs remain compatible. No Drive function change, new API key or AI service is required.
+Apply **[015_plan_dates.sql](../../supabase/migrations/015_plan_dates.sql)** after migration 014, then redeploy Firebase Hosting. The new authenticated import function checks membership and the trip version, updates calendar dates, preserves existing visits and commits the reviewed plan in one transaction. Failed imports roll back their date changes. Existing v2/legacy import RPCs remain compatible. No Drive function change, new API key or AI service is required.
 
 Focused checks: `node --test tests/quick-plan.test.mjs tests/plan-inspiration.test.mjs tests/transport.test.mjs`. Local browser checks use mocked search results; database checks use ephemeral PostgreSQL.
 
@@ -89,7 +89,7 @@ The review uses the itinerary's expandable day cards. Stays appear in the day he
 Nothing is saved until Add reviewed stops. Removing a draft item asks for confirmation and leaves saved trip content intact. The footer remains available while scrolling, including on mobile.
 
 
-AI JSON may also contain a `checklist` array. Items have title, notes, priority (high/normal/low), optional due_date (YYYY-MM-DD), due_time (HH:MM), timezone and remind_before_minutes (null, 0, 1440, or custom hours × 60). Due dates may be before the trip. Review and deselect tasks before the atomic import. The generated prompts request outstanding booking and preparation tasks in priority order, without inventing deadlines or treating a task as an itinerary place. Checklist reminder delivery requires the owner setup described in [CHECKLIST_REMINDERS.md](CHECKLIST_REMINDERS.md).
+AI JSON may also contain a `checklist` array. Items have title, notes, priority (high/normal/low), optional due_date (YYYY-MM-DD), due_time (HH:MM), timezone and remind_before_minutes (null, 0, 1440, or custom hours × 60). Due dates may be before the trip. Review and deselect tasks before the atomic import. The generated prompts request outstanding booking and preparation tasks in priority order, without inventing deadlines or treating a task as an itinerary place. Checklist reminder delivery requires the owner setup described in [CHECKLIST_REMINDERS.md](../operations/CHECKLIST_REMINDERS.md).
 
 ## Trip theme in AI replies
 
